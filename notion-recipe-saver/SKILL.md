@@ -1,6 +1,6 @@
 ---
 name: notion-recipe-saver
-description: 把 YouTube、Facebook、Instagram 等網路上看到的食譜，整理成統一格式並存進使用者 Notion 的「配方管理器」資料庫，含分類、來源連結和每樣食材的預估價格。當使用者貼上食譜連結、貼上食譜文字或截圖、說「存這個食譜」「幫我記這道菜」「加到 Notion 食譜」，或要修改、整理、估價既有食譜時使用。Use when the user shares a recipe link/text/screenshot and wants it saved to their Notion recipe database.
+description: 把 YouTube、Facebook、Instagram 等網路上看到的食譜，整理成統一格式並存進使用者 Notion 的「配方管理器」資料庫，含分類、來源連結和每樣食材的預估價格。當使用者貼上食譜連結、貼上食譜文字、截圖或料理影片檔、說「存這個食譜」「幫我記這道菜」「加到 Notion 食譜」，或要修改、整理、估價既有食譜時使用。Use when the user shares a recipe link/text/screenshot and wants it saved to their Notion recipe database.
 ---
 
 # Notion 食譜收藏
@@ -33,7 +33,34 @@ description: 把 YouTube、Facebook、Instagram 等網路上看到的食譜，�
    - 展開「查看更多」後複製貼文文字貼過來，或
    - 傳有食材和步驟的截圖，或
    - 簡單打出菜名、食材、步驟。
-3. 絕對不要憑菜名自己編食材或步驟。內容不足就問。
+   - 說明文字不夠詳細時，請使用者用螢幕錄影把影片錄下來傳過來（見下方「影片處理」）。
+3. **影片檔**：使用者傳影片時，照下方「影片處理」流程讀畫面文字和語音。
+4. **照片／截圖**：直接讀圖上的食材、份量、步驟。成品照無法自動放進「圖片」欄位，提醒使用者自己上傳。
+5. 絕對不要憑菜名自己編食材或步驟。內容不足就問。使用者同意用一般做法補細節時，補上的部分要放進 `<callout icon="💭" color="gray_bg">補充（非原影片）…</callout>`，跟原作者內容分開。
+
+## 影片處理
+
+需要能執行指令的環境（例如 Claude Code）。流程：每隔約 1.5 秒擷取畫面讀字幕和份量，並把語音轉成繁體中文逐字稿，兩者對照後整理成食譜。
+
+1. **安裝（環境裡沒有時才做）**：
+
+   ```bash
+   pip install -q faster-whisper opencc-python-reimplemented
+   ```
+
+   `ffmpeg` 也要有（`which ffmpeg` 檢查）。第一次執行會自動下載約 1.5GB 的 medium 語音模型到 `~/whisper-models`。
+
+2. **執行**：影片檔放在獨立資料夾，輸出到另一個新資料夾：
+
+   ```bash
+   python3 -I scripts/video2recipe.py <影片路徑> <輸出資料夾> [擷取間隔秒數，預設 1.5]
+   ```
+
+   會印出帶時間戳的逐字稿，並在 `<輸出資料夾>/frames/` 產生畫面截圖。1 分鐘的影片約需 2～4 分鐘。
+
+3. **讀內容**：逐字稿看口頭講解；用 Read 工具讀 frames 裡的圖片（先挑有字幕、份量、醬汁比例的畫面，不必每張都讀）。
+4. **整理**：以畫面文字為準（份量通常比較精確），語音補充步驟和火候。兩者矛盾或聽不清楚的份量，標出來問使用者，不要猜。
+5. 語音辨識在背景音樂大、講台語、語速快時可能有錯字，要對照畫面和常識判斷。只有音樂沒人聲的影片，就只靠畫面。
 
 ## 頁面格式
 
