@@ -252,22 +252,29 @@ def ne_facility(pen):
     pen.text('維修門（維修車輛進出方式待確認）', P(13100, -2290), h=38, layer='60-設施-菱形網')
 
 
-def ne_base(v_cut, *exclude):
-    """東北景觀區：條狀區以東（v<v_cut 自 U_MAX 起，其餘自 12300 起），扣除設施"""
-    g = SITE_POLY.intersection(box(U_MAX, -4000, 16000, v_cut).union(box(12300, v_cut, 16000, 3000))).difference(FAC_ENV)
+def ne_base(v_cut, *exclude, u_west=12300):
+    """東北景觀區：條狀區以東（v<v_cut 自 U_MAX 起，其餘自 u_west 起），扣除設施"""
+    g = SITE_POLY.intersection(box(U_MAX, -4000, 16000, v_cut).union(box(u_west, v_cut, 16000, 3000))).difference(FAC_ENV)
     for e in exclude:
         g = g.difference(e)
     return g
 
 
-def ne_landscape(pen, PL, style, v_cut, exclude=Polygon(), start=(U_MAX, 180)):
+def ne_landscape(pen, PL, style, v_cut, exclude=Polygon(), start=(U_MAX, 180), u_west=12300, lead=(), extra=(),
+                 codes=None, lawn_label=None):
     """東北區：不停車、不進車，整區為景觀步道＋雨水花園＋灌木／草坪
     style: 'G' 波浪、'H' 斜向折線、'I' 圓形節點"""
     ne_facility(pen)
-    base_ = ne_base(v_cut, exclude)
-    feats = []           # (geom, code, label_uv)
-    if style == 'G':
-        c = [start] + [(u, 120 + 70 * math.sin(2 * math.pi * (u - 12200) / 1300)) for u in range(12300, 14201, 100)] + \
+    base_ = ne_base(v_cut, exclude, u_west=u_west)
+    feats = list(extra)  # (geom, code, label_uv)
+    if style == 'R':     # 直角折線
+        c = [start] + list(lead) + [(14300, 100), (14300, -2560), (12300, -2560)]
+        lines = [LineString(c)]
+        feats.append((box(12500, 250, 13750, 850), 'R1', (13125, 550)))
+        feats.append((box(14400, -1900, 14700, -700), 'S08', (14550, -1300)))
+        shrub, band_c, lawn = 'S03', 'S01', 'L1'
+    elif style == 'G':
+        c = [start] + list(lead) + [(u, 120 + 70 * math.sin(2 * math.pi * (u - 12200) / 1300)) for u in range(12300, 14201, 100)] + \
             [(14330 + 90 * math.sin(2 * math.pi * (v + 300) / 1300), v) for v in range(-300, -2501, -100)] + \
             [(u, -2560 + 60 * math.sin(2 * math.pi * (u - 14200) / 1300)) for u in range(14200, 12299, -100)]
         lines = [LineString(c)]
@@ -296,6 +303,8 @@ def ne_landscape(pen, PL, style, v_cut, exclude=Polygon(), start=(U_MAX, 180)):
         feats.append((Point(13750, 450).buffer(300, 48), 'R1', (13750, 450)))
         feats.append((Point(14700, -2050).buffer(200, 48), 'R1', (14700, -2050)))
         shrub, band_c, lawn = 'S07', 'S01', 'L3'
+    if codes:
+        shrub, band_c, lawn = codes
     pw = unary_union([l.buffer(90, cap_style=2, join_style=1) for l in lines]).intersection(base_)
     for g in geom_polys(pw):
         gravel(pen, list(g.exterior.coords))
@@ -312,7 +321,8 @@ def ne_landscape(pen, PL, style, v_cut, exclude=Polygon(), start=(U_MAX, 180)):
     rest = rest.difference(band)
     nth = rest.intersection(box(0, -4000, 30000, -220))
     zone_geom(PL, nth, shrub, label_uv=(12250, -1250), h=30)
-    zone_geom(PL, rest.difference(nth), lawn, label_uv=(14000, -150) if style != 'I' else (13200, 1150), h=32)
+    zone_geom(PL, rest.difference(nth), lawn,
+              label_uv=lawn_label or ((14000, -150) if style != 'I' else (13200, 1150)), h=32)
     pen.text('東北區：不停車、不進車，整區為景觀步道 W1.8（碎石，可替代飛石）', P(13600, -3450), h=50,
              layer='20-人行-步道')
     return pw
