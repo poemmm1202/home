@@ -75,7 +75,7 @@ LAYERS = [
     ('01-既有-原建物輪廓(拆除)', 8, 'DASHED', 18),
     ('01-既有-球場', 5, 'CONTINUOUS', 25),
     ('01-既有-溝渠', 150, 'CONTINUOUS', 35),
-    ('01-既有-原設計草案', 40, 'DASHED', 13),
+    ('02-分析-業主構想(非現況)', 40, 'DASHED', 13),
     ('02-分析-地勢排水', 1, 'CONTINUOUS', 35),
     ('02-分析-動線', 30, 'CONTINUOUS', 35),
     ('02-分析-限制', 1, 'DASHED', 25),
@@ -99,6 +99,7 @@ LAYERS = [
     ('40-鋪面-透水瀝青', 252, 'CONTINUOUS', 0),
     ('40-鋪面-植草磚', 62, 'CONTINUOUS', 0),
     ('40-鋪面-透水磚', 42, 'CONTINUOUS', 0),
+    ('40-鋪面-碎石步道', 33, 'CONTINUOUS', 18),
     ('50-排水-線型截水溝', 150, 'CONTINUOUS', 35),
     ('50-排水-集水井', 150, 'CONTINUOUS', 35),
     ('50-排水-坡向', 150, 'CONTINUOUS', 18),
@@ -489,6 +490,15 @@ def slope_arrow(pen, u, v, txt='i≥0.5%'):
     pen.arrow(P(u - 400, v), P(u + 400, v), '50-排水-坡向', head=90)
     pen.text(txt, P(u, v - 80), h=45, layer='50-排水-坡向')
 
+def gravel_path(pen, poly_uv, label_at=None, label=None):
+    """碎石步道 W180（可替代為飛石步道）"""
+    pts = [P(u, v) for u, v in poly_uv]
+    pen.hatch(pts, '40-鋪面-碎石步道', pattern='AR-SAND', scale=4, color=33)
+    pen.pl(pts, '20-人行-步道', closed=True)
+    if label_at:
+        pen.text(label or '碎石步道 W1.8m（可替代：飛石步道，石板 60×40 間距 60）', P(*label_at), h=48,
+                 layer='20-人行-步道')
+
 def vdim(pen, u, v1, v2, off=-300):
     pen.dim(P(u, v1), P(u, v2), base=P(u + off, v1), angle=90)
 
@@ -506,12 +516,12 @@ def build_analysis():
     pen.pl(OLD_BLDG, '01-既有-原建物輪廓(拆除)', closed=True)
     pen.text('原機械大樓 4R 輪廓（已／將拆除；拆除後地坪高程未知）', P(4300, 700), h=80,
              layer='01-既有-原建物輪廓(拆除)')
-    # 原設計草案 25 格
+    # 業主構想配置（設計後預計位置，非現況）
     for e in dmsp.query('LWPOLYLINE[layer=="0.15"]'):
         if e.dxf.color == 40:
             pts = [(x, y) for x, y, *_ in e.get_points()]
-            pen.pl(pts, '01-既有-原設計草案', closed=e.closed)
-    pen.text('原設計草案：單排 25 格（250×600）', P(4000, 1450), h=60, layer='01-既有-原設計草案')
+            pen.pl(pts, '02-分析-業主構想(非現況)', closed=e.closed)
+    pen.text('業主構想配置（設計後預計位置，非現況停車格）：單排 25 格 250×600', P(4000, 1450), h=60, layer='02-分析-業主構想(非現況)')
     # 深度分析
     u = 2200
     vdim(pen, u, 0, 2165, off=-350)
@@ -542,13 +552,14 @@ def build_analysis():
              h=50, layer='00-基地-實測界線比對')
     notes = [
         '【已知事實】基地面積約 2,683 m²；北緣約 124.5 m、西緣 21.8 m、東緣 15.7 m；原為機械大樓（4R）。',
-        '【已知事實】8 棵柏科位於南緣東半段（設計.dxf 示意位置），間距 5.2~6.0 m。',
+        '【已知事實】8 棵柏科位置經業主確認正確（南緣東半段，間距 5.2~6.0 m）；圖中車位為業主構想，非現況。',
         '【合理推估】樹木保護半徑暫以 200 cm 計（胸徑未知，誤差 ±100 cm）。',
         '【合理推估】高程取自 1/1000 地形圖點位、為拆除前資料，誤差可能達 ±10~30 cm。',
         '【待確認】拆除後地坪高程、既有排水幹線位置與管底高程、地下管線。',
         '【待確認】水利用地允許使用項目；燈桿、監視器、菱形網是否屬「臨時物件」。',
         '【待確認】東側能否開設出口；圖面指北方向；大王椰子是否保留。',
         '【衝突】「只種灌木」與「增加遮蔭」無法同時達成，請業主決定。',
+        '【設計條件】停車角度禁用 45°（採 90° 或 60°）；汽車位上限 68 格；草坪步道限飛石或碎石 W180。',
     ]
     frame(pen, '臺中高工停車場  00 疊圖分析圖', '現況實測（A1-02）＋設計草案疊合｜條件式規劃前置分析｜繪製日期 2026.12',
           [('設計界線（AD）', 'line', '00-基地-設計界線', {}),
@@ -556,7 +567,7 @@ def build_analysis():
            ('原建物輪廓（拆除）', 'line', '01-既有-原建物輪廓(拆除)', {}),
            ('保留柏科（不可移動）', 'circle', '01-既有-保留柏科', {}),
            ('樹木保護區 R=200（推估）', 'circle', '01-既有-樹木保護區', {}),
-           ('原設計草案車位', 'box', '01-既有-原設計草案', {}),
+           ('業主構想配置（非現況）', 'box', '02-分析-業主構想(非現況)', {}),
            ('既有溝渠', 'line', '01-既有-溝渠', {}),
            ('地勢／排水分析', 'line', '02-分析-地勢排水', {}),
            ('動線分析', 'line', '02-分析-動線', {}),
@@ -565,7 +576,7 @@ def build_analysis():
            ('參考底圖（現況實測平移套疊）', 'line', '01-既有-參考底圖', {})],
           [('基地面積', '約 2,683 m²'), ('基地深度（南北）', '2,165 cm'),
            ('柏科保護帶北緣', f'v = {V_TPZ:.0f} cm'), ('可用深度（保護帶以北）', f'{V_TPZ:.0f} cm'),
-           ('原草案車位', '25 格'), ('套疊平移量', 'ΔX = +87,615.7 cm')],
+           ('業主構想車位（非現況）', '25 格'), ('套疊平移量', 'ΔX = +87,615.7 cm')],
           notes)
     doc.saveas(os.path.join(OUT, '00_疊圖分析圖.dxf'))
     return doc
@@ -601,30 +612,40 @@ def build_A():
     v_n0, v_n1 = 50, 600            # 北排 550
     v_a0, v_a1 = 600, 1150          # 車道 550 雙向
     v_s1 = 1700                     # 南排 550（至保護帶北緣）
-    u0, u_end = 600, 11100
+    u0, u_end = 600, 9300
+    u_tr = 10700                    # 迴車區東界，以東為景觀區
     # 鋪面
-    paving_base(pen, [(0, v_a0), (u_end + 1200, v_a0), (u_end + 1200, v_a1 + 550), (0, v_a1 + 550)],
+    paving_base(pen, [(0, v_a0), (u_tr, v_a0), (u_tr, v_a1 + 550), (0, v_a1 + 550)],
                 '40-鋪面-透水瀝青', 'DOTS', 12, color=252)
     pen.hatch_rect(u0, v_n0, u_end, v_n1, '40-鋪面-植草磚', pattern='NET', scale=16, color=62)
     pen.hatch_rect(u0, v_a1, u_end, v_s1, '40-鋪面-植草磚', pattern='NET', scale=16, color=62)
     # 北排（車頭朝南）：訪客 6 格在入口附近
-    kinds_n = ['訪客'] * 6 + ['一般'] * 36
-    end_n = S.row90(u0, 42, v_n1, 550, 'S', kinds_n)
+    kinds_n = ['訪客'] * 6 + ['一般'] * 28
+    end_n = S.row90(u0, 34, v_n1, 550, 'S', kinds_n)
     # 南排（車頭朝北）：無障礙 2 格（600 深，位於無柏科之西段）
     S.row90(u0, 2, v_a1, 600, 'N', ['無障礙', '無障礙'])
-    end_s = S.row90(u0 + 700, 39, v_a1, 550, 'N')
+    end_s = S.row90(u0 + 700, 32, v_a1, 550, 'N')
     # 車道邊線、方向
-    pen.line(P(0, v_a0), P(u_end + 1200, v_a0), '10-交通-車道邊線')
-    pen.line(P(0, v_a1), P(u_end + 1200, v_a1), '10-交通-車道邊線')
-    for u in (2000, 5000, 8000):
+    pen.line(P(0, v_a0), P(u_tr, v_a0), '10-交通-車道邊線')
+    pen.line(P(0, v_a1), P(u_tr, v_a1), '10-交通-車道邊線')
+    for u in (2000, 5000, 7800):
         pen.flow_arrow(u, v_a0 + 140, 'W'); pen.flow_arrow(u + 600, v_a1 - 140, 'E')
     # 迴車區＋緊急出口
-    pen.rect(u_end + 100, v_n0, 12300, v_s1, '10-交通-迴車區')
-    pen.hatch_rect(u_end + 100, v_n0, 12300, v_a0 - 50, '10-交通-迴車區', pattern='ANSI31', scale=25, color=1)
-    pen.text('迴車區（禁停標線）', P(u_end + 700, 300), h=55, layer='10-交通-迴車區')
-    pen.pl([P(12440, v_a0), P(12440, v_a1)], '10-交通-出入口')
-    pen.text('東側緊急出口（平時以可移除式車阻封閉；是否開設待確認）', P(12000, 1400), h=48,
-             layer='10-交通-出入口', rot=90)
+    pen.rect(u_end + 100, v_n0, u_tr, v_s1, '10-交通-迴車區')
+    pen.hatch_rect(u_end + 100, v_n0, u_tr, v_a0 - 50, '10-交通-迴車區', pattern='ANSI31', scale=25, color=1)
+    pen.hatch_rect(u_end + 100, v_a1 + 50, u_tr, v_s1, '10-交通-迴車區', pattern='ANSI31', scale=25, color=1)
+    pen.text('迴車區 14×16.5m（禁停標線）', P((u_end + u_tr) / 2 + 50, 300), h=55, layer='10-交通-迴車區')
+    # 東端景觀區：草坪＋雨水花園＋碎石步道（鄰球場低點）
+    land = [(u_tr, v_n0), (12448, v_n0), UV(261159, -192948), (chamfer_u(v_s1), v_s1), (u_tr, v_s1)]
+    pen.hatch([P(u, v) for u, v in land], '30-景觀-草坪', pattern='GRASS', scale=8, color=82)
+    pen.pl([P(u, v) for u, v in land], '30-景觀-草坪', closed=True)
+    rg = [(u_tr + 200, 150), (11550, 150), (11550, 1050), (u_tr + 200, 1050)]
+    pen.hatch([P(u, v) for u, v in rg], '30-景觀-雨水花園', pattern='GRAVEL', scale=8, color=140)
+    pen.pl([P(u, v) for u, v in rg], '30-景觀-雨水花園', closed=True)
+    pen.text('雨水花園 約 8.5×9m', P((u_tr + 11550) / 2 + 100, 600), h=50, layer='30-景觀-雨水花園')
+    gravel_path(pen, [(u_tr, 1250), (11700, 1250), (11700, 0), (11880, 0), (11880, 1430), (u_tr, 1430)],
+                label_at=(11300, 1600), label='碎石步道 W1.8m（可替代飛石）')
+    pen.text('東端景觀區（草坪）', P(12000, 1300 - 900), h=50, layer='30-景觀-草坪', rot=90)
     pen.pl([P(5, v_a0), P(5, v_a1)], '10-交通-出入口')
     pen.text('主出入口（雙向 5.5m）', P(-700, 870), h=60, layer='10-交通-出入口')
     pen.flow_arrow(-600, v_a0 + 140, 'W', L=600); pen.flow_arrow(-600, v_a1 - 140, 'E', L=600)
@@ -634,14 +655,14 @@ def build_A():
     pen.text('行人穿越線', P(300, v_a1 + 300), h=45, layer='20-人行-穿越線')
     # 北側邊帶、菱形網
     pen.hatch_rect(0, 0, 12448, v_n0, '30-景觀-灌木植栽', pattern='SOLID', color=94)
-    fence(pen, 6400, 12300, 25)
-    pen.text('菱形網 H=4.0m（鄰球場段，配重式基座，L≈59m）', P(9300, -150), h=55, layer='60-設施-菱形網')
+    fence(pen, 6400, 12300, 25, gaps=[(11700, 11880)])
+    pen.text('菱形網 H=4.0m（鄰球場段，配重式基座，L≈57m，步道處設門）', P(9300, -150), h=55, layer='60-設施-菱形網')
     # 南側植栽帶
     south_strip(pen, v_s1, jog=(u0 + 700, v_s1 + 50))
     # 排水
-    pen.line(P(600, 70), P(12200, 70), '50-排水-線型截水溝')
-    pen.text('線型截水溝 W30（沿北緣，西→東）', P(3000, -120), h=48, layer='50-排水-線型截水溝')
-    drain_pit(pen, 12250, 120, '集水井→接既有排水（待確認）')
+    pen.line(P(600, 70), P(u_tr + 200, 70), '50-排水-線型截水溝')
+    pen.text('線型截水溝 W30（沿北緣，西→東導入雨水花園）', P(3000, -120), h=48, layer='50-排水-線型截水溝')
+    drain_pit(pen, 11400, 950, '溢流井→接既有排水（待確認）')
     for u in (2500, 6500, 10000):
         slope_arrow(pen, u, 900)
     # 路燈：南帶（避開保護區）＋北緣（與菱形網立柱整合）
@@ -663,12 +684,13 @@ def build_A():
     rows = [('汽車一般車位（250×550）', f"{c['一般']} 格"), ('訪客車位', f"{c['訪客']} 格"),
             ('無障礙車位（350×600）', f"{c['無障礙']} 格"), ('汽車合計', f'{total} 格'),
             ('機車車位', '0 格'), ('路燈／監視器', f'{len(lamps)} 處／{len(cams)} 處'),
-            ('菱形網', '約 59 m'), ('球場照明（基地外建議）', f'{nsl} 處')]
-    notes = ['設計理念：在不侵入柏科保護帶前提下，以雙排垂直停車＋雙向車道取得最大容量。',
+            ('菱形網', '約 57 m'), ('球場照明（基地外建議）', f'{nsl} 處')]
+    notes = ['設計理念：雙排垂直停車＋雙向車道，以最短長度達成上限 68 格，東端餘地改為景觀與滯洪。',
              '車道 5.5 m 雙向；車位 250×550（依建築技術規則停車位最小尺寸，條次待查證）。',
-             '北側球場旁僅留 50 cm 邊帶，無法設置草坪步道（與需求 2 衝突，為本案代價）。',
+             '北側球場旁僅留 50 cm 邊帶；草坪集中於東端（鄰球場低點），以碎石步道連接球場。',
+             '僅西側單一出入口，東端設 14 m 迴車區；消防車無法貫穿，救災需求待確認。',
              '人車未分流：行人需走車道，僅入口設穿越線 → 安全性為三案最低。',
-             '排水：整地為西→東縱坡≥0.5%，沿北緣截水溝收集至東北角集水井（鄰球場）。',
+             '排水：整地為西→東縱坡≥0.5%，北緣截水溝→東端雨水花園→溢流井（鄰球場）。',
              '路燈 L 柱兼掛監視器 C；燈桿、菱形網採配重式基座以符合「臨時物件」原則（待確認）。',
              '鋪面：車道透水瀝青、車位植草磚；成本級距：中。']
     frame(pen, '臺中高工停車場  方案A 容量優先', '條件式規劃｜雙排垂直停車＋雙向車道｜單位 cm｜1:1 繪製',
@@ -788,14 +810,11 @@ def build_C():
     # 蜿蜒步道（踏石／透水步道 W1.5）
     import numpy as np
     us = np.linspace(0, 10000, 50)
-    mid = [(u, 300 + 140 * math.sin(u / 1500.0)) for u in us]
-    top = [P(u, v - 75) for u, v in mid]; bot = [P(u, v + 75) for u, v in reversed(mid)]
-    pen.hatch(top + bot, '40-鋪面-透水磚', pattern='BRICK', scale=5, color=42)
-    pen.pl(top + bot, '20-人行-步道', closed=True)
+    mid = [(u, 290 + 120 * math.sin(u / 1500.0)) for u in us]
+    gravel_path(pen, [(u, v - 90) for u, v in mid] + [(u, v + 90) for u, v in reversed(mid)],
+                label_at=(6200, 560), label='草坪穿越碎石步道 W1.8m（曲線；可替代飛石步道）')
     ue, ve = mid[-1]
-    spur = [P(ue - 75, ve), P(ue + 75, ve), P(ue + 75, 0), P(ue - 75, 0)]
-    pen.hatch(spur, '40-鋪面-透水磚', pattern='BRICK', scale=5, color=42); pen.pl(spur, '20-人行-步道', closed=True)
-    pen.text('草坪穿越步道 W1.5m（透水磚，曲線）', P(6200, 520), h=50, layer='20-人行-步道')
+    gravel_path(pen, [(ue - 90, ve), (ue + 90, ve), (ue + 90, 0), (ue - 90, 0)])
     # 雨水花園（東北低點、鄰球場）
     rg = [P(10200, 60), P(12350, 60), P(12350, 520), P(10200, 520)]
     pen.hatch(rg, '30-景觀-雨水花園', pattern='GRAVEL', scale=8, color=140)
@@ -845,7 +864,7 @@ def build_C():
     south_strip(pen, v_a1 + 200)
     pen.hatch_rect(4300, v_a1, chamfer_u(v_a1) - 50, v_a1 + 200, '30-景觀-灌木植栽', pattern='GRASS', scale=6, color=94)
     # 菱形網：設於草坪與車位之間（球場段），預留步道開口
-    gaps = [(7400, 7550), (9700, 9850)]
+    gaps = [(7400, 7580), (9700, 9880)]
     fence(pen, 6400, 10200, v_l1 - 60, gaps=gaps)
     pen.text('菱形網 H=3.0m（草坪與車位之間，保護車輛；L≈38m）', P(8300, v_l1 - 230), h=48, layer='60-設施-菱形網')
     # 路燈：植栽島內＋庭園燈
@@ -853,7 +872,7 @@ def build_C():
     lamps += [(12000, v_a1 + 150)]
     for i, (uu, vv) in enumerate(lamps, 1):
         lamp(pen, uu, vv, f'L{i}')
-    bollards = [(800 + i * 1600, 300 + 140 * math.sin((800 + i * 1600) / 1500.0) - 130) for i in range(8)]
+    bollards = [(800 + i * 1200, 290 + 120 * math.sin((800 + i * 1200) / 1500.0) - 140) for i in range(8)]
     for i, (uu, vv) in enumerate(bollards, 1):
         pen.circle(P(uu, vv), 30, '60-設施-路燈')
     pen.text('步道庭園燈 H0.9m × 8', P(1500, -150), h=48, layer='60-設施-路燈')
@@ -893,6 +912,7 @@ LEGEND_COMMON = [
     ('透水瀝青（車道）', 'hatch', '40-鋪面-透水瀝青', {'pattern': 'DOTS', 'scale': 12, 'color': 252}),
     ('植草磚（車位）', 'hatch', '40-鋪面-植草磚', {'pattern': 'NET', 'scale': 12, 'color': 62}),
     ('透水磚（步道）', 'hatch', '40-鋪面-透水磚', {'pattern': 'BRICK', 'scale': 6, 'color': 42}),
+    ('碎石步道 W180（可替代飛石）', 'hatch', '40-鋪面-碎石步道', {'pattern': 'AR-SAND', 'scale': 4, 'color': 33}),
     ('灌木植栽', 'hatch', '30-景觀-灌木植栽', {'pattern': 'GRASS', 'scale': 6, 'color': 94}),
     ('草坪／雨水花園', 'hatch', '30-景觀-草坪', {'pattern': 'GRASS', 'scale': 8, 'color': 82}),
     ('菱形網', 'line', '60-設施-菱形網', {}),
@@ -909,3 +929,4 @@ if __name__ == '__main__':
     res = {'A': build_A(), 'B': build_B(), 'C': build_C()}
     for k, (c, nl, nc) in res.items():
         print(k, c, '汽車合計', c['一般'] + c['訪客'] + c['無障礙'], '路燈', nl, '監視器', nc)
+        assert c['一般'] + c['訪客'] + c['無障礙'] <= 68, '超過汽車位上限 68 格'

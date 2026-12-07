@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461382.130347222
+2461382.1389583335
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461382.1304166666
+2461382.139039352
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-520
+500
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{336273D4-E52F-434D-86CD-FB54CA61764A}
+{6213E188-50B4-4A77-AF7B-7923D31D174F}
   9
 $VERSIONGUID
   2
-{3459B6AE-FF8F-4705-9883-5FE8F00AC8B7}
+{D2989AF0-8DD5-4F59-BAEE-0CF94C18FC76}
   9
 $EXTNAMES
 290
@@ -2237,7 +2237,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-46
+47
   0
 LAYER
   5
@@ -2515,7 +2515,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-01-既有-原設計草案
+02-分析-業主構想(非現況)
  70
 0
  62
@@ -3091,15 +3091,15 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-50-排水-線型截水溝
+40-鋪面-碎石步道
  70
 0
  62
-150
+33
   6
 Continuous
 370
-35
+18
 390
 13
 347
@@ -3115,7 +3115,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-50-排水-集水井
+50-排水-線型截水溝
  70
 0
  62
@@ -3139,6 +3139,30 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
+50-排水-集水井
+ 70
+0
+ 62
+150
+  6
+Continuous
+370
+35
+390
+13
+347
+21
+  0
+LAYER
+  5
+AF
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
 50-排水-坡向
  70
 0
@@ -3155,7 +3179,7 @@ Continuous
   0
 LAYER
   5
-AF
+B0
 330
 1
 100
@@ -3179,7 +3203,7 @@ Continuous
   0
 LAYER
   5
-B0
+B1
 330
 1
 100
@@ -3203,7 +3227,7 @@ Continuous
   0
 LAYER
   5
-B1
+B2
 330
 1
 100
@@ -3227,7 +3251,7 @@ Continuous
   0
 LAYER
   5
-B2
+B3
 330
 1
 100
@@ -3251,7 +3275,7 @@ DASHED
   0
 LAYER
   5
-B3
+B4
 330
 1
 100
@@ -3275,7 +3299,7 @@ Continuous
   0
 LAYER
   5
-B4
+B5
 330
 1
 100
@@ -3299,7 +3323,7 @@ Continuous
   0
 LAYER
   5
-B5
+B6
 330
 1
 100
@@ -3323,7 +3347,7 @@ Continuous
   0
 LAYER
   5
-B6
+B7
 330
 1
 100
@@ -4173,7 +4197,7 @@ ACAD
   0
 APPID
   5
-51D
+4FD
 330
 3
 100
@@ -4187,7 +4211,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-51E
+4FE
 330
 3
 100
@@ -5879,7 +5903,7 @@ EZ_CURVED
   0
 DIMSTYLE
 105
-B7
+B8
 330
 4
 100
@@ -6133,7 +6157,7 @@ _CLOSEDBLANK
   0
 BLOCK_RECORD
   5
-455
+432
 330
 9
 100
@@ -6153,7 +6177,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-464
+441
 330
 9
 100
@@ -6173,7 +6197,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-473
+450
 330
 9
 100
@@ -6193,7 +6217,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-482
+45F
 330
 9
 100
@@ -6213,7 +6237,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-491
+46E
 330
 9
 100
@@ -6233,7 +6257,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-4A0
+47D
 330
 9
 100
@@ -6253,7 +6277,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-4AF
+48C
 330
 9
 100
@@ -6573,9 +6597,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-456
+433
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6599,9 +6623,9 @@ AcDbBlockBegin
   0
 LINE
   5
-458
+435
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6625,9 +6649,9 @@ AcDbLine
   0
 LINE
   5
-459
+436
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6651,9 +6675,9 @@ AcDbLine
   0
 INSERT
   5
-45A
+437
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6679,9 +6703,9 @@ _ARCHTICK
   0
 INSERT
   5
-45C
+439
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6707,9 +6731,9 @@ _ARCHTICK
   0
 LINE
   5
-45E
+43B
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6733,9 +6757,9 @@ AcDbLine
   0
 MTEXT
   5
-45F
+43C
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6763,9 +6787,9 @@ AcDbMText
   0
 POINT
   5
-460
+43D
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6781,9 +6805,9 @@ AcDbPoint
   0
 POINT
   5
-461
+43E
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6799,9 +6823,9 @@ AcDbPoint
   0
 POINT
   5
-462
+43F
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6817,9 +6841,9 @@ AcDbPoint
   0
 ENDBLK
   5
-457
+434
 330
-455
+432
 100
 AcDbEntity
   8
@@ -6829,9 +6853,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-465
+442
 330
-464
+441
 100
 AcDbEntity
   8
@@ -6855,9 +6879,9 @@ AcDbBlockBegin
   0
 LINE
   5
-467
+444
 330
-464
+441
 100
 AcDbEntity
   8
@@ -6881,9 +6905,9 @@ AcDbLine
   0
 LINE
   5
-468
+445
 330
-464
+441
 100
 AcDbEntity
   8
@@ -6907,9 +6931,9 @@ AcDbLine
   0
 INSERT
   5
-469
+446
 330
-464
+441
 100
 AcDbEntity
   8
@@ -6935,9 +6959,9 @@ _ARCHTICK
   0
 INSERT
   5
-46B
+448
 330
-464
+441
 100
 AcDbEntity
   8
@@ -6963,9 +6987,9 @@ _ARCHTICK
   0
 LINE
   5
-46D
+44A
 330
-464
+441
 100
 AcDbEntity
   8
@@ -6989,9 +7013,9 @@ AcDbLine
   0
 MTEXT
   5
-46E
+44B
 330
-464
+441
 100
 AcDbEntity
   8
@@ -7019,9 +7043,9 @@ AcDbMText
   0
 POINT
   5
-46F
+44C
 330
-464
+441
 100
 AcDbEntity
   8
@@ -7037,9 +7061,9 @@ AcDbPoint
   0
 POINT
   5
-470
+44D
 330
-464
+441
 100
 AcDbEntity
   8
@@ -7055,9 +7079,9 @@ AcDbPoint
   0
 POINT
   5
-471
+44E
 330
-464
+441
 100
 AcDbEntity
   8
@@ -7073,9 +7097,9 @@ AcDbPoint
   0
 ENDBLK
   5
-466
+443
 330
-464
+441
 100
 AcDbEntity
   8
@@ -7085,9 +7109,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-474
+451
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7111,9 +7135,9 @@ AcDbBlockBegin
   0
 LINE
   5
-476
+453
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7137,9 +7161,9 @@ AcDbLine
   0
 LINE
   5
-477
+454
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7163,9 +7187,9 @@ AcDbLine
   0
 INSERT
   5
-478
+455
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7191,9 +7215,9 @@ _ARCHTICK
   0
 INSERT
   5
-47A
+457
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7219,9 +7243,9 @@ _ARCHTICK
   0
 LINE
   5
-47C
+459
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7245,9 +7269,9 @@ AcDbLine
   0
 MTEXT
   5
-47D
+45A
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7275,9 +7299,9 @@ AcDbMText
   0
 POINT
   5
-47E
+45B
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7293,9 +7317,9 @@ AcDbPoint
   0
 POINT
   5
-47F
+45C
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7311,9 +7335,9 @@ AcDbPoint
   0
 POINT
   5
-480
+45D
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7329,9 +7353,9 @@ AcDbPoint
   0
 ENDBLK
   5
-475
+452
 330
-473
+450
 100
 AcDbEntity
   8
@@ -7341,9 +7365,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-483
+460
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7367,9 +7391,9 @@ AcDbBlockBegin
   0
 LINE
   5
-485
+462
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7393,9 +7417,9 @@ AcDbLine
   0
 LINE
   5
-486
+463
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7419,9 +7443,9 @@ AcDbLine
   0
 INSERT
   5
-487
+464
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7447,9 +7471,9 @@ _ARCHTICK
   0
 INSERT
   5
-489
+466
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7475,9 +7499,9 @@ _ARCHTICK
   0
 LINE
   5
-48B
+468
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7501,9 +7525,9 @@ AcDbLine
   0
 MTEXT
   5
-48C
+469
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7531,9 +7555,9 @@ AcDbMText
   0
 POINT
   5
-48D
+46A
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7549,9 +7573,9 @@ AcDbPoint
   0
 POINT
   5
-48E
+46B
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7567,9 +7591,9 @@ AcDbPoint
   0
 POINT
   5
-48F
+46C
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7585,9 +7609,9 @@ AcDbPoint
   0
 ENDBLK
   5
-484
+461
 330
-482
+45F
 100
 AcDbEntity
   8
@@ -7597,9 +7621,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-492
+46F
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7623,9 +7647,9 @@ AcDbBlockBegin
   0
 LINE
   5
-494
+471
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7649,9 +7673,9 @@ AcDbLine
   0
 LINE
   5
-495
+472
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7675,9 +7699,9 @@ AcDbLine
   0
 INSERT
   5
-496
+473
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7703,9 +7727,9 @@ _ARCHTICK
   0
 INSERT
   5
-498
+475
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7731,9 +7755,9 @@ _ARCHTICK
   0
 LINE
   5
-49A
+477
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7757,9 +7781,9 @@ AcDbLine
   0
 MTEXT
   5
-49B
+478
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7787,9 +7811,9 @@ AcDbMText
   0
 POINT
   5
-49C
+479
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7805,9 +7829,9 @@ AcDbPoint
   0
 POINT
   5
-49D
+47A
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7823,9 +7847,9 @@ AcDbPoint
   0
 POINT
   5
-49E
+47B
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7841,9 +7865,9 @@ AcDbPoint
   0
 ENDBLK
   5
-493
+470
 330
-491
+46E
 100
 AcDbEntity
   8
@@ -7853,9 +7877,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4A1
+47E
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -7879,9 +7903,9 @@ AcDbBlockBegin
   0
 LINE
   5
-4A3
+480
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -7905,9 +7929,9 @@ AcDbLine
   0
 LINE
   5
-4A4
+481
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -7931,9 +7955,9 @@ AcDbLine
   0
 INSERT
   5
-4A5
+482
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -7959,9 +7983,9 @@ _ARCHTICK
   0
 INSERT
   5
-4A7
+484
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -7985,9 +8009,9 @@ _ARCHTICK
   0
 LINE
   5
-4A9
+486
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -8011,9 +8035,9 @@ AcDbLine
   0
 MTEXT
   5
-4AA
+487
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -8039,9 +8063,9 @@ AcDbMText
   0
 POINT
   5
-4AB
+488
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -8057,9 +8081,9 @@ AcDbPoint
   0
 POINT
   5
-4AC
+489
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -8075,9 +8099,9 @@ AcDbPoint
   0
 POINT
   5
-4AD
+48A
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -8093,9 +8117,9 @@ AcDbPoint
   0
 ENDBLK
   5
-4A2
+47F
 330
-4A0
+47D
 100
 AcDbEntity
   8
@@ -8105,9 +8129,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4B0
+48D
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8131,9 +8155,9 @@ AcDbBlockBegin
   0
 LINE
   5
-4B2
+48F
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8157,9 +8181,9 @@ AcDbLine
   0
 LINE
   5
-4B3
+490
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8183,9 +8207,9 @@ AcDbLine
   0
 INSERT
   5
-4B4
+491
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8211,9 +8235,9 @@ _ARCHTICK
   0
 INSERT
   5
-4B6
+493
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8237,9 +8261,9 @@ _ARCHTICK
   0
 LINE
   5
-4B8
+495
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8263,9 +8287,9 @@ AcDbLine
   0
 MTEXT
   5
-4B9
+496
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8291,9 +8315,9 @@ AcDbMText
   0
 POINT
   5
-4BA
+497
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8309,9 +8333,9 @@ AcDbPoint
   0
 POINT
   5
-4BB
+498
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8327,9 +8351,9 @@ AcDbPoint
   0
 POINT
   5
-4BC
+499
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8345,9 +8369,9 @@ AcDbPoint
   0
 ENDBLK
   5
-4B1
+48E
 330
-4AF
+48C
 100
 AcDbEntity
   8
@@ -8363,7 +8387,7 @@ ENTITIES
   0
 LWPOLYLINE
   5
-B8
+B9
 330
 17
 100
@@ -8397,7 +8421,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B9
+BA
 330
 17
 100
@@ -8421,7 +8445,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BA
+BB
 330
 17
 100
@@ -8455,7 +8479,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BB
+BC
 330
 17
 100
@@ -8479,7 +8503,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BC
+BD
 330
 17
 100
@@ -8551,7 +8575,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BD
+BE
 330
 17
 100
@@ -8599,7 +8623,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BE
+BF
 330
 17
 100
@@ -8647,7 +8671,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BF
+C0
 330
 17
 100
@@ -8671,7 +8695,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C0
+C1
 330
 17
 100
@@ -8695,7 +8719,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C1
+C2
 330
 17
 100
@@ -8719,30 +8743,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C2
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-263658.33839583193
- 20
--187800.95012742755
- 10
-263658.33839583193
- 20
--187743.29101730036
-  0
-LWPOLYLINE
-  5
 C3
 330
 17
@@ -8757,11 +8757,11 @@ AcDbPolyline
  70
 0
  10
-263351.02118493227
+263658.33839583193
  20
 -187800.95012742755
  10
-263351.02118493227
+263658.33839583193
  20
 -187743.29101730036
   0
@@ -8783,6 +8783,30 @@ AcDbPolyline
  10
 263351.02118493227
  20
+-187800.95012742755
+ 10
+263351.02118493227
+ 20
+-187743.29101730036
+  0
+LWPOLYLINE
+  5
+C5
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+263351.02118493227
+ 20
 -187743.29101730036
  10
 263658.33839583193
@@ -8791,7 +8815,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C5
+C6
 330
 17
 100
@@ -8815,7 +8839,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C6
+C7
 330
 17
 100
@@ -8887,7 +8911,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C7
+C8
 330
 17
 100
@@ -8911,7 +8935,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C8
+C9
 330
 17
 100
@@ -8943,7 +8967,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C9
+CA
 330
 17
 100
@@ -8967,7 +8991,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CA
+CB
 330
 17
 100
@@ -9001,7 +9025,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CB
+CC
 330
 17
 100
@@ -9025,7 +9049,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CC
+CD
 330
 17
 100
@@ -9049,7 +9073,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CD
+CE
 330
 17
 100
@@ -9073,7 +9097,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CE
+CF
 330
 17
 100
@@ -9097,7 +9121,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CF
+D0
 330
 17
 100
@@ -9121,7 +9145,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D0
+D1
 330
 17
 100
@@ -9145,7 +9169,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D1
+D2
 330
 17
 100
@@ -9179,7 +9203,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D2
+D3
 330
 17
 100
@@ -9203,7 +9227,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D3
+D4
 330
 17
 100
@@ -9227,7 +9251,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D4
+D5
 330
 17
 100
@@ -9251,7 +9275,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D5
+D6
 330
 17
 100
@@ -9275,7 +9299,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D6
+D7
 330
 17
 100
@@ -9299,7 +9323,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D7
+D8
 330
 17
 100
@@ -9323,7 +9347,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D8
+D9
 330
 17
 100
@@ -9357,7 +9381,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D9
+DA
 330
 17
 100
@@ -9381,7 +9405,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DA
+DB
 330
 17
 100
@@ -9405,7 +9429,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DB
+DC
 330
 17
 100
@@ -9429,7 +9453,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DC
+DD
 330
 17
 100
@@ -9453,7 +9477,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DD
+DE
 330
 17
 100
@@ -9477,7 +9501,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DE
+DF
 330
 17
 100
@@ -9501,7 +9525,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DF
+E0
 330
 17
 100
@@ -9525,7 +9549,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E0
+E1
 330
 17
 100
@@ -9549,7 +9573,7 @@ AcDbPolyline
   0
 TEXT
   5
-E1
+E2
 330
 17
 100
@@ -9575,7 +9599,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-E2
+E3
 330
 17
 100
@@ -9599,7 +9623,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E3
+E4
 330
 17
 100
@@ -9623,7 +9647,7 @@ AcDbPolyline
   0
 TEXT
   5
-E4
+E5
 330
 17
 100
@@ -9649,7 +9673,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-E5
+E6
 330
 17
 100
@@ -9673,7 +9697,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E6
+E7
 330
 17
 100
@@ -9697,7 +9721,7 @@ AcDbPolyline
   0
 TEXT
   5
-E7
+E8
 330
 17
 100
@@ -9723,7 +9747,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-E8
+E9
 330
 17
 100
@@ -9759,7 +9783,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E9
+EA
 330
 17
 100
@@ -9783,7 +9807,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EA
+EB
 330
 17
 100
@@ -9815,7 +9839,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EB
+EC
 330
 17
 100
@@ -9839,7 +9863,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EC
+ED
 330
 17
 100
@@ -9863,7 +9887,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-ED
+EE
 330
 17
 100
@@ -9887,7 +9911,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EE
+EF
 330
 17
 100
@@ -9911,7 +9935,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EF
+F0
 330
 17
 100
@@ -9935,7 +9959,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F0
+F1
 330
 17
 100
@@ -9959,7 +9983,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F1
+F2
 330
 17
 100
@@ -9983,7 +10007,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F2
+F3
 330
 17
 100
@@ -10031,7 +10055,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F3
+F4
 330
 17
 100
@@ -10075,7 +10099,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F4
+F5
 330
 17
 100
@@ -10123,7 +10147,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F5
+F6
 330
 17
 100
@@ -10167,7 +10191,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F6
+F7
 330
 17
 100
@@ -10203,7 +10227,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F7
+F8
 330
 17
 100
@@ -10239,7 +10263,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F8
+F9
 330
 17
 100
@@ -10275,7 +10299,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F9
+FA
 330
 17
 100
@@ -10311,7 +10335,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FA
+FB
 330
 17
 100
@@ -10455,7 +10479,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FB
+FC
 330
 17
 100
@@ -10479,7 +10503,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FC
+FD
 330
 17
 100
@@ -10623,7 +10647,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FD
+FE
 330
 17
 100
@@ -10647,7 +10671,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FE
+FF
 330
 17
 100
@@ -10791,7 +10815,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FF
+100
 330
 17
 100
@@ -10815,7 +10839,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-100
+101
 330
 17
 100
@@ -10959,7 +10983,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-101
+102
 330
 17
 100
@@ -10983,7 +11007,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-102
+103
 330
 17
 100
@@ -11019,7 +11043,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-103
+104
 330
 17
 100
@@ -11043,7 +11067,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-104
+105
 330
 17
 100
@@ -11095,7 +11119,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-105
+106
 330
 17
 100
@@ -11129,7 +11153,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-106
+107
 330
 17
 100
@@ -11153,7 +11177,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-107
+108
 330
 17
 100
@@ -11205,7 +11229,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-108
+109
 330
 17
 100
@@ -11239,7 +11263,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-109
+10A
 330
 17
 100
@@ -11263,7 +11287,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10A
+10B
 330
 17
 100
@@ -11287,7 +11311,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10B
+10C
 330
 17
 100
@@ -11311,7 +11335,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10C
+10D
 330
 17
 100
@@ -11363,7 +11387,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10D
+10E
 330
 17
 100
@@ -11397,7 +11421,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10E
+10F
 330
 17
 100
@@ -11421,7 +11445,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10F
+110
 330
 17
 100
@@ -11445,7 +11469,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-110
+111
 330
 17
 100
@@ -11477,7 +11501,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-111
+112
 330
 17
 100
@@ -11513,7 +11537,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-112
+113
 330
 17
 100
@@ -11537,7 +11561,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-113
+114
 330
 17
 100
@@ -11569,7 +11593,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-114
+115
 330
 17
 100
@@ -11693,7 +11717,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-115
+116
 330
 17
 100
@@ -11725,7 +11749,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-116
+117
 330
 17
 100
@@ -11769,7 +11793,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-117
+118
 330
 17
 100
@@ -11801,7 +11825,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-118
+119
 330
 17
 100
@@ -11873,7 +11897,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-119
+11A
 330
 17
 100
@@ -11921,7 +11945,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11A
+11B
 330
 17
 100
@@ -11969,7 +11993,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11B
+11C
 330
 17
 100
@@ -11993,7 +12017,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11C
+11D
 330
 17
 100
@@ -12017,7 +12041,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11D
+11E
 330
 17
 100
@@ -12041,30 +12065,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11E
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-254542.33839583152
- 20
--197528.95012740704
- 10
-254542.33839583152
- 20
--197471.29101727984
-  0
-LWPOLYLINE
-  5
 11F
 330
 17
@@ -12079,11 +12079,11 @@ AcDbPolyline
  70
 0
  10
-254235.02118493186
+254542.33839583152
  20
 -197528.95012740704
  10
-254235.02118493186
+254542.33839583152
  20
 -197471.29101727984
   0
@@ -12105,6 +12105,30 @@ AcDbPolyline
  10
 254235.02118493186
  20
+-197528.95012740704
+ 10
+254235.02118493186
+ 20
+-197471.29101727984
+  0
+LWPOLYLINE
+  5
+121
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+254235.02118493186
+ 20
 -197471.29101727984
  10
 254542.33839583152
@@ -12113,7 +12137,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-121
+122
 330
 17
 100
@@ -12137,7 +12161,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-122
+123
 330
 17
 100
@@ -12209,7 +12233,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-123
+124
 330
 17
 100
@@ -12257,7 +12281,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-124
+125
 330
 17
 100
@@ -12301,7 +12325,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-125
+126
 330
 17
 100
@@ -12325,7 +12349,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-126
+127
 330
 17
 100
@@ -12373,7 +12397,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-127
+128
 330
 17
 100
@@ -12417,7 +12441,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-128
+129
 330
 17
 100
@@ -12489,7 +12513,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-129
+12A
 330
 17
 100
@@ -12537,7 +12561,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-12A
+12B
 330
 17
 100
@@ -12585,7 +12609,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-12B
+12C
 330
 17
 100
@@ -12609,7 +12633,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-12C
+12D
 330
 17
 100
@@ -12633,7 +12657,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-12D
+12E
 330
 17
 100
@@ -12657,30 +12681,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-12E
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-260654.33839583403
- 20
--190902.95012738276
- 10
-260654.33839583403
- 20
--190845.29101725557
-  0
-LWPOLYLINE
-  5
 12F
 330
 17
@@ -12695,11 +12695,11 @@ AcDbPolyline
  70
 0
  10
-260347.02118493436
+260654.33839583403
  20
 -190902.95012738276
  10
-260347.02118493436
+260654.33839583403
  20
 -190845.29101725557
   0
@@ -12721,6 +12721,30 @@ AcDbPolyline
  10
 260347.02118493436
  20
+-190902.95012738276
+ 10
+260347.02118493436
+ 20
+-190845.29101725557
+  0
+LWPOLYLINE
+  5
+131
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+260347.02118493436
+ 20
 -190845.29101725557
  10
 260654.33839583403
@@ -12729,7 +12753,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-131
+132
 330
 17
 100
@@ -12753,7 +12777,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-132
+133
 330
 17
 100
@@ -12825,7 +12849,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-133
+134
 330
 17
 100
@@ -12849,7 +12873,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-134
+135
 330
 17
 100
@@ -12921,7 +12945,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-135
+136
 330
 17
 100
@@ -12969,7 +12993,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-136
+137
 330
 17
 100
@@ -13017,7 +13041,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-137
+138
 330
 17
 100
@@ -13041,7 +13065,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-138
+139
 330
 17
 100
@@ -13065,7 +13089,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-139
+13A
 330
 17
 100
@@ -13089,30 +13113,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-13A
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-254875.3383958332
- 20
--188937.95012739205
- 10
-254875.3383958332
- 20
--188880.29101726486
-  0
-LWPOLYLINE
-  5
 13B
 330
 17
@@ -13127,11 +13127,11 @@ AcDbPolyline
  70
 0
  10
-254568.02118493355
+254875.3383958332
  20
 -188937.95012739205
  10
-254568.02118493355
+254875.3383958332
  20
 -188880.29101726486
   0
@@ -13153,6 +13153,30 @@ AcDbPolyline
  10
 254568.02118493355
  20
+-188937.95012739205
+ 10
+254568.02118493355
+ 20
+-188880.29101726486
+  0
+LWPOLYLINE
+  5
+13D
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+254568.02118493355
+ 20
 -188880.29101726486
  10
 254875.3383958332
@@ -13161,7 +13185,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-13D
+13E
 330
 17
 100
@@ -13185,7 +13209,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-13E
+13F
 330
 17
 100
@@ -13257,7 +13281,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-13F
+140
 330
 17
 100
@@ -13291,7 +13315,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-140
+141
 330
 17
 100
@@ -13315,7 +13339,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-141
+142
 330
 17
 100
@@ -13349,7 +13373,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-142
+143
 330
 17
 100
@@ -13373,7 +13397,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-143
+144
 330
 17
 100
@@ -13407,7 +13431,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-144
+145
 330
 17
 100
@@ -13431,7 +13455,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-145
+146
 330
 17
 100
@@ -13465,7 +13489,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-146
+147
 330
 17
 100
@@ -13489,7 +13513,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-147
+148
 330
 17
 100
@@ -13523,7 +13547,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-148
+149
 330
 17
 100
@@ -13547,7 +13571,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-149
+14A
 330
 17
 100
@@ -13581,7 +13605,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-14A
+14B
 330
 17
 100
@@ -13605,7 +13629,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-14B
+14C
 330
 17
 100
@@ -13639,7 +13663,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-14C
+14D
 330
 17
 100
@@ -13663,7 +13687,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-14D
+14E
 330
 17
 100
@@ -13697,7 +13721,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-14E
+14F
 330
 17
 100
@@ -13721,7 +13745,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-14F
+150
 330
 17
 100
@@ -13755,7 +13779,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-150
+151
 330
 17
 100
@@ -13779,7 +13803,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-151
+152
 330
 17
 100
@@ -13813,7 +13837,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-152
+153
 330
 17
 100
@@ -13837,7 +13861,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-153
+154
 330
 17
 100
@@ -13871,7 +13895,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-154
+155
 330
 17
 100
@@ -13895,7 +13919,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-155
+156
 330
 17
 100
@@ -13929,7 +13953,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-156
+157
 330
 17
 100
@@ -13953,7 +13977,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-157
+158
 330
 17
 100
@@ -13987,7 +14011,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-158
+159
 330
 17
 100
@@ -14011,7 +14035,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-159
+15A
 330
 17
 100
@@ -14045,7 +14069,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-15A
+15B
 330
 17
 100
@@ -14069,7 +14093,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-15B
+15C
 330
 17
 100
@@ -14121,7 +14145,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-15C
+15D
 330
 17
 100
@@ -14145,7 +14169,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-15D
+15E
 330
 17
 100
@@ -14217,7 +14241,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-15E
+15F
 330
 17
 100
@@ -14265,7 +14289,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-15F
+160
 330
 17
 100
@@ -14313,7 +14337,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-160
+161
 330
 17
 100
@@ -14337,7 +14361,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-161
+162
 330
 17
 100
@@ -14361,7 +14385,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-162
+163
 330
 17
 100
@@ -14385,30 +14409,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-163
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-264734.3383958328
- 20
--196903.95012740704
- 10
-264734.3383958328
- 20
--196846.29101727984
-  0
-LWPOLYLINE
-  5
 164
 330
 17
@@ -14423,11 +14423,11 @@ AcDbPolyline
  70
 0
  10
-264427.02118493314
+264734.3383958328
  20
 -196903.95012740704
  10
-264427.02118493314
+264734.3383958328
  20
 -196846.29101727984
   0
@@ -14449,6 +14449,30 @@ AcDbPolyline
  10
 264427.02118493314
  20
+-196903.95012740704
+ 10
+264427.02118493314
+ 20
+-196846.29101727984
+  0
+LWPOLYLINE
+  5
+166
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+264427.02118493314
+ 20
 -196846.29101727984
  10
 264734.3383958328
@@ -14457,7 +14481,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-166
+167
 330
 17
 100
@@ -14481,7 +14505,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-167
+168
 330
 17
 100
@@ -14553,7 +14577,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-168
+169
 330
 17
 100
@@ -14577,7 +14601,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-169
+16A
 330
 17
 100
@@ -14601,7 +14625,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16A
+16B
 330
 17
 100
@@ -14625,7 +14649,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16B
+16C
 330
 17
 100
@@ -14649,7 +14673,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16C
+16D
 330
 17
 100
@@ -14673,7 +14697,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16D
+16E
 330
 17
 100
@@ -14707,7 +14731,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16E
+16F
 330
 17
 100
@@ -14731,7 +14755,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16F
+170
 330
 17
 100
@@ -14765,7 +14789,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-170
+171
 330
 17
 100
@@ -14789,7 +14813,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-171
+172
 330
 17
 100
@@ -14823,7 +14847,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-172
+173
 330
 17
 100
@@ -14847,7 +14871,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-173
+174
 330
 17
 100
@@ -14881,7 +14905,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-174
+175
 330
 17
 100
@@ -14905,7 +14929,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-175
+176
 330
 17
 100
@@ -14939,7 +14963,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-176
+177
 330
 17
 100
@@ -14963,7 +14987,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-177
+178
 330
 17
 100
@@ -14997,7 +15021,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-178
+179
 330
 17
 100
@@ -15021,7 +15045,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-179
+17A
 330
 17
 100
@@ -15055,7 +15079,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-17A
+17B
 330
 17
 100
@@ -15079,7 +15103,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-17B
+17C
 330
 17
 100
@@ -15103,7 +15127,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-17C
+17D
 330
 17
 100
@@ -15135,7 +15159,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-17D
+17E
 330
 17
 100
@@ -15159,7 +15183,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-17E
+17F
 330
 17
 100
@@ -15193,7 +15217,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-17F
+180
 330
 17
 100
@@ -15217,7 +15241,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-180
+181
 330
 17
 100
@@ -15241,7 +15265,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-181
+182
 330
 17
 100
@@ -15265,7 +15289,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-182
+183
 330
 17
 100
@@ -15289,7 +15313,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-183
+184
 330
 17
 100
@@ -15313,7 +15337,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-184
+185
 330
 17
 100
@@ -15337,7 +15361,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-185
+186
 330
 17
 100
@@ -15371,7 +15395,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-186
+187
 330
 17
 100
@@ -15395,7 +15419,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-187
+188
 330
 17
 100
@@ -15419,7 +15443,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-188
+189
 330
 17
 100
@@ -15443,7 +15467,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-189
+18A
 330
 17
 100
@@ -15467,7 +15491,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-18A
+18B
 330
 17
 100
@@ -15491,7 +15515,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-18B
+18C
 330
 17
 100
@@ -15515,7 +15539,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-18C
+18D
 330
 17
 100
@@ -15549,7 +15573,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-18D
+18E
 330
 17
 100
@@ -15573,7 +15597,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-18E
+18F
 330
 17
 100
@@ -15597,7 +15621,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-18F
+190
 330
 17
 100
@@ -15621,7 +15645,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-190
+191
 330
 17
 100
@@ -15645,7 +15669,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-191
+192
 330
 17
 100
@@ -15669,7 +15693,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-192
+193
 330
 17
 100
@@ -15693,7 +15717,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-193
+194
 330
 17
 100
@@ -15727,7 +15751,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-194
+195
 330
 17
 100
@@ -15751,7 +15775,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-195
+196
 330
 17
 100
@@ -15775,7 +15799,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-196
+197
 330
 17
 100
@@ -15799,7 +15823,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-197
+198
 330
 17
 100
@@ -15823,7 +15847,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-198
+199
 330
 17
 100
@@ -15847,7 +15871,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-199
+19A
 330
 17
 100
@@ -15871,7 +15895,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-19A
+19B
 330
 17
 100
@@ -15905,7 +15929,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-19B
+19C
 330
 17
 100
@@ -15929,7 +15953,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-19C
+19D
 330
 17
 100
@@ -15953,7 +15977,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-19D
+19E
 330
 17
 100
@@ -15977,7 +16001,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-19E
+19F
 330
 17
 100
@@ -16001,7 +16025,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-19F
+1A0
 330
 17
 100
@@ -16025,7 +16049,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A0
+1A1
 330
 17
 100
@@ -16049,7 +16073,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A1
+1A2
 330
 17
 100
@@ -16083,7 +16107,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A2
+1A3
 330
 17
 100
@@ -16107,7 +16131,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A3
+1A4
 330
 17
 100
@@ -16131,7 +16155,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A4
+1A5
 330
 17
 100
@@ -16155,7 +16179,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A5
+1A6
 330
 17
 100
@@ -16179,7 +16203,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A6
+1A7
 330
 17
 100
@@ -16203,7 +16227,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A7
+1A8
 330
 17
 100
@@ -16227,7 +16251,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A8
+1A9
 330
 17
 100
@@ -16261,7 +16285,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1A9
+1AA
 330
 17
 100
@@ -16285,7 +16309,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1AA
+1AB
 330
 17
 100
@@ -16309,7 +16333,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1AB
+1AC
 330
 17
 100
@@ -16333,7 +16357,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1AC
+1AD
 330
 17
 100
@@ -16357,7 +16381,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1AD
+1AE
 330
 17
 100
@@ -16381,7 +16405,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1AE
+1AF
 330
 17
 100
@@ -16405,7 +16429,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1AF
+1B0
 330
 17
 100
@@ -16439,7 +16463,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1B0
+1B1
 330
 17
 100
@@ -16463,7 +16487,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1B1
+1B2
 330
 17
 100
@@ -16487,7 +16511,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1B2
+1B3
 330
 17
 100
@@ -16511,7 +16535,7 @@ AcDbPolyline
   0
 TEXT
   5
-1B3
+1B4
 330
 17
 100
@@ -16537,7 +16561,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1B4
+1B5
 330
 17
 100
@@ -16573,7 +16597,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1B5
+1B6
 330
 17
 100
@@ -16597,7 +16621,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1B6
+1B7
 330
 17
 100
@@ -16657,7 +16681,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1B7
+1B8
 330
 17
 100
@@ -16693,7 +16717,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1B8
+1B9
 330
 17
 100
@@ -16761,7 +16785,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1B9
+1BA
 330
 17
 100
@@ -16795,7 +16819,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1BA
+1BB
 330
 17
 100
@@ -16819,7 +16843,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1BB
+1BC
 330
 17
 100
@@ -16853,7 +16877,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1BC
+1BD
 330
 17
 100
@@ -16877,7 +16901,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1BD
+1BE
 330
 17
 100
@@ -16913,7 +16937,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1BE
+1BF
 330
 17
 100
@@ -16949,7 +16973,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1BF
+1C0
 330
 17
 100
@@ -16973,7 +16997,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C0
+1C1
 330
 17
 100
@@ -16997,7 +17021,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C1
+1C2
 330
 17
 100
@@ -17021,7 +17045,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C2
+1C3
 330
 17
 100
@@ -17081,7 +17105,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C3
+1C4
 330
 17
 100
@@ -17117,7 +17141,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C4
+1C5
 330
 17
 100
@@ -17151,7 +17175,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C5
+1C6
 330
 17
 100
@@ -17175,7 +17199,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C6
+1C7
 330
 17
 100
@@ -17209,7 +17233,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C7
+1C8
 330
 17
 100
@@ -17233,7 +17257,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C8
+1C9
 330
 17
 100
@@ -17267,7 +17291,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1C9
+1CA
 330
 17
 100
@@ -17291,7 +17315,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CA
+1CB
 330
 17
 100
@@ -17315,7 +17339,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CB
+1CC
 330
 17
 100
@@ -17339,7 +17363,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CC
+1CD
 330
 17
 100
@@ -17363,7 +17387,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CD
+1CE
 330
 17
 100
@@ -17387,7 +17411,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CE
+1CF
 330
 17
 100
@@ -17411,7 +17435,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1CF
+1D0
 330
 17
 100
@@ -17445,7 +17469,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D0
+1D1
 330
 17
 100
@@ -17469,7 +17493,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D1
+1D2
 330
 17
 100
@@ -17493,7 +17517,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D2
+1D3
 330
 17
 100
@@ -17517,7 +17541,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D3
+1D4
 330
 17
 100
@@ -17541,7 +17565,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D4
+1D5
 330
 17
 100
@@ -17565,7 +17589,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D5
+1D6
 330
 17
 100
@@ -17589,7 +17613,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D6
+1D7
 330
 17
 100
@@ -17623,7 +17647,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D7
+1D8
 330
 17
 100
@@ -17647,7 +17671,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D8
+1D9
 330
 17
 100
@@ -17671,7 +17695,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1D9
+1DA
 330
 17
 100
@@ -17695,7 +17719,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DA
+1DB
 330
 17
 100
@@ -17719,7 +17743,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DB
+1DC
 330
 17
 100
@@ -17743,7 +17767,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DC
+1DD
 330
 17
 100
@@ -17767,7 +17791,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DD
+1DE
 330
 17
 100
@@ -17791,7 +17815,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1DE
+1DF
 330
 17
 100
@@ -17815,7 +17839,7 @@ AcDbPolyline
   0
 TEXT
   5
-1DF
+1E0
 330
 17
 100
@@ -17841,7 +17865,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1E0
+1E1
 330
 17
 100
@@ -17865,7 +17889,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E1
+1E2
 330
 17
 100
@@ -17889,7 +17913,7 @@ AcDbPolyline
   0
 TEXT
   5
-1E2
+1E3
 330
 17
 100
@@ -17915,7 +17939,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1E3
+1E4
 330
 17
 100
@@ -17939,7 +17963,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E4
+1E5
 330
 17
 100
@@ -17963,7 +17987,7 @@ AcDbPolyline
   0
 TEXT
   5
-1E5
+1E6
 330
 17
 100
@@ -17989,7 +18013,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1E6
+1E7
 330
 17
 100
@@ -18013,7 +18037,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1E7
+1E8
 330
 17
 100
@@ -18037,7 +18061,7 @@ AcDbPolyline
   0
 TEXT
   5
-1E8
+1E9
 330
 17
 100
@@ -18063,7 +18087,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1E9
+1EA
 330
 17
 100
@@ -18087,7 +18111,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1EA
+1EB
 330
 17
 100
@@ -18111,7 +18135,7 @@ AcDbPolyline
   0
 TEXT
   5
-1EB
+1EC
 330
 17
 100
@@ -18137,30 +18161,6 @@ AcDbText
   0
 LWPOLYLINE
   5
-1EC
-330
-17
-100
-AcDbEntity
-  8
-01-既有-高程點
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-260333.6467817938
- 20
--195536.1241414718
- 10
-260439.7127989718
- 20
--195430.0581242938
-  0
-LWPOLYLINE
-  5
 1ED
 330
 17
@@ -18175,6 +18175,30 @@ AcDbPolyline
  70
 0
  10
+260333.6467817938
+ 20
+-195536.1241414718
+ 10
+260439.7127989718
+ 20
+-195430.0581242938
+  0
+LWPOLYLINE
+  5
+1EE
+330
+17
+100
+AcDbEntity
+  8
+01-既有-高程點
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
 260439.7127989718
  20
 -195536.1241414718
@@ -18185,7 +18209,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1EE
+1EF
 330
 17
 100
@@ -18209,7 +18233,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1EF
+1F0
 330
 17
 100
@@ -18233,7 +18257,7 @@ AcDbPolyline
   0
 TEXT
   5
-1F0
+1F1
 330
 17
 100
@@ -18259,7 +18283,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1F1
+1F2
 330
 17
 100
@@ -18283,7 +18307,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F2
+1F3
 330
 17
 100
@@ -18307,7 +18331,7 @@ AcDbPolyline
   0
 TEXT
   5
-1F3
+1F4
 330
 17
 100
@@ -18333,7 +18357,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1F4
+1F5
 330
 17
 100
@@ -18473,7 +18497,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F5
+1F6
 330
 17
 100
@@ -18521,7 +18545,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F6
+1F7
 330
 17
 100
@@ -18565,7 +18589,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F7
+1F8
 330
 17
 100
@@ -18589,7 +18613,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1F8
+1F9
 330
 17
 100
@@ -18613,7 +18637,7 @@ AcDbPolyline
   0
 TEXT
   5
-1F9
+1FA
 330
 17
 100
@@ -18639,7 +18663,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1FA
+1FB
 330
 17
 100
@@ -18663,7 +18687,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1FB
+1FC
 330
 17
 100
@@ -18687,7 +18711,7 @@ AcDbPolyline
   0
 TEXT
   5
-1FC
+1FD
 330
 17
 100
@@ -18713,7 +18737,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1FD
+1FE
 330
 17
 100
@@ -18737,7 +18761,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-1FE
+1FF
 330
 17
 100
@@ -18761,7 +18785,7 @@ AcDbPolyline
   0
 TEXT
   5
-1FF
+200
 330
 17
 100
@@ -18787,7 +18811,7 @@ AcDbText
   0
 TEXT
   5
-200
+201
 330
 17
 100
@@ -18813,7 +18837,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-201
+202
 330
 17
 100
@@ -18849,7 +18873,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-202
+203
 330
 17
 100
@@ -18901,7 +18925,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-203
+204
 330
 17
 100
@@ -18937,7 +18961,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-204
+205
 330
 17
 100
@@ -19025,7 +19049,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-205
+206
 330
 17
 100
@@ -19061,7 +19085,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-206
+207
 330
 17
 100
@@ -19085,7 +19109,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-207
+208
 330
 17
 100
@@ -19109,7 +19133,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-208
+209
 330
 17
 100
@@ -19141,7 +19165,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-209
+20A
 330
 17
 100
@@ -19209,7 +19233,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-20A
+20B
 330
 17
 100
@@ -19243,7 +19267,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-20B
+20C
 330
 17
 100
@@ -19277,7 +19301,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-20C
+20D
 330
 17
 100
@@ -19311,7 +19335,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-20D
+20E
 330
 17
 100
@@ -19363,7 +19387,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-20E
+20F
 330
 17
 100
@@ -19399,7 +19423,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-20F
+210
 330
 17
 100
@@ -19435,7 +19459,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-210
+211
 330
 17
 100
@@ -19469,7 +19493,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-211
+212
 330
 17
 100
@@ -19493,7 +19517,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-212
+213
 330
 17
 100
@@ -19527,7 +19551,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-213
+214
 330
 17
 100
@@ -19551,7 +19575,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-214
+215
 330
 17
 100
@@ -19585,7 +19609,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-215
+216
 330
 17
 100
@@ -19609,7 +19633,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-216
+217
 330
 17
 100
@@ -19633,7 +19657,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-217
+218
 330
 17
 100
@@ -19705,7 +19729,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-218
+219
 330
 17
 100
@@ -19753,7 +19777,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-219
+21A
 330
 17
 100
@@ -19801,7 +19825,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-21A
+21B
 330
 17
 100
@@ -19825,7 +19849,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-21B
+21C
 330
 17
 100
@@ -19849,7 +19873,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-21C
+21D
 330
 17
 100
@@ -19873,30 +19897,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-21D
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-256865.3383958325
- 20
--196767.95012742004
- 10
-256865.3383958325
- 20
--196710.29101729285
-  0
-LWPOLYLINE
-  5
 21E
 330
 17
@@ -19911,11 +19911,11 @@ AcDbPolyline
  70
 0
  10
-256558.02118493285
+256865.3383958325
  20
 -196767.95012742004
  10
-256558.02118493285
+256865.3383958325
  20
 -196710.29101729285
   0
@@ -19937,6 +19937,30 @@ AcDbPolyline
  10
 256558.02118493285
  20
+-196767.95012742004
+ 10
+256558.02118493285
+ 20
+-196710.29101729285
+  0
+LWPOLYLINE
+  5
+220
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+256558.02118493285
+ 20
 -196710.29101729285
  10
 256865.3383958325
@@ -19945,7 +19969,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-220
+221
 330
 17
 100
@@ -19969,7 +19993,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-221
+222
 330
 17
 100
@@ -20041,7 +20065,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-222
+223
 330
 17
 100
@@ -20089,7 +20113,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-223
+224
 330
 17
 100
@@ -20133,7 +20157,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-224
+225
 330
 17
 100
@@ -20205,7 +20229,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-225
+226
 330
 17
 100
@@ -20261,7 +20285,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-226
+227
 330
 17
 100
@@ -20309,7 +20333,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-227
+228
 330
 17
 100
@@ -20369,7 +20393,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-228
+229
 330
 17
 100
@@ -20425,7 +20449,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-229
+22A
 330
 17
 100
@@ -20449,7 +20473,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-22A
+22B
 330
 17
 100
@@ -20485,7 +20509,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-22B
+22C
 330
 17
 100
@@ -20525,7 +20549,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-22C
+22D
 330
 17
 100
@@ -20549,7 +20573,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-22D
+22E
 330
 17
 100
@@ -20573,7 +20597,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-22E
+22F
 330
 17
 100
@@ -20617,7 +20641,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-22F
+230
 330
 17
 100
@@ -20657,7 +20681,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-230
+231
 330
 17
 100
@@ -20681,7 +20705,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-231
+232
 330
 17
 100
@@ -20705,7 +20729,7 @@ AcDbPolyline
   0
 TEXT
   5
-232
+233
 330
 17
 100
@@ -20731,7 +20755,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-233
+234
 330
 17
 100
@@ -20755,7 +20779,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-234
+235
 330
 17
 100
@@ -20779,7 +20803,7 @@ AcDbPolyline
   0
 TEXT
   5
-235
+236
 330
 17
 100
@@ -20805,7 +20829,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-236
+237
 330
 17
 100
@@ -20829,7 +20853,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-237
+238
 330
 17
 100
@@ -20853,7 +20877,7 @@ AcDbPolyline
   0
 TEXT
   5
-238
+239
 330
 17
 100
@@ -20879,7 +20903,7 @@ AcDbText
   0
 TEXT
   5
-239
+23A
 330
 17
 100
@@ -20905,7 +20929,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-23A
+23B
 330
 17
 100
@@ -20929,7 +20953,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-23B
+23C
 330
 17
 100
@@ -20953,7 +20977,7 @@ AcDbPolyline
   0
 TEXT
   5
-23C
+23D
 330
 17
 100
@@ -20979,7 +21003,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-23D
+23E
 330
 17
 100
@@ -21051,7 +21075,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-23E
+23F
 330
 17
 100
@@ -21083,42 +21107,6 @@ AcDbPolyline
   0
 TEXT
   5
-23F
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbText
- 10
-249694.67979038152
- 20
--196910.0911328847
- 30
-0.0
- 40
-200.0
-  1
-1R
-  7
-中文
- 72
-1
- 11
-249694.67979038152
- 21
--196910.0911328847
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
 240
 330
 17
@@ -21129,6 +21117,42 @@ AcDbEntity
 100
 AcDbText
  10
+249694.67979038152
+ 20
+-196910.0911328847
+ 30
+0.0
+ 40
+200.0
+  1
+1R
+  7
+中文
+ 72
+1
+ 11
+249694.67979038152
+ 21
+-196910.0911328847
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+241
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbText
+ 10
 263438.6797903817
  20
 -188806.0911328809
@@ -21155,7 +21179,7 @@ AcDbText
   0
 TEXT
   5
-241
+242
 330
 17
 100
@@ -21191,7 +21215,7 @@ AcDbText
   0
 TEXT
   5
-242
+243
 330
 17
 100
@@ -21227,7 +21251,7 @@ AcDbText
   0
 TEXT
   5
-243
+244
 330
 17
 100
@@ -21263,7 +21287,7 @@ AcDbText
   0
 TEXT
   5
-244
+245
 330
 17
 100
@@ -21299,7 +21323,7 @@ AcDbText
   0
 TEXT
   5
-245
+246
 330
 17
 100
@@ -21335,7 +21359,7 @@ AcDbText
   0
 TEXT
   5
-246
+247
 330
 17
 100
@@ -21361,7 +21385,7 @@ AcDbText
   0
 TEXT
   5
-247
+248
 330
 17
 100
@@ -21399,7 +21423,7 @@ AcDbText
   0
 TEXT
   5
-248
+249
 330
 17
 100
@@ -21437,7 +21461,7 @@ AcDbText
   0
 TEXT
   5
-249
+24A
 330
 17
 100
@@ -21475,7 +21499,7 @@ AcDbText
   0
 TEXT
   5
-24A
+24B
 330
 17
 100
@@ -21513,7 +21537,7 @@ AcDbText
   0
 TEXT
   5
-24B
+24C
 330
 17
 100
@@ -21551,7 +21575,7 @@ AcDbText
   0
 TEXT
   5
-24C
+24D
 330
 17
 100
@@ -21589,7 +21613,7 @@ AcDbText
   0
 TEXT
   5
-24D
+24E
 330
 17
 100
@@ -21627,7 +21651,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-24E
+24F
 330
 17
 100
@@ -21683,7 +21707,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-24F
+250
 330
 17
 100
@@ -21707,7 +21731,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-250
+251
 330
 17
 100
@@ -21731,7 +21755,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-251
+252
 330
 17
 100
@@ -21763,7 +21787,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-252
+253
 330
 17
 100
@@ -21787,7 +21811,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-253
+254
 330
 17
 100
@@ -21811,7 +21835,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-254
+255
 330
 17
 100
@@ -21843,30 +21867,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-255
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-248135.90110959322
- 20
--188322.2931336424
- 10
-248285.90110959322
- 20
--188322.2931336424
-  0
-LWPOLYLINE
-  5
 256
 330
 17
@@ -21883,6 +21883,30 @@ AcDbPolyline
  10
 248135.90110959322
  20
+-188322.2931336424
+ 10
+248285.90110959322
+ 20
+-188322.2931336424
+  0
+LWPOLYLINE
+  5
+257
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+248135.90110959322
+ 20
 -188172.2931336424
  10
 248285.90110959322
@@ -21891,7 +21915,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-257
+258
 330
 17
 100
@@ -21915,7 +21939,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-258
+259
 330
 17
 100
@@ -21939,7 +21963,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-259
+25A
 330
 17
 100
@@ -21973,30 +21997,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-25A
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-247359.1581664789
- 20
--192405.3654926175
- 10
-247509.1581664789
- 20
--192405.3654926175
-  0
-LWPOLYLINE
-  5
 25B
 330
 17
@@ -22013,6 +22013,30 @@ AcDbPolyline
  10
 247359.1581664789
  20
+-192405.3654926175
+ 10
+247509.1581664789
+ 20
+-192405.3654926175
+  0
+LWPOLYLINE
+  5
+25C
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+247359.1581664789
+ 20
 -192255.3654926175
  10
 247509.1581664789
@@ -22021,7 +22045,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-25C
+25D
 330
 17
 100
@@ -22045,7 +22069,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-25D
+25E
 330
 17
 100
@@ -22069,7 +22093,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-25E
+25F
 330
 17
 100
@@ -22103,30 +22127,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-25F
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-246706.04178572667
- 20
--191854.3512001446
- 10
-246856.04178572667
- 20
--191854.3512001446
-  0
-LWPOLYLINE
-  5
 260
 330
 17
@@ -22143,11 +22143,11 @@ AcDbPolyline
  10
 246706.04178572667
  20
--191704.3512001446
+-191854.3512001446
  10
 246856.04178572667
  20
--191704.3512001446
+-191854.3512001446
   0
 LWPOLYLINE
   5
@@ -22167,6 +22167,30 @@ AcDbPolyline
  10
 246706.04178572667
  20
+-191704.3512001446
+ 10
+246856.04178572667
+ 20
+-191704.3512001446
+  0
+LWPOLYLINE
+  5
+262
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+246706.04178572667
+ 20
 -191779.3512001446
  10
 246830.55353572668
@@ -22175,7 +22199,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-262
+263
 330
 17
 100
@@ -22199,7 +22223,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-263
+264
 330
 17
 100
@@ -22233,30 +22257,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-264
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-246706.04178572667
- 20
--192124.2358300181
- 10
-246856.04178572667
- 20
--192124.2358300181
-  0
-LWPOLYLINE
-  5
 265
 330
 17
@@ -22273,6 +22273,30 @@ AcDbPolyline
  10
 246706.04178572667
  20
+-192124.2358300181
+ 10
+246856.04178572667
+ 20
+-192124.2358300181
+  0
+LWPOLYLINE
+  5
+266
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+246706.04178572667
+ 20
 -191974.2358300181
  10
 246856.04178572667
@@ -22281,7 +22305,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-266
+267
 330
 17
 100
@@ -22305,7 +22329,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-267
+268
 330
 17
 100
@@ -22329,7 +22353,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-268
+269
 330
 17
 100
@@ -22363,30 +22387,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-269
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-248507.74162774452
- 20
--191921.8223576246
- 10
-248657.74162774452
- 20
--191921.8223576246
-  0
-LWPOLYLINE
-  5
 26A
 330
 17
@@ -22403,6 +22403,30 @@ AcDbPolyline
  10
 248507.74162774452
  20
+-191921.8223576246
+ 10
+248657.74162774452
+ 20
+-191921.8223576246
+  0
+LWPOLYLINE
+  5
+26B
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+248507.74162774452
+ 20
 -191771.8223576246
  10
 248657.74162774452
@@ -22411,7 +22435,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-26B
+26C
 330
 17
 100
@@ -22435,7 +22459,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-26C
+26D
 330
 17
 100
@@ -22459,7 +22483,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-26D
+26E
 330
 17
 100
@@ -22493,30 +22517,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-26E
-330
-17
-100
-AcDbEntity
-  8
-01-既有-參考底圖
-100
-AcDbPolyline
- 90
-2
- 70
-0
- 10
-248496.4809372365
- 20
--191651.9378879385
- 10
-248646.4809372365
- 20
--191651.9378879385
-  0
-LWPOLYLINE
-  5
 26F
 330
 17
@@ -22533,6 +22533,30 @@ AcDbPolyline
  10
 248496.4809372365
  20
+-191651.9378879385
+ 10
+248646.4809372365
+ 20
+-191651.9378879385
+  0
+LWPOLYLINE
+  5
+270
+330
+17
+100
+AcDbEntity
+  8
+01-既有-參考底圖
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+248496.4809372365
+ 20
 -191501.9378879385
  10
 248646.4809372365
@@ -22541,7 +22565,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-270
+271
 330
 17
 100
@@ -22565,7 +22589,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-271
+272
 330
 17
 100
@@ -22589,7 +22613,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-272
+273
 330
 17
 100
@@ -22623,7 +22647,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-273
+274
 330
 17
 100
@@ -22647,7 +22671,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-274
+275
 330
 17
 100
@@ -22671,7 +22695,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-275
+276
 330
 17
 100
@@ -22703,7 +22727,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-276
+277
 330
 17
 100
@@ -22727,7 +22751,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-277
+278
 330
 17
 100
@@ -22751,7 +22775,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-278
+279
 330
 17
 100
@@ -22783,7 +22807,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-279
+27A
 330
 17
 100
@@ -22807,7 +22831,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-27A
+27B
 330
 17
 100
@@ -22831,7 +22855,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-27B
+27C
 330
 17
 100
@@ -22863,7 +22887,7 @@ AcDbPolyline
   0
 ARC
   5
-27C
+27D
 330
 17
 100
@@ -22889,7 +22913,7 @@ AcDbArc
   0
 ARC
   5
-27D
+27E
 330
 17
 100
@@ -22915,7 +22939,7 @@ AcDbArc
   0
 LWPOLYLINE
   5
-27E
+27F
 330
 17
 100
@@ -22987,7 +23011,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-27F
+280
 330
 17
 100
@@ -23007,7 +23031,7 @@ AcDbCircle
   0
 CIRCLE
   5
-280
+281
 330
 17
 100
@@ -23027,7 +23051,7 @@ AcDbCircle
   0
 CIRCLE
   5
-281
+282
 330
 17
 100
@@ -23047,7 +23071,7 @@ AcDbCircle
   0
 TEXT
   5
-282
+283
 330
 17
 100
@@ -23083,7 +23107,7 @@ AcDbText
   0
 CIRCLE
   5
-283
+284
 330
 17
 100
@@ -23103,7 +23127,7 @@ AcDbCircle
   0
 CIRCLE
   5
-284
+285
 330
 17
 100
@@ -23123,7 +23147,7 @@ AcDbCircle
   0
 CIRCLE
   5
-285
+286
 330
 17
 100
@@ -23143,7 +23167,7 @@ AcDbCircle
   0
 TEXT
   5
-286
+287
 330
 17
 100
@@ -23179,7 +23203,7 @@ AcDbText
   0
 CIRCLE
   5
-287
+288
 330
 17
 100
@@ -23199,7 +23223,7 @@ AcDbCircle
   0
 CIRCLE
   5
-288
+289
 330
 17
 100
@@ -23219,7 +23243,7 @@ AcDbCircle
   0
 CIRCLE
   5
-289
+28A
 330
 17
 100
@@ -23239,7 +23263,7 @@ AcDbCircle
   0
 TEXT
   5
-28A
+28B
 330
 17
 100
@@ -23275,7 +23299,7 @@ AcDbText
   0
 CIRCLE
   5
-28B
+28C
 330
 17
 100
@@ -23295,7 +23319,7 @@ AcDbCircle
   0
 CIRCLE
   5
-28C
+28D
 330
 17
 100
@@ -23315,7 +23339,7 @@ AcDbCircle
   0
 CIRCLE
   5
-28D
+28E
 330
 17
 100
@@ -23335,7 +23359,7 @@ AcDbCircle
   0
 TEXT
   5
-28E
+28F
 330
 17
 100
@@ -23371,7 +23395,7 @@ AcDbText
   0
 CIRCLE
   5
-28F
+290
 330
 17
 100
@@ -23391,7 +23415,7 @@ AcDbCircle
   0
 CIRCLE
   5
-290
+291
 330
 17
 100
@@ -23411,7 +23435,7 @@ AcDbCircle
   0
 CIRCLE
   5
-291
+292
 330
 17
 100
@@ -23431,7 +23455,7 @@ AcDbCircle
   0
 TEXT
   5
-292
+293
 330
 17
 100
@@ -23467,7 +23491,7 @@ AcDbText
   0
 CIRCLE
   5
-293
+294
 330
 17
 100
@@ -23487,7 +23511,7 @@ AcDbCircle
   0
 CIRCLE
   5
-294
+295
 330
 17
 100
@@ -23507,7 +23531,7 @@ AcDbCircle
   0
 CIRCLE
   5
-295
+296
 330
 17
 100
@@ -23527,7 +23551,7 @@ AcDbCircle
   0
 TEXT
   5
-296
+297
 330
 17
 100
@@ -23563,7 +23587,7 @@ AcDbText
   0
 CIRCLE
   5
-297
+298
 330
 17
 100
@@ -23583,7 +23607,7 @@ AcDbCircle
   0
 CIRCLE
   5
-298
+299
 330
 17
 100
@@ -23603,7 +23627,7 @@ AcDbCircle
   0
 CIRCLE
   5
-299
+29A
 330
 17
 100
@@ -23623,7 +23647,7 @@ AcDbCircle
   0
 TEXT
   5
-29A
+29B
 330
 17
 100
@@ -23659,7 +23683,7 @@ AcDbText
   0
 CIRCLE
   5
-29B
+29C
 330
 17
 100
@@ -23679,7 +23703,7 @@ AcDbCircle
   0
 CIRCLE
   5
-29C
+29D
 330
 17
 100
@@ -23699,7 +23723,7 @@ AcDbCircle
   0
 CIRCLE
   5
-29D
+29E
 330
 17
 100
@@ -23719,7 +23743,7 @@ AcDbCircle
   0
 TEXT
   5
-29E
+29F
 330
 17
 100
@@ -23755,7 +23779,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-29F
+2A0
 330
 17
 100
@@ -23791,7 +23815,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A0
+2A1
 330
 17
 100
@@ -23827,7 +23851,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A1
+2A2
 330
 17
 100
@@ -23863,7 +23887,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2A2
+2A3
 330
 17
 100
@@ -23899,7 +23923,7 @@ AcDbPolyline
   0
 TEXT
   5
-2A3
+2A4
 330
 17
 100
@@ -23935,7 +23959,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2A4
+2A5
 330
 17
 100
@@ -23975,7 +23999,7 @@ AcDbPolyline
   0
 TEXT
   5
-2A5
+2A6
 330
 17
 100
@@ -24013,7 +24037,7 @@ AcDbText
   0
 HATCH
   5
-2A6
+2A7
 330
 17
 100
@@ -24057,11 +24081,11 @@ DOTS
  20
 -191982.0
  10
-261011.0
+259411.0
  20
 -191982.0
  10
-261011.0
+259411.0
  20
 -193082.0
  10
@@ -24098,104 +24122,6 @@ DOTS
 0.0
  49
 -19.05
- 98
-0
-  0
-HATCH
-  5
-2A7
-330
-17
-100
-AcDbEntity
-  8
-40-鋪面-植草磚
- 62
-62
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-NET
- 70
-0
- 71
-0
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-4
- 10
-249311.0
- 20
--191432.0
- 10
-259811.0
- 20
--191432.0
- 10
-259811.0
- 20
--191982.0
- 10
-249311.0
- 20
--191982.0
- 97
-0
- 75
-1
- 76
-1
- 52
-0.0
- 41
-16.0
- 77
-0
- 78
-2
- 53
-0.0
- 43
-0.0
- 44
-0.0
- 45
-0.0
- 46
-50.8
- 79
-0
- 53
-90.0
- 43
-0.0
- 44
-0.0
- 45
--50.8
- 46
-0.0
- 79
-0
  98
 0
   0
@@ -24243,13 +24169,111 @@ NET
  10
 249311.0
  20
--192532.0
+-191432.0
  10
-259811.0
+258011.0
+ 20
+-191432.0
+ 10
+258011.0
+ 20
+-191982.0
+ 10
+249311.0
+ 20
+-191982.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 52
+0.0
+ 41
+16.0
+ 77
+0
+ 78
+2
+ 53
+0.0
+ 43
+0.0
+ 44
+0.0
+ 45
+0.0
+ 46
+50.8
+ 79
+0
+ 53
+90.0
+ 43
+0.0
+ 44
+0.0
+ 45
+-50.8
+ 46
+0.0
+ 79
+0
+ 98
+0
+  0
+HATCH
+  5
+2A9
+330
+17
+100
+AcDbEntity
+  8
+40-鋪面-植草磚
+ 62
+62
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+NET
+ 70
+0
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+249311.0
  20
 -192532.0
  10
-259811.0
+258011.0
+ 20
+-192532.0
+ 10
+258011.0
  20
 -193082.0
  10
@@ -24299,7 +24323,7 @@ NET
   0
 LWPOLYLINE
   5
-2A9
+2AA
 330
 17
 100
@@ -24331,7 +24355,7 @@ AcDbPolyline
   0
 TEXT
   5
-2AA
+2AB
 330
 17
 100
@@ -24367,7 +24391,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2AB
+2AC
 330
 17
 100
@@ -24399,7 +24423,7 @@ AcDbPolyline
   0
 TEXT
   5
-2AC
+2AD
 330
 17
 100
@@ -24435,7 +24459,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2AD
+2AE
 330
 17
 100
@@ -24467,7 +24491,7 @@ AcDbPolyline
   0
 TEXT
   5
-2AE
+2AF
 330
 17
 100
@@ -24503,7 +24527,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2AF
+2B0
 330
 17
 100
@@ -24535,7 +24559,7 @@ AcDbPolyline
   0
 TEXT
   5
-2B0
+2B1
 330
 17
 100
@@ -24571,7 +24595,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2B1
+2B2
 330
 17
 100
@@ -24603,7 +24627,7 @@ AcDbPolyline
   0
 TEXT
   5
-2B2
+2B3
 330
 17
 100
@@ -24639,7 +24663,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2B3
+2B4
 330
 17
 100
@@ -24671,7 +24695,7 @@ AcDbPolyline
   0
 TEXT
   5
-2B4
+2B5
 330
 17
 100
@@ -24707,7 +24731,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2B5
+2B6
 330
 17
 100
@@ -24739,7 +24763,7 @@ AcDbPolyline
   0
 TEXT
   5
-2B6
+2B7
 330
 17
 100
@@ -24775,7 +24799,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2B7
+2B8
 330
 17
 100
@@ -24807,7 +24831,7 @@ AcDbPolyline
   0
 TEXT
   5
-2B8
+2B9
 330
 17
 100
@@ -24843,7 +24867,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2B9
+2BA
 330
 17
 100
@@ -24875,7 +24899,7 @@ AcDbPolyline
   0
 TEXT
   5
-2BA
+2BB
 330
 17
 100
@@ -24911,7 +24935,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2BB
+2BC
 330
 17
 100
@@ -24943,7 +24967,7 @@ AcDbPolyline
   0
 TEXT
   5
-2BC
+2BD
 330
 17
 100
@@ -24979,7 +25003,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2BD
+2BE
 330
 17
 100
@@ -25011,7 +25035,7 @@ AcDbPolyline
   0
 TEXT
   5
-2BE
+2BF
 330
 17
 100
@@ -25047,7 +25071,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2BF
+2C0
 330
 17
 100
@@ -25079,7 +25103,7 @@ AcDbPolyline
   0
 TEXT
   5
-2C0
+2C1
 330
 17
 100
@@ -25115,7 +25139,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2C1
+2C2
 330
 17
 100
@@ -25147,7 +25171,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2C2
+2C3
 330
 17
 100
@@ -25179,7 +25203,7 @@ AcDbPolyline
   0
 TEXT
   5
-2C3
+2C4
 330
 17
 100
@@ -25215,7 +25239,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2C4
+2C5
 330
 17
 100
@@ -25247,7 +25271,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2C5
+2C6
 330
 17
 100
@@ -25279,7 +25303,7 @@ AcDbPolyline
   0
 TEXT
   5
-2C6
+2C7
 330
 17
 100
@@ -25315,7 +25339,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2C7
+2C8
 330
 17
 100
@@ -25347,7 +25371,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2C8
+2C9
 330
 17
 100
@@ -25379,7 +25403,7 @@ AcDbPolyline
   0
 TEXT
   5
-2C9
+2CA
 330
 17
 100
@@ -25415,7 +25439,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2CA
+2CB
 330
 17
 100
@@ -25447,7 +25471,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2CB
+2CC
 330
 17
 100
@@ -25479,7 +25503,7 @@ AcDbPolyline
   0
 TEXT
   5
-2CC
+2CD
 330
 17
 100
@@ -25515,7 +25539,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2CD
+2CE
 330
 17
 100
@@ -25547,7 +25571,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2CE
+2CF
 330
 17
 100
@@ -25579,7 +25603,7 @@ AcDbPolyline
   0
 TEXT
   5
-2CF
+2D0
 330
 17
 100
@@ -25615,7 +25639,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2D0
+2D1
 330
 17
 100
@@ -25647,7 +25671,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2D1
+2D2
 330
 17
 100
@@ -25679,7 +25703,7 @@ AcDbPolyline
   0
 TEXT
   5
-2D2
+2D3
 330
 17
 100
@@ -25715,7 +25739,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2D3
+2D4
 330
 17
 100
@@ -25747,7 +25771,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2D4
+2D5
 330
 17
 100
@@ -25779,7 +25803,7 @@ AcDbPolyline
   0
 TEXT
   5
-2D5
+2D6
 330
 17
 100
@@ -25815,7 +25839,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2D6
+2D7
 330
 17
 100
@@ -25847,7 +25871,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2D7
+2D8
 330
 17
 100
@@ -25879,7 +25903,7 @@ AcDbPolyline
   0
 TEXT
   5
-2D8
+2D9
 330
 17
 100
@@ -25915,7 +25939,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2D9
+2DA
 330
 17
 100
@@ -25947,7 +25971,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2DA
+2DB
 330
 17
 100
@@ -25979,7 +26003,7 @@ AcDbPolyline
   0
 TEXT
   5
-2DB
+2DC
 330
 17
 100
@@ -26015,7 +26039,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2DC
+2DD
 330
 17
 100
@@ -26047,7 +26071,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2DD
+2DE
 330
 17
 100
@@ -26079,7 +26103,7 @@ AcDbPolyline
   0
 TEXT
   5
-2DE
+2DF
 330
 17
 100
@@ -26115,7 +26139,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2DF
+2E0
 330
 17
 100
@@ -26147,7 +26171,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E0
+2E1
 330
 17
 100
@@ -26179,7 +26203,7 @@ AcDbPolyline
   0
 TEXT
   5
-2E1
+2E2
 330
 17
 100
@@ -26215,7 +26239,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2E2
+2E3
 330
 17
 100
@@ -26247,7 +26271,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E3
+2E4
 330
 17
 100
@@ -26279,7 +26303,7 @@ AcDbPolyline
   0
 TEXT
   5
-2E4
+2E5
 330
 17
 100
@@ -26315,7 +26339,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2E5
+2E6
 330
 17
 100
@@ -26347,7 +26371,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E6
+2E7
 330
 17
 100
@@ -26379,7 +26403,7 @@ AcDbPolyline
   0
 TEXT
   5
-2E7
+2E8
 330
 17
 100
@@ -26415,7 +26439,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2E8
+2E9
 330
 17
 100
@@ -26447,7 +26471,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2E9
+2EA
 330
 17
 100
@@ -26479,7 +26503,7 @@ AcDbPolyline
   0
 TEXT
   5
-2EA
+2EB
 330
 17
 100
@@ -26515,7 +26539,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2EB
+2EC
 330
 17
 100
@@ -26547,7 +26571,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2EC
+2ED
 330
 17
 100
@@ -26579,7 +26603,7 @@ AcDbPolyline
   0
 TEXT
   5
-2ED
+2EE
 330
 17
 100
@@ -26615,7 +26639,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2EE
+2EF
 330
 17
 100
@@ -26647,7 +26671,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2EF
+2F0
 330
 17
 100
@@ -26679,7 +26703,7 @@ AcDbPolyline
   0
 TEXT
   5
-2F0
+2F1
 330
 17
 100
@@ -26715,7 +26739,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2F1
+2F2
 330
 17
 100
@@ -26747,7 +26771,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F2
+2F3
 330
 17
 100
@@ -26779,7 +26803,7 @@ AcDbPolyline
   0
 TEXT
   5
-2F3
+2F4
 330
 17
 100
@@ -26815,7 +26839,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2F4
+2F5
 330
 17
 100
@@ -26847,7 +26871,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F5
+2F6
 330
 17
 100
@@ -26879,7 +26903,7 @@ AcDbPolyline
   0
 TEXT
   5
-2F6
+2F7
 330
 17
 100
@@ -26915,7 +26939,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2F7
+2F8
 330
 17
 100
@@ -26947,7 +26971,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2F8
+2F9
 330
 17
 100
@@ -26979,7 +27003,7 @@ AcDbPolyline
   0
 TEXT
   5
-2F9
+2FA
 330
 17
 100
@@ -27015,7 +27039,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2FA
+2FB
 330
 17
 100
@@ -27047,7 +27071,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2FB
+2FC
 330
 17
 100
@@ -27079,7 +27103,7 @@ AcDbPolyline
   0
 TEXT
   5
-2FC
+2FD
 330
 17
 100
@@ -27115,7 +27139,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2FD
+2FE
 330
 17
 100
@@ -27147,7 +27171,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-2FE
+2FF
 330
 17
 100
@@ -27179,7 +27203,7 @@ AcDbPolyline
   0
 TEXT
   5
-2FF
+300
 330
 17
 100
@@ -27215,7 +27239,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-300
+301
 330
 17
 100
@@ -27247,7 +27271,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-301
+302
 330
 17
 100
@@ -27279,7 +27303,7 @@ AcDbPolyline
   0
 TEXT
   5
-302
+303
 330
 17
 100
@@ -27315,7 +27339,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-303
+304
 330
 17
 100
@@ -27347,7 +27371,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-304
+305
 330
 17
 100
@@ -27379,7 +27403,7 @@ AcDbPolyline
   0
 TEXT
   5
-305
+306
 330
 17
 100
@@ -27415,7 +27439,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-306
+307
 330
 17
 100
@@ -27447,7 +27471,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-307
+308
 330
 17
 100
@@ -27479,7 +27503,7 @@ AcDbPolyline
   0
 TEXT
   5
-308
+309
 330
 17
 100
@@ -27515,7 +27539,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-309
+30A
 330
 17
 100
@@ -27547,7 +27571,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-30A
+30B
 330
 17
 100
@@ -27579,7 +27603,7 @@ AcDbPolyline
   0
 TEXT
   5
-30B
+30C
 330
 17
 100
@@ -27615,7 +27639,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-30C
+30D
 330
 17
 100
@@ -27647,7 +27671,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-30D
+30E
 330
 17
 100
@@ -27679,7 +27703,7 @@ AcDbPolyline
   0
 TEXT
   5
-30E
+30F
 330
 17
 100
@@ -27715,7 +27739,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-30F
+310
 330
 17
 100
@@ -27747,7 +27771,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-310
+311
 330
 17
 100
@@ -27779,7 +27803,7 @@ AcDbPolyline
   0
 TEXT
   5
-311
+312
 330
 17
 100
@@ -27815,7 +27839,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-312
+313
 330
 17
 100
@@ -27847,7 +27871,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-313
+314
 330
 17
 100
@@ -27879,7 +27903,7 @@ AcDbPolyline
   0
 TEXT
   5
-314
+315
 330
 17
 100
@@ -27915,807 +27939,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-315
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257811.0
- 20
--191432.0
- 10
-258061.0
- 20
--191432.0
- 10
-258061.0
- 20
--191982.0
- 10
-257811.0
- 20
--191982.0
-  0
-LWPOLYLINE
-  5
 316
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257861.0
- 20
--191504.0
- 10
-258011.0
- 20
--191504.0
- 10
-258011.0
- 20
--191520.0
- 10
-257861.0
- 20
--191520.0
-  0
-TEXT
-  5
-317
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-257936.0
- 20
--191707.0
- 30
-0.0
- 40
-45.0
-  1
-35
-  7
-中文
- 72
-1
- 11
-257936.0
- 21
--191707.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-318
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258061.0
- 20
--191432.0
- 10
-258311.0
- 20
--191432.0
- 10
-258311.0
- 20
--191982.0
- 10
-258061.0
- 20
--191982.0
-  0
-LWPOLYLINE
-  5
-319
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258111.0
- 20
--191504.0
- 10
-258261.0
- 20
--191504.0
- 10
-258261.0
- 20
--191520.0
- 10
-258111.0
- 20
--191520.0
-  0
-TEXT
-  5
-31A
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-258186.0
- 20
--191707.0
- 30
-0.0
- 40
-45.0
-  1
-36
-  7
-中文
- 72
-1
- 11
-258186.0
- 21
--191707.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-31B
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258311.0
- 20
--191432.0
- 10
-258561.0
- 20
--191432.0
- 10
-258561.0
- 20
--191982.0
- 10
-258311.0
- 20
--191982.0
-  0
-LWPOLYLINE
-  5
-31C
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258361.0
- 20
--191504.0
- 10
-258511.0
- 20
--191504.0
- 10
-258511.0
- 20
--191520.0
- 10
-258361.0
- 20
--191520.0
-  0
-TEXT
-  5
-31D
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-258436.0
- 20
--191707.0
- 30
-0.0
- 40
-45.0
-  1
-37
-  7
-中文
- 72
-1
- 11
-258436.0
- 21
--191707.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-31E
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258561.0
- 20
--191432.0
- 10
-258811.0
- 20
--191432.0
- 10
-258811.0
- 20
--191982.0
- 10
-258561.0
- 20
--191982.0
-  0
-LWPOLYLINE
-  5
-31F
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258611.0
- 20
--191504.0
- 10
-258761.0
- 20
--191504.0
- 10
-258761.0
- 20
--191520.0
- 10
-258611.0
- 20
--191520.0
-  0
-TEXT
-  5
-320
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-258686.0
- 20
--191707.0
- 30
-0.0
- 40
-45.0
-  1
-38
-  7
-中文
- 72
-1
- 11
-258686.0
- 21
--191707.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-321
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258811.0
- 20
--191432.0
- 10
-259061.0
- 20
--191432.0
- 10
-259061.0
- 20
--191982.0
- 10
-258811.0
- 20
--191982.0
-  0
-LWPOLYLINE
-  5
-322
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258861.0
- 20
--191504.0
- 10
-259011.0
- 20
--191504.0
- 10
-259011.0
- 20
--191520.0
- 10
-258861.0
- 20
--191520.0
-  0
-TEXT
-  5
-323
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-258936.0
- 20
--191707.0
- 30
-0.0
- 40
-45.0
-  1
-39
-  7
-中文
- 72
-1
- 11
-258936.0
- 21
--191707.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-324
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259061.0
- 20
--191432.0
- 10
-259311.0
- 20
--191432.0
- 10
-259311.0
- 20
--191982.0
- 10
-259061.0
- 20
--191982.0
-  0
-LWPOLYLINE
-  5
-325
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259111.0
- 20
--191504.0
- 10
-259261.0
- 20
--191504.0
- 10
-259261.0
- 20
--191520.0
- 10
-259111.0
- 20
--191520.0
-  0
-TEXT
-  5
-326
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-259186.0
- 20
--191707.0
- 30
-0.0
- 40
-45.0
-  1
-40
-  7
-中文
- 72
-1
- 11
-259186.0
- 21
--191707.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-327
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259311.0
- 20
--191432.0
- 10
-259561.0
- 20
--191432.0
- 10
-259561.0
- 20
--191982.0
- 10
-259311.0
- 20
--191982.0
-  0
-LWPOLYLINE
-  5
-328
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259361.0
- 20
--191504.0
- 10
-259511.0
- 20
--191504.0
- 10
-259511.0
- 20
--191520.0
- 10
-259361.0
- 20
--191520.0
-  0
-TEXT
-  5
-329
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-259436.0
- 20
--191707.0
- 30
-0.0
- 40
-45.0
-  1
-41
-  7
-中文
- 72
-1
- 11
-259436.0
- 21
--191707.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-32A
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259561.0
- 20
--191432.0
- 10
-259811.0
- 20
--191432.0
- 10
-259811.0
- 20
--191982.0
- 10
-259561.0
- 20
--191982.0
-  0
-LWPOLYLINE
-  5
-32B
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259611.0
- 20
--191504.0
- 10
-259761.0
- 20
--191504.0
- 10
-259761.0
- 20
--191520.0
- 10
-259611.0
- 20
--191520.0
-  0
-TEXT
-  5
-32C
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-259686.0
- 20
--191707.0
- 30
-0.0
- 40
-45.0
-  1
-42
-  7
-中文
- 72
-1
- 11
-259686.0
- 21
--191707.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-32D
 330
 17
 100
@@ -28747,7 +27971,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32E
+317
 330
 17
 100
@@ -28779,7 +28003,7 @@ AcDbPolyline
   0
 LINE
   5
-32F
+318
 330
 17
 100
@@ -28803,7 +28027,7 @@ AcDbLine
   0
 LINE
   5
-330
+319
 330
 17
 100
@@ -28827,7 +28051,7 @@ AcDbLine
   0
 LINE
   5
-331
+31A
 330
 17
 100
@@ -28851,7 +28075,7 @@ AcDbLine
   0
 LINE
   5
-332
+31B
 330
 17
 100
@@ -28875,7 +28099,7 @@ AcDbLine
   0
 LINE
   5
-333
+31C
 330
 17
 100
@@ -28899,7 +28123,7 @@ AcDbLine
   0
 LINE
   5
-334
+31D
 330
 17
 100
@@ -28923,7 +28147,7 @@ AcDbLine
   0
 LINE
   5
-335
+31E
 330
 17
 100
@@ -28947,7 +28171,7 @@ AcDbLine
   0
 LINE
   5
-336
+31F
 330
 17
 100
@@ -28971,7 +28195,7 @@ AcDbLine
   0
 LINE
   5
-337
+320
 330
 17
 100
@@ -28995,7 +28219,7 @@ AcDbLine
   0
 LINE
   5
-338
+321
 330
 17
 100
@@ -29019,7 +28243,7 @@ AcDbLine
   0
 TEXT
   5
-339
+322
 330
 17
 100
@@ -29046,6 +28270,682 @@ AcDbText
 249411.0
  21
 -192742.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+323
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車擋
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+249361.0
+ 20
+-193044.0
+ 10
+249461.0
+ 20
+-193044.0
+ 10
+249461.0
+ 20
+-193060.0
+ 10
+249361.0
+ 20
+-193060.0
+  0
+TEXT
+  5
+324
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位編號
+100
+AcDbText
+ 10
+249411.0
+ 20
+-192892.0
+ 30
+0.0
+ 40
+45.0
+  1
+35
+  7
+中文
+ 72
+1
+ 11
+249411.0
+ 21
+-192892.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+325
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+249661.0
+ 20
+-192532.0
+ 10
+250011.0
+ 20
+-192532.0
+ 10
+250011.0
+ 20
+-193132.0
+ 10
+249661.0
+ 20
+-193132.0
+  0
+LWPOLYLINE
+  5
+326
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+249661.0
+ 20
+-192532.0
+ 10
+249811.0
+ 20
+-192532.0
+ 10
+249811.0
+ 20
+-193132.0
+ 10
+249661.0
+ 20
+-193132.0
+  0
+LINE
+  5
+327
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-192532.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-192682.0
+ 31
+0.0
+  0
+LINE
+  5
+328
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-192592.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-192742.0
+ 31
+0.0
+  0
+LINE
+  5
+329
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-192652.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-192802.0
+ 31
+0.0
+  0
+LINE
+  5
+32A
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-192712.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-192862.0
+ 31
+0.0
+  0
+LINE
+  5
+32B
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-192772.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-192922.0
+ 31
+0.0
+  0
+LINE
+  5
+32C
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-192832.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-192982.0
+ 31
+0.0
+  0
+LINE
+  5
+32D
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-192892.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-193042.0
+ 31
+0.0
+  0
+LINE
+  5
+32E
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-192952.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-193102.0
+ 31
+0.0
+  0
+LINE
+  5
+32F
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-193012.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-193132.0
+ 31
+0.0
+  0
+LINE
+  5
+330
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbLine
+ 10
+249661.0
+ 20
+-193072.0
+ 30
+0.0
+ 11
+249811.0
+ 21
+-193132.0
+ 31
+0.0
+  0
+TEXT
+  5
+331
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-無障礙
+100
+AcDbText
+ 10
+249761.0
+ 20
+-192742.0
+ 30
+0.0
+ 40
+45.0
+  1
+無障礙
+  7
+中文
+ 72
+1
+ 11
+249761.0
+ 21
+-192742.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+332
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車擋
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+249711.0
+ 20
+-193044.0
+ 10
+249811.0
+ 20
+-193044.0
+ 10
+249811.0
+ 20
+-193060.0
+ 10
+249711.0
+ 20
+-193060.0
+  0
+TEXT
+  5
+333
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位編號
+100
+AcDbText
+ 10
+249761.0
+ 20
+-192892.0
+ 30
+0.0
+ 40
+45.0
+  1
+36
+  7
+中文
+ 72
+1
+ 11
+249761.0
+ 21
+-192892.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+334
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-一般
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+250011.0
+ 20
+-192532.0
+ 10
+250261.0
+ 20
+-192532.0
+ 10
+250261.0
+ 20
+-193082.0
+ 10
+250011.0
+ 20
+-193082.0
+  0
+LWPOLYLINE
+  5
+335
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車擋
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+250061.0
+ 20
+-192994.0
+ 10
+250211.0
+ 20
+-192994.0
+ 10
+250211.0
+ 20
+-193010.0
+ 10
+250061.0
+ 20
+-193010.0
+  0
+TEXT
+  5
+336
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位編號
+100
+AcDbText
+ 10
+250136.0
+ 20
+-192807.0
+ 30
+0.0
+ 40
+45.0
+  1
+37
+  7
+中文
+ 72
+1
+ 11
+250136.0
+ 21
+-192807.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+337
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-一般
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+250261.0
+ 20
+-192532.0
+ 10
+250511.0
+ 20
+-192532.0
+ 10
+250511.0
+ 20
+-193082.0
+ 10
+250261.0
+ 20
+-193082.0
+  0
+LWPOLYLINE
+  5
+338
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車擋
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+250311.0
+ 20
+-192994.0
+ 10
+250461.0
+ 20
+-192994.0
+ 10
+250461.0
+ 20
+-193010.0
+ 10
+250311.0
+ 20
+-193010.0
+  0
+TEXT
+  5
+339
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位編號
+100
+AcDbText
+ 10
+250386.0
+ 20
+-192807.0
+ 30
+0.0
+ 40
+45.0
+  1
+38
+  7
+中文
+ 72
+1
+ 11
+250386.0
+ 21
+-192807.0
  31
 0.0
 100
@@ -29061,6 +28961,38 @@ LWPOLYLINE
 100
 AcDbEntity
   8
+10-交通-車位-一般
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+250511.0
+ 20
+-192532.0
+ 10
+250761.0
+ 20
+-192532.0
+ 10
+250761.0
+ 20
+-193082.0
+ 10
+250511.0
+ 20
+-193082.0
+  0
+LWPOLYLINE
+  5
+33B
+330
+17
+100
+AcDbEntity
+  8
 10-交通-車擋
 100
 AcDbPolyline
@@ -29069,25 +29001,25 @@ AcDbPolyline
  70
 1
  10
-249361.0
+250561.0
  20
--193044.0
+-192994.0
  10
-249461.0
+250711.0
  20
--193044.0
+-192994.0
  10
-249461.0
+250711.0
  20
--193060.0
+-193010.0
  10
-249361.0
+250561.0
  20
--193060.0
+-193010.0
   0
 TEXT
   5
-33B
+33C
 330
 17
 100
@@ -29097,9 +29029,409 @@ AcDbEntity
 100
 AcDbText
  10
-249411.0
+250636.0
  20
--192892.0
+-192807.0
+ 30
+0.0
+ 40
+45.0
+  1
+39
+  7
+中文
+ 72
+1
+ 11
+250636.0
+ 21
+-192807.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+33D
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-一般
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+250761.0
+ 20
+-192532.0
+ 10
+251011.0
+ 20
+-192532.0
+ 10
+251011.0
+ 20
+-193082.0
+ 10
+250761.0
+ 20
+-193082.0
+  0
+LWPOLYLINE
+  5
+33E
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車擋
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+250811.0
+ 20
+-192994.0
+ 10
+250961.0
+ 20
+-192994.0
+ 10
+250961.0
+ 20
+-193010.0
+ 10
+250811.0
+ 20
+-193010.0
+  0
+TEXT
+  5
+33F
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位編號
+100
+AcDbText
+ 10
+250886.0
+ 20
+-192807.0
+ 30
+0.0
+ 40
+45.0
+  1
+40
+  7
+中文
+ 72
+1
+ 11
+250886.0
+ 21
+-192807.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+340
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-一般
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+251011.0
+ 20
+-192532.0
+ 10
+251261.0
+ 20
+-192532.0
+ 10
+251261.0
+ 20
+-193082.0
+ 10
+251011.0
+ 20
+-193082.0
+  0
+LWPOLYLINE
+  5
+341
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車擋
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+251061.0
+ 20
+-192994.0
+ 10
+251211.0
+ 20
+-192994.0
+ 10
+251211.0
+ 20
+-193010.0
+ 10
+251061.0
+ 20
+-193010.0
+  0
+TEXT
+  5
+342
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位編號
+100
+AcDbText
+ 10
+251136.0
+ 20
+-192807.0
+ 30
+0.0
+ 40
+45.0
+  1
+41
+  7
+中文
+ 72
+1
+ 11
+251136.0
+ 21
+-192807.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+343
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-一般
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+251261.0
+ 20
+-192532.0
+ 10
+251511.0
+ 20
+-192532.0
+ 10
+251511.0
+ 20
+-193082.0
+ 10
+251261.0
+ 20
+-193082.0
+  0
+LWPOLYLINE
+  5
+344
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車擋
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+251311.0
+ 20
+-192994.0
+ 10
+251461.0
+ 20
+-192994.0
+ 10
+251461.0
+ 20
+-193010.0
+ 10
+251311.0
+ 20
+-193010.0
+  0
+TEXT
+  5
+345
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位編號
+100
+AcDbText
+ 10
+251386.0
+ 20
+-192807.0
+ 30
+0.0
+ 40
+45.0
+  1
+42
+  7
+中文
+ 72
+1
+ 11
+251386.0
+ 21
+-192807.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+346
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位-一般
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+251511.0
+ 20
+-192532.0
+ 10
+251761.0
+ 20
+-192532.0
+ 10
+251761.0
+ 20
+-193082.0
+ 10
+251511.0
+ 20
+-193082.0
+  0
+LWPOLYLINE
+  5
+347
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車擋
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+251561.0
+ 20
+-192994.0
+ 10
+251711.0
+ 20
+-192994.0
+ 10
+251711.0
+ 20
+-193010.0
+ 10
+251561.0
+ 20
+-193010.0
+  0
+TEXT
+  5
+348
+330
+17
+100
+AcDbEntity
+  8
+10-交通-車位編號
+100
+AcDbText
+ 10
+251636.0
+ 20
+-192807.0
  30
 0.0
  40
@@ -29111,349 +29443,9 @@ AcDbText
  72
 1
  11
-249411.0
+251636.0
  21
--192892.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-33C
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-249661.0
- 20
--192532.0
- 10
-250011.0
- 20
--192532.0
- 10
-250011.0
- 20
--193132.0
- 10
-249661.0
- 20
--193132.0
-  0
-LWPOLYLINE
-  5
-33D
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-249661.0
- 20
--192532.0
- 10
-249811.0
- 20
--192532.0
- 10
-249811.0
- 20
--193132.0
- 10
-249661.0
- 20
--193132.0
-  0
-LINE
-  5
-33E
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--192532.0
- 30
-0.0
- 11
-249811.0
- 21
--192682.0
- 31
-0.0
-  0
-LINE
-  5
-33F
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--192592.0
- 30
-0.0
- 11
-249811.0
- 21
--192742.0
- 31
-0.0
-  0
-LINE
-  5
-340
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--192652.0
- 30
-0.0
- 11
-249811.0
- 21
--192802.0
- 31
-0.0
-  0
-LINE
-  5
-341
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--192712.0
- 30
-0.0
- 11
-249811.0
- 21
--192862.0
- 31
-0.0
-  0
-LINE
-  5
-342
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--192772.0
- 30
-0.0
- 11
-249811.0
- 21
--192922.0
- 31
-0.0
-  0
-LINE
-  5
-343
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--192832.0
- 30
-0.0
- 11
-249811.0
- 21
--192982.0
- 31
-0.0
-  0
-LINE
-  5
-344
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--192892.0
- 30
-0.0
- 11
-249811.0
- 21
--193042.0
- 31
-0.0
-  0
-LINE
-  5
-345
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--192952.0
- 30
-0.0
- 11
-249811.0
- 21
--193102.0
- 31
-0.0
-  0
-LINE
-  5
-346
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--193012.0
- 30
-0.0
- 11
-249811.0
- 21
--193132.0
- 31
-0.0
-  0
-LINE
-  5
-347
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbLine
- 10
-249661.0
- 20
--193072.0
- 30
-0.0
- 11
-249811.0
- 21
--193132.0
- 31
-0.0
-  0
-TEXT
-  5
-348
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-無障礙
-100
-AcDbText
- 10
-249761.0
- 20
--192742.0
- 30
-0.0
- 40
-45.0
-  1
-無障礙
-  7
-中文
- 72
-1
- 11
-249761.0
- 21
--192742.0
+-192807.0
  31
 0.0
 100
@@ -29469,6 +29461,38 @@ LWPOLYLINE
 100
 AcDbEntity
   8
+10-交通-車位-一般
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+251761.0
+ 20
+-192532.0
+ 10
+252011.0
+ 20
+-192532.0
+ 10
+252011.0
+ 20
+-193082.0
+ 10
+251761.0
+ 20
+-193082.0
+  0
+LWPOLYLINE
+  5
+34A
+330
+17
+100
+AcDbEntity
+  8
 10-交通-車擋
 100
 AcDbPolyline
@@ -29477,25 +29501,25 @@ AcDbPolyline
  70
 1
  10
-249711.0
+251811.0
  20
--193044.0
+-192994.0
  10
-249811.0
+251961.0
  20
--193044.0
+-192994.0
  10
-249811.0
+251961.0
  20
--193060.0
+-193010.0
  10
-249711.0
+251811.0
  20
--193060.0
+-193010.0
   0
 TEXT
   5
-34A
+34B
 330
 17
 100
@@ -29505,9 +29529,9 @@ AcDbEntity
 100
 AcDbText
  10
-249761.0
+251886.0
  20
--192892.0
+-192807.0
  30
 0.0
  40
@@ -29519,9 +29543,9 @@ AcDbText
  72
 1
  11
-249761.0
+251886.0
  21
--192892.0
+-192807.0
  31
 0.0
 100
@@ -29531,7 +29555,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-34B
+34C
 330
 17
 100
@@ -29545,25 +29569,25 @@ AcDbPolyline
  70
 1
  10
-250011.0
+252011.0
  20
 -192532.0
  10
-250261.0
+252261.0
  20
 -192532.0
  10
-250261.0
+252261.0
  20
 -193082.0
  10
-250011.0
+252011.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-34C
+34D
 330
 17
 100
@@ -29577,25 +29601,25 @@ AcDbPolyline
  70
 1
  10
-250061.0
+252061.0
  20
 -192994.0
  10
-250211.0
+252211.0
  20
 -192994.0
  10
-250211.0
+252211.0
  20
 -193010.0
  10
-250061.0
+252061.0
  20
 -193010.0
   0
 TEXT
   5
-34D
+34E
 330
 17
 100
@@ -29605,7 +29629,7 @@ AcDbEntity
 100
 AcDbText
  10
-250136.0
+252136.0
  20
 -192807.0
  30
@@ -29619,7 +29643,7 @@ AcDbText
  72
 1
  11
-250136.0
+252136.0
  21
 -192807.0
  31
@@ -29631,7 +29655,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-34E
+34F
 330
 17
 100
@@ -29645,25 +29669,25 @@ AcDbPolyline
  70
 1
  10
-250261.0
+252261.0
  20
 -192532.0
  10
-250511.0
+252511.0
  20
 -192532.0
  10
-250511.0
+252511.0
  20
 -193082.0
  10
-250261.0
+252261.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-34F
+350
 330
 17
 100
@@ -29677,25 +29701,25 @@ AcDbPolyline
  70
 1
  10
-250311.0
+252311.0
  20
 -192994.0
  10
-250461.0
+252461.0
  20
 -192994.0
  10
-250461.0
+252461.0
  20
 -193010.0
  10
-250311.0
+252311.0
  20
 -193010.0
   0
 TEXT
   5
-350
+351
 330
 17
 100
@@ -29705,7 +29729,7 @@ AcDbEntity
 100
 AcDbText
  10
-250386.0
+252386.0
  20
 -192807.0
  30
@@ -29719,7 +29743,7 @@ AcDbText
  72
 1
  11
-250386.0
+252386.0
  21
 -192807.0
  31
@@ -29731,7 +29755,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-351
+352
 330
 17
 100
@@ -29745,25 +29769,25 @@ AcDbPolyline
  70
 1
  10
-250511.0
+252511.0
  20
 -192532.0
  10
-250761.0
+252761.0
  20
 -192532.0
  10
-250761.0
+252761.0
  20
 -193082.0
  10
-250511.0
+252511.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-352
+353
 330
 17
 100
@@ -29777,25 +29801,25 @@ AcDbPolyline
  70
 1
  10
-250561.0
+252561.0
  20
 -192994.0
  10
-250711.0
+252711.0
  20
 -192994.0
  10
-250711.0
+252711.0
  20
 -193010.0
  10
-250561.0
+252561.0
  20
 -193010.0
   0
 TEXT
   5
-353
+354
 330
 17
 100
@@ -29805,7 +29829,7 @@ AcDbEntity
 100
 AcDbText
  10
-250636.0
+252636.0
  20
 -192807.0
  30
@@ -29819,7 +29843,7 @@ AcDbText
  72
 1
  11
-250636.0
+252636.0
  21
 -192807.0
  31
@@ -29831,7 +29855,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-354
+355
 330
 17
 100
@@ -29845,25 +29869,25 @@ AcDbPolyline
  70
 1
  10
-250761.0
+252761.0
  20
 -192532.0
  10
-251011.0
+253011.0
  20
 -192532.0
  10
-251011.0
+253011.0
  20
 -193082.0
  10
-250761.0
+252761.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-355
+356
 330
 17
 100
@@ -29877,25 +29901,25 @@ AcDbPolyline
  70
 1
  10
-250811.0
+252811.0
  20
 -192994.0
  10
-250961.0
+252961.0
  20
 -192994.0
  10
-250961.0
+252961.0
  20
 -193010.0
  10
-250811.0
+252811.0
  20
 -193010.0
   0
 TEXT
   5
-356
+357
 330
 17
 100
@@ -29905,7 +29929,7 @@ AcDbEntity
 100
 AcDbText
  10
-250886.0
+252886.0
  20
 -192807.0
  30
@@ -29919,7 +29943,7 @@ AcDbText
  72
 1
  11
-250886.0
+252886.0
  21
 -192807.0
  31
@@ -29931,7 +29955,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-357
+358
 330
 17
 100
@@ -29945,25 +29969,25 @@ AcDbPolyline
  70
 1
  10
-251011.0
+253011.0
  20
 -192532.0
  10
-251261.0
+253261.0
  20
 -192532.0
  10
-251261.0
+253261.0
  20
 -193082.0
  10
-251011.0
+253011.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-358
+359
 330
 17
 100
@@ -29977,25 +30001,25 @@ AcDbPolyline
  70
 1
  10
-251061.0
+253061.0
  20
 -192994.0
  10
-251211.0
+253211.0
  20
 -192994.0
  10
-251211.0
+253211.0
  20
 -193010.0
  10
-251061.0
+253061.0
  20
 -193010.0
   0
 TEXT
   5
-359
+35A
 330
 17
 100
@@ -30005,7 +30029,7 @@ AcDbEntity
 100
 AcDbText
  10
-251136.0
+253136.0
  20
 -192807.0
  30
@@ -30019,7 +30043,7 @@ AcDbText
  72
 1
  11
-251136.0
+253136.0
  21
 -192807.0
  31
@@ -30031,7 +30055,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-35A
+35B
 330
 17
 100
@@ -30045,25 +30069,25 @@ AcDbPolyline
  70
 1
  10
-251261.0
+253261.0
  20
 -192532.0
  10
-251511.0
+253511.0
  20
 -192532.0
  10
-251511.0
+253511.0
  20
 -193082.0
  10
-251261.0
+253261.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-35B
+35C
 330
 17
 100
@@ -30077,25 +30101,25 @@ AcDbPolyline
  70
 1
  10
-251311.0
+253311.0
  20
 -192994.0
  10
-251461.0
+253461.0
  20
 -192994.0
  10
-251461.0
+253461.0
  20
 -193010.0
  10
-251311.0
+253311.0
  20
 -193010.0
   0
 TEXT
   5
-35C
+35D
 330
 17
 100
@@ -30105,7 +30129,7 @@ AcDbEntity
 100
 AcDbText
  10
-251386.0
+253386.0
  20
 -192807.0
  30
@@ -30119,7 +30143,7 @@ AcDbText
  72
 1
  11
-251386.0
+253386.0
  21
 -192807.0
  31
@@ -30131,7 +30155,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-35D
+35E
 330
 17
 100
@@ -30145,25 +30169,25 @@ AcDbPolyline
  70
 1
  10
-251511.0
+253511.0
  20
 -192532.0
  10
-251761.0
+253761.0
  20
 -192532.0
  10
-251761.0
+253761.0
  20
 -193082.0
  10
-251511.0
+253511.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-35E
+35F
 330
 17
 100
@@ -30177,25 +30201,25 @@ AcDbPolyline
  70
 1
  10
-251561.0
+253561.0
  20
 -192994.0
  10
-251711.0
+253711.0
  20
 -192994.0
  10
-251711.0
+253711.0
  20
 -193010.0
  10
-251561.0
+253561.0
  20
 -193010.0
   0
 TEXT
   5
-35F
+360
 330
 17
 100
@@ -30205,7 +30229,7 @@ AcDbEntity
 100
 AcDbText
  10
-251636.0
+253636.0
  20
 -192807.0
  30
@@ -30219,7 +30243,7 @@ AcDbText
  72
 1
  11
-251636.0
+253636.0
  21
 -192807.0
  31
@@ -30231,7 +30255,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-360
+361
 330
 17
 100
@@ -30245,25 +30269,25 @@ AcDbPolyline
  70
 1
  10
-251761.0
+253761.0
  20
 -192532.0
  10
-252011.0
+254011.0
  20
 -192532.0
  10
-252011.0
+254011.0
  20
 -193082.0
  10
-251761.0
+253761.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-361
+362
 330
 17
 100
@@ -30277,25 +30301,25 @@ AcDbPolyline
  70
 1
  10
-251811.0
+253811.0
  20
 -192994.0
  10
-251961.0
+253961.0
  20
 -192994.0
  10
-251961.0
+253961.0
  20
 -193010.0
  10
-251811.0
+253811.0
  20
 -193010.0
   0
 TEXT
   5
-362
+363
 330
 17
 100
@@ -30305,7 +30329,7 @@ AcDbEntity
 100
 AcDbText
  10
-251886.0
+253886.0
  20
 -192807.0
  30
@@ -30319,7 +30343,7 @@ AcDbText
  72
 1
  11
-251886.0
+253886.0
  21
 -192807.0
  31
@@ -30331,7 +30355,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-363
+364
 330
 17
 100
@@ -30345,25 +30369,25 @@ AcDbPolyline
  70
 1
  10
-252011.0
+254011.0
  20
 -192532.0
  10
-252261.0
+254261.0
  20
 -192532.0
  10
-252261.0
+254261.0
  20
 -193082.0
  10
-252011.0
+254011.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-364
+365
 330
 17
 100
@@ -30377,25 +30401,25 @@ AcDbPolyline
  70
 1
  10
-252061.0
+254061.0
  20
 -192994.0
  10
-252211.0
+254211.0
  20
 -192994.0
  10
-252211.0
+254211.0
  20
 -193010.0
  10
-252061.0
+254061.0
  20
 -193010.0
   0
 TEXT
   5
-365
+366
 330
 17
 100
@@ -30405,7 +30429,7 @@ AcDbEntity
 100
 AcDbText
  10
-252136.0
+254136.0
  20
 -192807.0
  30
@@ -30419,7 +30443,7 @@ AcDbText
  72
 1
  11
-252136.0
+254136.0
  21
 -192807.0
  31
@@ -30431,7 +30455,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-366
+367
 330
 17
 100
@@ -30445,25 +30469,25 @@ AcDbPolyline
  70
 1
  10
-252261.0
+254261.0
  20
 -192532.0
  10
-252511.0
+254511.0
  20
 -192532.0
  10
-252511.0
+254511.0
  20
 -193082.0
  10
-252261.0
+254261.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-367
+368
 330
 17
 100
@@ -30477,25 +30501,25 @@ AcDbPolyline
  70
 1
  10
-252311.0
+254311.0
  20
 -192994.0
  10
-252461.0
+254461.0
  20
 -192994.0
  10
-252461.0
+254461.0
  20
 -193010.0
  10
-252311.0
+254311.0
  20
 -193010.0
   0
 TEXT
   5
-368
+369
 330
 17
 100
@@ -30505,7 +30529,7 @@ AcDbEntity
 100
 AcDbText
  10
-252386.0
+254386.0
  20
 -192807.0
  30
@@ -30519,7 +30543,7 @@ AcDbText
  72
 1
  11
-252386.0
+254386.0
  21
 -192807.0
  31
@@ -30531,7 +30555,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-369
+36A
 330
 17
 100
@@ -30545,25 +30569,25 @@ AcDbPolyline
  70
 1
  10
-252511.0
+254511.0
  20
 -192532.0
  10
-252761.0
+254761.0
  20
 -192532.0
  10
-252761.0
+254761.0
  20
 -193082.0
  10
-252511.0
+254511.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-36A
+36B
 330
 17
 100
@@ -30577,25 +30601,25 @@ AcDbPolyline
  70
 1
  10
-252561.0
+254561.0
  20
 -192994.0
  10
-252711.0
+254711.0
  20
 -192994.0
  10
-252711.0
+254711.0
  20
 -193010.0
  10
-252561.0
+254561.0
  20
 -193010.0
   0
 TEXT
   5
-36B
+36C
 330
 17
 100
@@ -30605,7 +30629,7 @@ AcDbEntity
 100
 AcDbText
  10
-252636.0
+254636.0
  20
 -192807.0
  30
@@ -30619,7 +30643,7 @@ AcDbText
  72
 1
  11
-252636.0
+254636.0
  21
 -192807.0
  31
@@ -30631,7 +30655,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-36C
+36D
 330
 17
 100
@@ -30645,25 +30669,25 @@ AcDbPolyline
  70
 1
  10
-252761.0
+254761.0
  20
 -192532.0
  10
-253011.0
+255011.0
  20
 -192532.0
  10
-253011.0
+255011.0
  20
 -193082.0
  10
-252761.0
+254761.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-36D
+36E
 330
 17
 100
@@ -30677,25 +30701,25 @@ AcDbPolyline
  70
 1
  10
-252811.0
+254811.0
  20
 -192994.0
  10
-252961.0
+254961.0
  20
 -192994.0
  10
-252961.0
+254961.0
  20
 -193010.0
  10
-252811.0
+254811.0
  20
 -193010.0
   0
 TEXT
   5
-36E
+36F
 330
 17
 100
@@ -30705,7 +30729,7 @@ AcDbEntity
 100
 AcDbText
  10
-252886.0
+254886.0
  20
 -192807.0
  30
@@ -30719,7 +30743,7 @@ AcDbText
  72
 1
  11
-252886.0
+254886.0
  21
 -192807.0
  31
@@ -30731,7 +30755,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-36F
+370
 330
 17
 100
@@ -30745,25 +30769,25 @@ AcDbPolyline
  70
 1
  10
-253011.0
+255011.0
  20
 -192532.0
  10
-253261.0
+255261.0
  20
 -192532.0
  10
-253261.0
+255261.0
  20
 -193082.0
  10
-253011.0
+255011.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-370
+371
 330
 17
 100
@@ -30777,25 +30801,25 @@ AcDbPolyline
  70
 1
  10
-253061.0
+255061.0
  20
 -192994.0
  10
-253211.0
+255211.0
  20
 -192994.0
  10
-253211.0
+255211.0
  20
 -193010.0
  10
-253061.0
+255061.0
  20
 -193010.0
   0
 TEXT
   5
-371
+372
 330
 17
 100
@@ -30805,7 +30829,7 @@ AcDbEntity
 100
 AcDbText
  10
-253136.0
+255136.0
  20
 -192807.0
  30
@@ -30819,7 +30843,7 @@ AcDbText
  72
 1
  11
-253136.0
+255136.0
  21
 -192807.0
  31
@@ -30831,7 +30855,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-372
+373
 330
 17
 100
@@ -30845,25 +30869,25 @@ AcDbPolyline
  70
 1
  10
-253261.0
+255261.0
  20
 -192532.0
  10
-253511.0
+255511.0
  20
 -192532.0
  10
-253511.0
+255511.0
  20
 -193082.0
  10
-253261.0
+255261.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-373
+374
 330
 17
 100
@@ -30877,25 +30901,25 @@ AcDbPolyline
  70
 1
  10
-253311.0
+255311.0
  20
 -192994.0
  10
-253461.0
+255461.0
  20
 -192994.0
  10
-253461.0
+255461.0
  20
 -193010.0
  10
-253311.0
+255311.0
  20
 -193010.0
   0
 TEXT
   5
-374
+375
 330
 17
 100
@@ -30905,7 +30929,7 @@ AcDbEntity
 100
 AcDbText
  10
-253386.0
+255386.0
  20
 -192807.0
  30
@@ -30919,7 +30943,7 @@ AcDbText
  72
 1
  11
-253386.0
+255386.0
  21
 -192807.0
  31
@@ -30931,7 +30955,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-375
+376
 330
 17
 100
@@ -30945,25 +30969,25 @@ AcDbPolyline
  70
 1
  10
-253511.0
+255511.0
  20
 -192532.0
  10
-253761.0
+255761.0
  20
 -192532.0
  10
-253761.0
+255761.0
  20
 -193082.0
  10
-253511.0
+255511.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-376
+377
 330
 17
 100
@@ -30977,25 +31001,25 @@ AcDbPolyline
  70
 1
  10
-253561.0
+255561.0
  20
 -192994.0
  10
-253711.0
+255711.0
  20
 -192994.0
  10
-253711.0
+255711.0
  20
 -193010.0
  10
-253561.0
+255561.0
  20
 -193010.0
   0
 TEXT
   5
-377
+378
 330
 17
 100
@@ -31005,7 +31029,7 @@ AcDbEntity
 100
 AcDbText
  10
-253636.0
+255636.0
  20
 -192807.0
  30
@@ -31019,7 +31043,7 @@ AcDbText
  72
 1
  11
-253636.0
+255636.0
  21
 -192807.0
  31
@@ -31031,7 +31055,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-378
+379
 330
 17
 100
@@ -31045,25 +31069,25 @@ AcDbPolyline
  70
 1
  10
-253761.0
+255761.0
  20
 -192532.0
  10
-254011.0
+256011.0
  20
 -192532.0
  10
-254011.0
+256011.0
  20
 -193082.0
  10
-253761.0
+255761.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-379
+37A
 330
 17
 100
@@ -31077,25 +31101,25 @@ AcDbPolyline
  70
 1
  10
-253811.0
+255811.0
  20
 -192994.0
  10
-253961.0
+255961.0
  20
 -192994.0
  10
-253961.0
+255961.0
  20
 -193010.0
  10
-253811.0
+255811.0
  20
 -193010.0
   0
 TEXT
   5
-37A
+37B
 330
 17
 100
@@ -31105,7 +31129,7 @@ AcDbEntity
 100
 AcDbText
  10
-253886.0
+255886.0
  20
 -192807.0
  30
@@ -31119,7 +31143,7 @@ AcDbText
  72
 1
  11
-253886.0
+255886.0
  21
 -192807.0
  31
@@ -31131,7 +31155,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-37B
+37C
 330
 17
 100
@@ -31145,25 +31169,25 @@ AcDbPolyline
  70
 1
  10
-254011.0
+256011.0
  20
 -192532.0
  10
-254261.0
+256261.0
  20
 -192532.0
  10
-254261.0
+256261.0
  20
 -193082.0
  10
-254011.0
+256011.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-37C
+37D
 330
 17
 100
@@ -31177,25 +31201,25 @@ AcDbPolyline
  70
 1
  10
-254061.0
+256061.0
  20
 -192994.0
  10
-254211.0
+256211.0
  20
 -192994.0
  10
-254211.0
+256211.0
  20
 -193010.0
  10
-254061.0
+256061.0
  20
 -193010.0
   0
 TEXT
   5
-37D
+37E
 330
 17
 100
@@ -31205,7 +31229,7 @@ AcDbEntity
 100
 AcDbText
  10
-254136.0
+256136.0
  20
 -192807.0
  30
@@ -31219,7 +31243,7 @@ AcDbText
  72
 1
  11
-254136.0
+256136.0
  21
 -192807.0
  31
@@ -31231,7 +31255,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-37E
+37F
 330
 17
 100
@@ -31245,25 +31269,25 @@ AcDbPolyline
  70
 1
  10
-254261.0
+256261.0
  20
 -192532.0
  10
-254511.0
+256511.0
  20
 -192532.0
  10
-254511.0
+256511.0
  20
 -193082.0
  10
-254261.0
+256261.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-37F
+380
 330
 17
 100
@@ -31277,25 +31301,25 @@ AcDbPolyline
  70
 1
  10
-254311.0
+256311.0
  20
 -192994.0
  10
-254461.0
+256461.0
  20
 -192994.0
  10
-254461.0
+256461.0
  20
 -193010.0
  10
-254311.0
+256311.0
  20
 -193010.0
   0
 TEXT
   5
-380
+381
 330
 17
 100
@@ -31305,7 +31329,7 @@ AcDbEntity
 100
 AcDbText
  10
-254386.0
+256386.0
  20
 -192807.0
  30
@@ -31319,7 +31343,7 @@ AcDbText
  72
 1
  11
-254386.0
+256386.0
  21
 -192807.0
  31
@@ -31331,7 +31355,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-381
+382
 330
 17
 100
@@ -31345,25 +31369,25 @@ AcDbPolyline
  70
 1
  10
-254511.0
+256511.0
  20
 -192532.0
  10
-254761.0
+256761.0
  20
 -192532.0
  10
-254761.0
+256761.0
  20
 -193082.0
  10
-254511.0
+256511.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-382
+383
 330
 17
 100
@@ -31377,25 +31401,25 @@ AcDbPolyline
  70
 1
  10
-254561.0
+256561.0
  20
 -192994.0
  10
-254711.0
+256711.0
  20
 -192994.0
  10
-254711.0
+256711.0
  20
 -193010.0
  10
-254561.0
+256561.0
  20
 -193010.0
   0
 TEXT
   5
-383
+384
 330
 17
 100
@@ -31405,7 +31429,7 @@ AcDbEntity
 100
 AcDbText
  10
-254636.0
+256636.0
  20
 -192807.0
  30
@@ -31419,7 +31443,7 @@ AcDbText
  72
 1
  11
-254636.0
+256636.0
  21
 -192807.0
  31
@@ -31431,7 +31455,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-384
+385
 330
 17
 100
@@ -31445,25 +31469,25 @@ AcDbPolyline
  70
 1
  10
-254761.0
+256761.0
  20
 -192532.0
  10
-255011.0
+257011.0
  20
 -192532.0
  10
-255011.0
+257011.0
  20
 -193082.0
  10
-254761.0
+256761.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-385
+386
 330
 17
 100
@@ -31477,25 +31501,25 @@ AcDbPolyline
  70
 1
  10
-254811.0
+256811.0
  20
 -192994.0
  10
-254961.0
+256961.0
  20
 -192994.0
  10
-254961.0
+256961.0
  20
 -193010.0
  10
-254811.0
+256811.0
  20
 -193010.0
   0
 TEXT
   5
-386
+387
 330
 17
 100
@@ -31505,7 +31529,7 @@ AcDbEntity
 100
 AcDbText
  10
-254886.0
+256886.0
  20
 -192807.0
  30
@@ -31519,7 +31543,7 @@ AcDbText
  72
 1
  11
-254886.0
+256886.0
  21
 -192807.0
  31
@@ -31531,7 +31555,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-387
+388
 330
 17
 100
@@ -31545,25 +31569,25 @@ AcDbPolyline
  70
 1
  10
-255011.0
+257011.0
  20
 -192532.0
  10
-255261.0
+257261.0
  20
 -192532.0
  10
-255261.0
+257261.0
  20
 -193082.0
  10
-255011.0
+257011.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-388
+389
 330
 17
 100
@@ -31577,25 +31601,25 @@ AcDbPolyline
  70
 1
  10
-255061.0
+257061.0
  20
 -192994.0
  10
-255211.0
+257211.0
  20
 -192994.0
  10
-255211.0
+257211.0
  20
 -193010.0
  10
-255061.0
+257061.0
  20
 -193010.0
   0
 TEXT
   5
-389
+38A
 330
 17
 100
@@ -31605,7 +31629,7 @@ AcDbEntity
 100
 AcDbText
  10
-255136.0
+257136.0
  20
 -192807.0
  30
@@ -31619,7 +31643,7 @@ AcDbText
  72
 1
  11
-255136.0
+257136.0
  21
 -192807.0
  31
@@ -31631,7 +31655,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-38A
+38B
 330
 17
 100
@@ -31645,25 +31669,25 @@ AcDbPolyline
  70
 1
  10
-255261.0
+257261.0
  20
 -192532.0
  10
-255511.0
+257511.0
  20
 -192532.0
  10
-255511.0
+257511.0
  20
 -193082.0
  10
-255261.0
+257261.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-38B
+38C
 330
 17
 100
@@ -31677,25 +31701,25 @@ AcDbPolyline
  70
 1
  10
-255311.0
+257311.0
  20
 -192994.0
  10
-255461.0
+257461.0
  20
 -192994.0
  10
-255461.0
+257461.0
  20
 -193010.0
  10
-255311.0
+257311.0
  20
 -193010.0
   0
 TEXT
   5
-38C
+38D
 330
 17
 100
@@ -31705,7 +31729,7 @@ AcDbEntity
 100
 AcDbText
  10
-255386.0
+257386.0
  20
 -192807.0
  30
@@ -31719,7 +31743,7 @@ AcDbText
  72
 1
  11
-255386.0
+257386.0
  21
 -192807.0
  31
@@ -31731,7 +31755,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-38D
+38E
 330
 17
 100
@@ -31745,25 +31769,25 @@ AcDbPolyline
  70
 1
  10
-255511.0
+257511.0
  20
 -192532.0
  10
-255761.0
+257761.0
  20
 -192532.0
  10
-255761.0
+257761.0
  20
 -193082.0
  10
-255511.0
+257511.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-38E
+38F
 330
 17
 100
@@ -31777,25 +31801,25 @@ AcDbPolyline
  70
 1
  10
-255561.0
+257561.0
  20
 -192994.0
  10
-255711.0
+257711.0
  20
 -192994.0
  10
-255711.0
+257711.0
  20
 -193010.0
  10
-255561.0
+257561.0
  20
 -193010.0
   0
 TEXT
   5
-38F
+390
 330
 17
 100
@@ -31805,7 +31829,7 @@ AcDbEntity
 100
 AcDbText
  10
-255636.0
+257636.0
  20
 -192807.0
  30
@@ -31819,7 +31843,7 @@ AcDbText
  72
 1
  11
-255636.0
+257636.0
  21
 -192807.0
  31
@@ -31831,7 +31855,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-390
+391
 330
 17
 100
@@ -31845,25 +31869,25 @@ AcDbPolyline
  70
 1
  10
-255761.0
+257761.0
  20
 -192532.0
  10
-256011.0
+258011.0
  20
 -192532.0
  10
-256011.0
+258011.0
  20
 -193082.0
  10
-255761.0
+257761.0
  20
 -193082.0
   0
 LWPOLYLINE
   5
-391
+392
 330
 17
 100
@@ -31877,25 +31901,25 @@ AcDbPolyline
  70
 1
  10
-255811.0
+257811.0
  20
 -192994.0
  10
-255961.0
+257961.0
  20
 -192994.0
  10
-255961.0
+257961.0
  20
 -193010.0
  10
-255811.0
+257811.0
  20
 -193010.0
   0
 TEXT
   5
-392
+393
 330
 17
 100
@@ -31905,7 +31929,7 @@ AcDbEntity
 100
 AcDbText
  10
-255886.0
+257886.0
  20
 -192807.0
  30
@@ -31919,7 +31943,7 @@ AcDbText
  72
 1
  11
-255886.0
+257886.0
  21
 -192807.0
  31
@@ -31929,39 +31953,7 @@ AcDbText
  73
 2
   0
-LWPOLYLINE
-  5
-393
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-256011.0
- 20
--192532.0
- 10
-256261.0
- 20
--192532.0
- 10
-256261.0
- 20
--193082.0
- 10
-256011.0
- 20
--193082.0
-  0
-LWPOLYLINE
+LINE
   5
 394
 330
@@ -31969,31 +31961,23 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-10-交通-車擋
+10-交通-車道邊線
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbLine
  10
-256061.0
+248711.0
  20
--192994.0
- 10
-256211.0
- 20
--192994.0
- 10
-256211.0
- 20
--193010.0
- 10
-256061.0
- 20
--193010.0
+-191982.0
+ 30
+0.0
+ 11
+259411.0
+ 21
+-191982.0
+ 31
+0.0
   0
-TEXT
+LINE
   5
 395
 330
@@ -32001,35 +31985,23 @@ TEXT
 100
 AcDbEntity
   8
-10-交通-車位編號
+10-交通-車道邊線
 100
-AcDbText
+AcDbLine
  10
-256136.0
+248711.0
  20
--192807.0
+-192532.0
  30
 0.0
- 40
-45.0
-  1
-69
-  7
-中文
- 72
-1
  11
-256136.0
+259411.0
  21
--192807.0
+-192532.0
  31
 0.0
-100
-AcDbText
- 73
-2
   0
-LWPOLYLINE
+HATCH
   5
 396
 330
@@ -32037,29 +32009,75 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-10-交通-車位-一般
+10-交通-行車方向
+ 62
+1
 100
-AcDbPolyline
- 90
-4
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
  70
 1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+7
  10
-256261.0
+250961.0
  20
--192532.0
+-192097.0
  10
-256511.0
+250611.0
  20
--192532.0
+-192097.0
  10
-256511.0
+250611.0
  20
--193082.0
+-192052.0
  10
-256261.0
+250461.0
  20
--193082.0
+-192122.0
+ 10
+250611.0
+ 20
+-192192.0
+ 10
+250611.0
+ 20
+-192147.0
+ 10
+250961.0
+ 20
+-192147.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
   0
 LWPOLYLINE
   5
@@ -32069,31 +32087,43 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-10-交通-車擋
+10-交通-行車方向
 100
 AcDbPolyline
  90
-4
+7
  70
 1
  10
-256311.0
+250961.0
  20
--192994.0
+-192097.0
  10
-256461.0
+250611.0
  20
--192994.0
+-192097.0
  10
-256461.0
+250611.0
  20
--193010.0
+-192052.0
  10
-256311.0
+250461.0
  20
--193010.0
+-192122.0
+ 10
+250611.0
+ 20
+-192192.0
+ 10
+250611.0
+ 20
+-192147.0
+ 10
+250961.0
+ 20
+-192147.0
   0
-TEXT
+HATCH
   5
 398
 330
@@ -32101,33 +32131,75 @@ TEXT
 100
 AcDbEntity
   8
-10-交通-車位編號
+10-交通-行車方向
+ 62
+1
 100
-AcDbText
+AcDbHatch
  10
-256386.0
+0.0
  20
--192807.0
+0.0
  30
 0.0
- 40
-45.0
-  1
-70
-  7
-中文
- 72
-1
- 11
-256386.0
- 21
--192807.0
- 31
+210
 0.0
-100
-AcDbText
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
  73
-2
+1
+ 93
+7
+ 10
+251061.0
+ 20
+-192367.0
+ 10
+251411.0
+ 20
+-192367.0
+ 10
+251411.0
+ 20
+-192322.0
+ 10
+251561.0
+ 20
+-192392.0
+ 10
+251411.0
+ 20
+-192462.0
+ 10
+251411.0
+ 20
+-192417.0
+ 10
+251061.0
+ 20
+-192417.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
   0
 LWPOLYLINE
   5
@@ -32137,31 +32209,43 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-10-交通-車位-一般
+10-交通-行車方向
 100
 AcDbPolyline
  90
-4
+7
  70
 1
  10
-256511.0
+251061.0
  20
--192532.0
+-192367.0
  10
-256761.0
+251411.0
  20
--192532.0
+-192367.0
  10
-256761.0
+251411.0
  20
--193082.0
+-192322.0
  10
-256511.0
+251561.0
  20
--193082.0
+-192392.0
+ 10
+251411.0
+ 20
+-192462.0
+ 10
+251411.0
+ 20
+-192417.0
+ 10
+251061.0
+ 20
+-192417.0
   0
-LWPOLYLINE
+HATCH
   5
 39A
 330
@@ -32169,31 +32253,77 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-10-交通-車擋
+10-交通-行車方向
+ 62
+1
 100
-AcDbPolyline
- 90
-4
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
  70
 1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+7
  10
-256561.0
+253961.0
  20
--192994.0
+-192097.0
  10
-256711.0
+253611.0
  20
--192994.0
+-192097.0
  10
-256711.0
+253611.0
  20
--193010.0
+-192052.0
  10
-256561.0
+253461.0
  20
--193010.0
+-192122.0
+ 10
+253611.0
+ 20
+-192192.0
+ 10
+253611.0
+ 20
+-192147.0
+ 10
+253961.0
+ 20
+-192147.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
   0
-TEXT
+LWPOLYLINE
   5
 39B
 330
@@ -32201,35 +32331,43 @@ TEXT
 100
 AcDbEntity
   8
-10-交通-車位編號
+10-交通-行車方向
 100
-AcDbText
- 10
-256636.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-71
-  7
-中文
- 72
+AcDbPolyline
+ 90
+7
+ 70
 1
- 11
-256636.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
+ 10
+253961.0
+ 20
+-192097.0
+ 10
+253611.0
+ 20
+-192097.0
+ 10
+253611.0
+ 20
+-192052.0
+ 10
+253461.0
+ 20
+-192122.0
+ 10
+253611.0
+ 20
+-192192.0
+ 10
+253611.0
+ 20
+-192147.0
+ 10
+253961.0
+ 20
+-192147.0
   0
-LWPOLYLINE
+HATCH
   5
 39C
 330
@@ -32237,29 +32375,75 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-10-交通-車位-一般
+10-交通-行車方向
+ 62
+1
 100
-AcDbPolyline
- 90
-4
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
  70
 1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+7
  10
-256761.0
+254061.0
  20
--192532.0
+-192367.0
  10
-257011.0
+254411.0
  20
--192532.0
+-192367.0
  10
-257011.0
+254411.0
  20
--193082.0
+-192322.0
  10
-256761.0
+254561.0
  20
--193082.0
+-192392.0
+ 10
+254411.0
+ 20
+-192462.0
+ 10
+254411.0
+ 20
+-192417.0
+ 10
+254061.0
+ 20
+-192417.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
   0
 LWPOLYLINE
   5
@@ -32269,31 +32453,43 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-10-交通-車擋
+10-交通-行車方向
 100
 AcDbPolyline
  90
-4
+7
  70
 1
  10
-256811.0
+254061.0
  20
--192994.0
+-192367.0
  10
-256961.0
+254411.0
  20
--192994.0
+-192367.0
  10
-256961.0
+254411.0
  20
--193010.0
+-192322.0
  10
-256811.0
+254561.0
  20
--193010.0
+-192392.0
+ 10
+254411.0
+ 20
+-192462.0
+ 10
+254411.0
+ 20
+-192417.0
+ 10
+254061.0
+ 20
+-192417.0
   0
-TEXT
+HATCH
   5
 39E
 330
@@ -32301,33 +32497,75 @@ TEXT
 100
 AcDbEntity
   8
-10-交通-車位編號
+10-交通-行車方向
+ 62
+1
 100
-AcDbText
+AcDbHatch
  10
-256886.0
+0.0
  20
--192807.0
+0.0
  30
 0.0
- 40
-45.0
-  1
-72
-  7
-中文
- 72
-1
- 11
-256886.0
- 21
--192807.0
- 31
+210
 0.0
-100
-AcDbText
+220
+0.0
+230
+1.0
+  2
+SOLID
+ 70
+1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
  73
-2
+1
+ 93
+7
+ 10
+256761.0
+ 20
+-192097.0
+ 10
+256411.0
+ 20
+-192097.0
+ 10
+256411.0
+ 20
+-192052.0
+ 10
+256261.0
+ 20
+-192122.0
+ 10
+256411.0
+ 20
+-192192.0
+ 10
+256411.0
+ 20
+-192147.0
+ 10
+256761.0
+ 20
+-192147.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
   0
 LWPOLYLINE
   5
@@ -32337,31 +32575,43 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-10-交通-車位-一般
+10-交通-行車方向
 100
 AcDbPolyline
  90
-4
+7
  70
 1
  10
-257011.0
+256761.0
  20
--192532.0
+-192097.0
  10
-257261.0
+256411.0
  20
--192532.0
+-192097.0
  10
-257261.0
+256411.0
  20
--193082.0
+-192052.0
  10
-257011.0
+256261.0
  20
--193082.0
+-192122.0
+ 10
+256411.0
+ 20
+-192192.0
+ 10
+256411.0
+ 20
+-192147.0
+ 10
+256761.0
+ 20
+-192147.0
   0
-LWPOLYLINE
+HATCH
   5
 3A0
 330
@@ -32369,31 +32619,77 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-10-交通-車擋
+10-交通-行車方向
+ 62
+1
 100
-AcDbPolyline
- 90
-4
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+SOLID
  70
 1
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+7
  10
-257061.0
+256861.0
  20
--192994.0
+-192367.0
  10
 257211.0
  20
--192994.0
+-192367.0
  10
 257211.0
  20
--193010.0
+-192322.0
  10
-257061.0
+257361.0
  20
--193010.0
+-192392.0
+ 10
+257211.0
+ 20
+-192462.0
+ 10
+257211.0
+ 20
+-192417.0
+ 10
+256861.0
+ 20
+-192417.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 98
+0
   0
-TEXT
+LWPOLYLINE
   5
 3A1
 330
@@ -32401,1817 +32697,45 @@ TEXT
 100
 AcDbEntity
   8
-10-交通-車位編號
+10-交通-行車方向
 100
-AcDbText
- 10
-257136.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-73
-  7
-中文
- 72
+AcDbPolyline
+ 90
+7
+ 70
 1
- 11
-257136.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
+ 10
+256861.0
+ 20
+-192367.0
+ 10
+257211.0
+ 20
+-192367.0
+ 10
+257211.0
+ 20
+-192322.0
+ 10
+257361.0
+ 20
+-192392.0
+ 10
+257211.0
+ 20
+-192462.0
+ 10
+257211.0
+ 20
+-192417.0
+ 10
+256861.0
+ 20
+-192417.0
   0
 LWPOLYLINE
   5
 3A2
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257261.0
- 20
--192532.0
- 10
-257511.0
- 20
--192532.0
- 10
-257511.0
- 20
--193082.0
- 10
-257261.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3A3
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257311.0
- 20
--192994.0
- 10
-257461.0
- 20
--192994.0
- 10
-257461.0
- 20
--193010.0
- 10
-257311.0
- 20
--193010.0
-  0
-TEXT
-  5
-3A4
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-257386.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-74
-  7
-中文
- 72
-1
- 11
-257386.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-3A5
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257511.0
- 20
--192532.0
- 10
-257761.0
- 20
--192532.0
- 10
-257761.0
- 20
--193082.0
- 10
-257511.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3A6
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257561.0
- 20
--192994.0
- 10
-257711.0
- 20
--192994.0
- 10
-257711.0
- 20
--193010.0
- 10
-257561.0
- 20
--193010.0
-  0
-TEXT
-  5
-3A7
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-257636.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-75
-  7
-中文
- 72
-1
- 11
-257636.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-3A8
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257761.0
- 20
--192532.0
- 10
-258011.0
- 20
--192532.0
- 10
-258011.0
- 20
--193082.0
- 10
-257761.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3A9
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257811.0
- 20
--192994.0
- 10
-257961.0
- 20
--192994.0
- 10
-257961.0
- 20
--193010.0
- 10
-257811.0
- 20
--193010.0
-  0
-TEXT
-  5
-3AA
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-257886.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-76
-  7
-中文
- 72
-1
- 11
-257886.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-3AB
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258011.0
- 20
--192532.0
- 10
-258261.0
- 20
--192532.0
- 10
-258261.0
- 20
--193082.0
- 10
-258011.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3AC
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258061.0
- 20
--192994.0
- 10
-258211.0
- 20
--192994.0
- 10
-258211.0
- 20
--193010.0
- 10
-258061.0
- 20
--193010.0
-  0
-TEXT
-  5
-3AD
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-258136.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-77
-  7
-中文
- 72
-1
- 11
-258136.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-3AE
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258261.0
- 20
--192532.0
- 10
-258511.0
- 20
--192532.0
- 10
-258511.0
- 20
--193082.0
- 10
-258261.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3AF
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258311.0
- 20
--192994.0
- 10
-258461.0
- 20
--192994.0
- 10
-258461.0
- 20
--193010.0
- 10
-258311.0
- 20
--193010.0
-  0
-TEXT
-  5
-3B0
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-258386.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-78
-  7
-中文
- 72
-1
- 11
-258386.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-3B1
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258511.0
- 20
--192532.0
- 10
-258761.0
- 20
--192532.0
- 10
-258761.0
- 20
--193082.0
- 10
-258511.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3B2
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258561.0
- 20
--192994.0
- 10
-258711.0
- 20
--192994.0
- 10
-258711.0
- 20
--193010.0
- 10
-258561.0
- 20
--193010.0
-  0
-TEXT
-  5
-3B3
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-258636.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-79
-  7
-中文
- 72
-1
- 11
-258636.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-3B4
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258761.0
- 20
--192532.0
- 10
-259011.0
- 20
--192532.0
- 10
-259011.0
- 20
--193082.0
- 10
-258761.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3B5
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258811.0
- 20
--192994.0
- 10
-258961.0
- 20
--192994.0
- 10
-258961.0
- 20
--193010.0
- 10
-258811.0
- 20
--193010.0
-  0
-TEXT
-  5
-3B6
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-258886.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-80
-  7
-中文
- 72
-1
- 11
-258886.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-3B7
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259011.0
- 20
--192532.0
- 10
-259261.0
- 20
--192532.0
- 10
-259261.0
- 20
--193082.0
- 10
-259011.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3B8
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259061.0
- 20
--192994.0
- 10
-259211.0
- 20
--192994.0
- 10
-259211.0
- 20
--193010.0
- 10
-259061.0
- 20
--193010.0
-  0
-TEXT
-  5
-3B9
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-259136.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-81
-  7
-中文
- 72
-1
- 11
-259136.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-3BA
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259261.0
- 20
--192532.0
- 10
-259511.0
- 20
--192532.0
- 10
-259511.0
- 20
--193082.0
- 10
-259261.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3BB
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259311.0
- 20
--192994.0
- 10
-259461.0
- 20
--192994.0
- 10
-259461.0
- 20
--193010.0
- 10
-259311.0
- 20
--193010.0
-  0
-TEXT
-  5
-3BC
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-259386.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-82
-  7
-中文
- 72
-1
- 11
-259386.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-3BD
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位-一般
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259511.0
- 20
--192532.0
- 10
-259761.0
- 20
--192532.0
- 10
-259761.0
- 20
--193082.0
- 10
-259511.0
- 20
--193082.0
-  0
-LWPOLYLINE
-  5
-3BE
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車擋
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259561.0
- 20
--192994.0
- 10
-259711.0
- 20
--192994.0
- 10
-259711.0
- 20
--193010.0
- 10
-259561.0
- 20
--193010.0
-  0
-TEXT
-  5
-3BF
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車位編號
-100
-AcDbText
- 10
-259636.0
- 20
--192807.0
- 30
-0.0
- 40
-45.0
-  1
-83
-  7
-中文
- 72
-1
- 11
-259636.0
- 21
--192807.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LINE
-  5
-3C0
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車道邊線
-100
-AcDbLine
- 10
-248711.0
- 20
--191982.0
- 30
-0.0
- 11
-261011.0
- 21
--191982.0
- 31
-0.0
-  0
-LINE
-  5
-3C1
-330
-17
-100
-AcDbEntity
-  8
-10-交通-車道邊線
-100
-AcDbLine
- 10
-248711.0
- 20
--192532.0
- 30
-0.0
- 11
-261011.0
- 21
--192532.0
- 31
-0.0
-  0
-HATCH
-  5
-3C2
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
- 62
-1
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-7
- 10
-250961.0
- 20
--192097.0
- 10
-250611.0
- 20
--192097.0
- 10
-250611.0
- 20
--192052.0
- 10
-250461.0
- 20
--192122.0
- 10
-250611.0
- 20
--192192.0
- 10
-250611.0
- 20
--192147.0
- 10
-250961.0
- 20
--192147.0
- 97
-0
- 75
-1
- 76
-1
- 98
-0
-  0
-LWPOLYLINE
-  5
-3C3
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
-100
-AcDbPolyline
- 90
-7
- 70
-1
- 10
-250961.0
- 20
--192097.0
- 10
-250611.0
- 20
--192097.0
- 10
-250611.0
- 20
--192052.0
- 10
-250461.0
- 20
--192122.0
- 10
-250611.0
- 20
--192192.0
- 10
-250611.0
- 20
--192147.0
- 10
-250961.0
- 20
--192147.0
-  0
-HATCH
-  5
-3C4
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
- 62
-1
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-7
- 10
-251061.0
- 20
--192367.0
- 10
-251411.0
- 20
--192367.0
- 10
-251411.0
- 20
--192322.0
- 10
-251561.0
- 20
--192392.0
- 10
-251411.0
- 20
--192462.0
- 10
-251411.0
- 20
--192417.0
- 10
-251061.0
- 20
--192417.0
- 97
-0
- 75
-1
- 76
-1
- 98
-0
-  0
-LWPOLYLINE
-  5
-3C5
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
-100
-AcDbPolyline
- 90
-7
- 70
-1
- 10
-251061.0
- 20
--192367.0
- 10
-251411.0
- 20
--192367.0
- 10
-251411.0
- 20
--192322.0
- 10
-251561.0
- 20
--192392.0
- 10
-251411.0
- 20
--192462.0
- 10
-251411.0
- 20
--192417.0
- 10
-251061.0
- 20
--192417.0
-  0
-HATCH
-  5
-3C6
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
- 62
-1
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-7
- 10
-253961.0
- 20
--192097.0
- 10
-253611.0
- 20
--192097.0
- 10
-253611.0
- 20
--192052.0
- 10
-253461.0
- 20
--192122.0
- 10
-253611.0
- 20
--192192.0
- 10
-253611.0
- 20
--192147.0
- 10
-253961.0
- 20
--192147.0
- 97
-0
- 75
-1
- 76
-1
- 98
-0
-  0
-LWPOLYLINE
-  5
-3C7
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
-100
-AcDbPolyline
- 90
-7
- 70
-1
- 10
-253961.0
- 20
--192097.0
- 10
-253611.0
- 20
--192097.0
- 10
-253611.0
- 20
--192052.0
- 10
-253461.0
- 20
--192122.0
- 10
-253611.0
- 20
--192192.0
- 10
-253611.0
- 20
--192147.0
- 10
-253961.0
- 20
--192147.0
-  0
-HATCH
-  5
-3C8
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
- 62
-1
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-7
- 10
-254061.0
- 20
--192367.0
- 10
-254411.0
- 20
--192367.0
- 10
-254411.0
- 20
--192322.0
- 10
-254561.0
- 20
--192392.0
- 10
-254411.0
- 20
--192462.0
- 10
-254411.0
- 20
--192417.0
- 10
-254061.0
- 20
--192417.0
- 97
-0
- 75
-1
- 76
-1
- 98
-0
-  0
-LWPOLYLINE
-  5
-3C9
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
-100
-AcDbPolyline
- 90
-7
- 70
-1
- 10
-254061.0
- 20
--192367.0
- 10
-254411.0
- 20
--192367.0
- 10
-254411.0
- 20
--192322.0
- 10
-254561.0
- 20
--192392.0
- 10
-254411.0
- 20
--192462.0
- 10
-254411.0
- 20
--192417.0
- 10
-254061.0
- 20
--192417.0
-  0
-HATCH
-  5
-3CA
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
- 62
-1
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-7
- 10
-256961.0
- 20
--192097.0
- 10
-256611.0
- 20
--192097.0
- 10
-256611.0
- 20
--192052.0
- 10
-256461.0
- 20
--192122.0
- 10
-256611.0
- 20
--192192.0
- 10
-256611.0
- 20
--192147.0
- 10
-256961.0
- 20
--192147.0
- 97
-0
- 75
-1
- 76
-1
- 98
-0
-  0
-LWPOLYLINE
-  5
-3CB
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
-100
-AcDbPolyline
- 90
-7
- 70
-1
- 10
-256961.0
- 20
--192097.0
- 10
-256611.0
- 20
--192097.0
- 10
-256611.0
- 20
--192052.0
- 10
-256461.0
- 20
--192122.0
- 10
-256611.0
- 20
--192192.0
- 10
-256611.0
- 20
--192147.0
- 10
-256961.0
- 20
--192147.0
-  0
-HATCH
-  5
-3CC
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
- 62
-1
-100
-AcDbHatch
- 10
-0.0
- 20
-0.0
- 30
-0.0
-210
-0.0
-220
-0.0
-230
-1.0
-  2
-SOLID
- 70
-1
- 71
-0
- 91
-1
- 92
-3
- 72
-0
- 73
-1
- 93
-7
- 10
-257061.0
- 20
--192367.0
- 10
-257411.0
- 20
--192367.0
- 10
-257411.0
- 20
--192322.0
- 10
-257561.0
- 20
--192392.0
- 10
-257411.0
- 20
--192462.0
- 10
-257411.0
- 20
--192417.0
- 10
-257061.0
- 20
--192417.0
- 97
-0
- 75
-1
- 76
-1
- 98
-0
-  0
-LWPOLYLINE
-  5
-3CD
-330
-17
-100
-AcDbEntity
-  8
-10-交通-行車方向
-100
-AcDbPolyline
- 90
-7
- 70
-1
- 10
-257061.0
- 20
--192367.0
- 10
-257411.0
- 20
--192367.0
- 10
-257411.0
- 20
--192322.0
- 10
-257561.0
- 20
--192392.0
- 10
-257411.0
- 20
--192462.0
- 10
-257411.0
- 20
--192417.0
- 10
-257061.0
- 20
--192417.0
-  0
-LWPOLYLINE
-  5
-3CE
 330
 17
 100
@@ -34225,25 +32749,25 @@ AcDbPolyline
  70
 1
  10
-259911.0
+258111.0
  20
 -191432.0
  10
-261011.0
+259411.0
  20
 -191432.0
  10
-261011.0
+259411.0
  20
 -193082.0
  10
-259911.0
+258111.0
  20
 -193082.0
   0
 HATCH
   5
-3CF
+3A3
 330
 17
 100
@@ -34283,19 +32807,19 @@ ANSI31
  93
 4
  10
-259911.0
+258111.0
  20
 -191432.0
  10
-261011.0
+259411.0
  20
 -191432.0
  10
-261011.0
+259411.0
  20
 -191932.0
  10
-259911.0
+258111.0
  20
 -191932.0
  97
@@ -34327,9 +32851,95 @@ ANSI31
  98
 0
   0
+HATCH
+  5
+3A4
+330
+17
+100
+AcDbEntity
+  8
+10-交通-迴車區
+ 62
+1
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+ANSI31
+ 70
+0
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+258111.0
+ 20
+-192582.0
+ 10
+259411.0
+ 20
+-192582.0
+ 10
+259411.0
+ 20
+-193082.0
+ 10
+258111.0
+ 20
+-193082.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 52
+0.0
+ 41
+25.0
+ 77
+0
+ 78
+1
+ 53
+45.0
+ 43
+0.0
+ 44
+0.0
+ 45
+-56.1266007575
+ 46
+56.1266007575
+ 79
+0
+ 98
+0
+  0
 TEXT
   5
-3D0
+3A5
 330
 17
 100
@@ -34339,7 +32949,7 @@ AcDbEntity
 100
 AcDbText
  10
-260511.0
+258761.0
  20
 -191682.0
  30
@@ -34347,13 +32957,13 @@ AcDbText
  40
 55.0
   1
-迴車區（禁停標線）
+迴車區 14×16.5m（禁停標線）
   7
 中文
  72
 1
  11
-260511.0
+258761.0
  21
 -191682.0
  31
@@ -34363,51 +32973,1241 @@ AcDbText
  73
 2
   0
-LWPOLYLINE
+HATCH
   5
-3D1
+3A6
 330
 17
 100
 AcDbEntity
   8
-10-交通-出入口
+30-景觀-草坪
+ 62
+82
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+GRASS
+ 70
+0
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+5
+ 10
+259411.0
+ 20
+-191432.0
+ 10
+261159.0
+ 20
+-191432.0
+ 10
+261159.0
+ 20
+-192948.0
+ 10
+261012.25901639345
+ 20
+-193082.0
+ 10
+259411.0
+ 20
+-193082.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 52
+0.0
+ 41
+8.0
+ 77
+0
+ 78
+3
+ 53
+90.0
+ 43
+0.0
+ 44
+0.0
+ 45
+-143.68409792
+ 46
+143.68409792
+ 79
+2
+ 49
+38.1
+ 49
+-249.26819584
+ 53
+45.0
+ 43
+0.0
+ 44
+0.0
+ 45
+-143.6840979368
+ 46
+143.6840979368
+ 79
+2
+ 49
+38.1
+ 49
+-165.1
+ 53
+135.0
+ 43
+0.0
+ 44
+0.0
+ 45
+-143.6840979368
+ 46
+-143.6840979368
+ 79
+2
+ 49
+38.1
+ 49
+-165.1
+ 98
+0
+  0
+LWPOLYLINE
+  5
+3A7
+330
+17
+100
+AcDbEntity
+  8
+30-景觀-草坪
 100
 AcDbPolyline
  90
-2
+5
  70
-0
+1
  10
-261151.0
+259411.0
  20
--191982.0
+-191432.0
  10
-261151.0
+261159.0
  20
--192532.0
+-191432.0
+ 10
+261159.0
+ 20
+-192948.0
+ 10
+261012.25901639345
+ 20
+-193082.0
+ 10
+259411.0
+ 20
+-193082.0
   0
-TEXT
+HATCH
   5
-3D2
+3A8
 330
 17
 100
 AcDbEntity
   8
-10-交通-出入口
+30-景觀-雨水花園
+ 62
+140
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+GRAVEL
+ 70
+0
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+259611.0
+ 20
+-191532.0
+ 10
+260261.0
+ 20
+-191532.0
+ 10
+260261.0
+ 20
+-192432.0
+ 10
+259611.0
+ 20
+-192432.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 52
+0.0
+ 41
+8.0
+ 77
+0
+ 78
+41
+ 53
+228.0127875
+ 43
+146.304
+ 44
+203.2
+ 45
+-1625.600000128
+ 46
+-1828.7999998864
+ 79
+2
+ 49
+27.3377152
+ 49
+-2706.4386911648
+ 53
+184.969741
+ 43
+128.016
+ 44
+182.88
+ 45
+2438.3999990352
+ 46
+203.200011576
+ 79
+2
+ 49
+46.9123776
+ 49
+-4644.3239114816
+ 53
+132.5104471
+ 43
+81.28
+ 44
+178.816
+ 45
+2032.0000008584
+ 46
+-2235.19999922
+ 79
+2
+ 49
+33.0785216
+ 49
+-3274.777823528
+ 53
+267.273689
+ 43
+2.032
+ 44
+128.016
+ 45
+203.2000004256
+ 46
+4063.9999999784
+ 79
+2
+ 49
+42.7203616
+ 49
+-4229.3149940592
+ 53
+292.83365418
+ 43
+0.0
+ 44
+85.344
+ 45
+-1016.0000000848
+ 46
+2438.3999999648
+ 79
+2
+ 49
+41.890696
+ 49
+-4147.1846196272
+ 53
+357.273689
+ 43
+16.256
+ 44
+46.736
+ 45
+-4063.9999999784
+ 46
+203.2000004256
+ 79
+2
+ 49
+42.7203616
+ 49
+-4229.3149940592
+ 53
+37.69424047
+ 43
+58.928
+ 44
+44.704
+ 45
+-2641.5999998832
+ 46
+-2032.000000152
+ 79
+2
+ 49
+56.4954928
+ 49
+-5593.04922514
+ 53
+72.25532837
+ 43
+103.632
+ 44
+79.248
+ 45
+1422.4000003824
+ 46
+4470.3999998784
+ 79
+2
+ 49
+53.3375616
+ 49
+-5280.4205281528
+ 53
+121.42956562
+ 43
+119.888
+ 44
+130.048
+ 45
+-1625.6000002304
+ 46
+2641.5999998584
+ 79
+2
+ 49
+42.86504
+ 49
+-4243.6436558968
+ 53
+175.2363583
+ 43
+97.536
+ 44
+166.624
+ 45
+2235.199999968
+ 46
+-203.2000003512
+ 79
+2
+ 49
+48.9370624
+ 49
+-2397.914956
+ 53
+222.3974378
+ 43
+48.768
+ 44
+170.688
+ 45
+-2438.3999999216
+ 46
+-2235.2000000848
+ 79
+2
+ 49
+63.2862336
+ 49
+-6265.3418009744
+ 53
+138.81407483
+ 43
+203.2
+ 44
+125.984
+ 45
+-1422.3999999144
+ 46
+1219.2000000992
+ 79
+2
+ 49
+21.6003632
+ 49
+-2138.4452659472
+ 53
+171.4692344
+ 43
+186.944
+ 44
+140.208
+ 45
+2641.6000000712
+ 46
+-406.3999995392
+ 79
+2
+ 49
+41.0945584
+ 49
+-4068.3711197632
+ 53
+225.0
+ 43
+146.304
+ 44
+146.304
+ 45
+-0.0
+ 46
+-203.2
+ 79
+2
+ 49
+28.7367472
+ 49
+-258.6314486744
+ 53
+203.19859051
+ 43
+132.08
+ 44
+170.688
+ 45
+1016.000000028
+ 46
+406.3999999288
+ 79
+2
+ 49
+15.4753056
+ 49
+-1532.0497895112
+ 53
+291.80140949
+ 43
+117.856
+ 44
+164.592
+ 45
+-203.2000000424
+ 46
+609.5999999856
+ 79
+2
+ 49
+21.8852496
+ 49
+-1072.3802392
+ 53
+30.96375653
+ 43
+125.984
+ 44
+144.272
+ 45
+609.6000000152
+ 46
+406.3999999776
+ 79
+2
+ 49
+35.5455728
+ 49
+-1149.3038522328
+ 53
+161.56505118
+ 43
+156.464
+ 44
+162.56
+ 45
+406.4000000104
+ 46
+-203.1999999784
+ 79
+2
+ 49
+25.7029712
+ 49
+-616.8718493464
+ 53
+16.389540334
+ 43
+0.0
+ 44
+164.592
+ 45
+2032.0
+ 46
+609.6
+ 79
+2
+ 49
+36.00704
+ 49
+-3564.7061338032
+ 53
+70.34617594
+ 43
+34.544
+ 44
+174.752
+ 45
+-812.8000000744
+ 46
+-2235.1999999736
+ 79
+2
+ 49
+30.2079152
+ 49
+-2990.577254256
+ 53
+293.19859051
+ 43
+156.464
+ 44
+203.2
+ 45
+-406.3999999288
+ 46
+1016.0000000288
+ 79
+2
+ 49
+30.950408
+ 49
+-1516.5746871112
+ 53
+343.61045967
+ 43
+168.656
+ 44
+174.752
+ 45
+-2032.0000000424
+ 46
+609.5999998576
+ 79
+2
+ 49
+36.00704
+ 49
+-3564.7061338032
+ 53
+339.44395478
+ 43
+0.0
+ 44
+38.608
+ 45
+-1016.0
+ 46
+406.4
+ 79
+2
+ 49
+34.722816
+ 49
+-1701.4187450488
+ 53
+294.7751406
+ 43
+32.512
+ 44
+26.416
+ 45
+-1016.0000012096
+ 46
+2235.1999994504
+ 79
+2
+ 49
+29.0937696
+ 49
+-2880.2874704576
+ 53
+66.80140949
+ 43
+158.496
+ 44
+0.0
+ 45
+406.399999936
+ 46
+1016.0000000256
+ 79
+2
+ 49
+30.950408
+ 49
+-1516.5746871112
+ 53
+17.35402464
+ 43
+170.688
+ 44
+28.448
+ 45
+-2641.5999999472
+ 46
+-812.8000001704
+ 79
+2
+ 49
+34.0626192
+ 49
+-3372.190078416
+ 53
+69.44395478
+ 43
+58.928
+ 44
+0.0
+ 45
+-406.4000000072
+ 46
+-1015.9999999968
+ 79
+2
+ 49
+17.361408
+ 49
+-1718.7801530488
+ 53
+101.309932474
+ 43
+146.304
+ 44
+0.0
+ 45
+-203.2
+ 46
+812.8
+ 79
+2
+ 49
+10.361168
+ 49
+-1025.7595971624
+ 53
+165.963756532
+ 43
+144.272
+ 44
+10.16
+ 45
+609.6
+ 46
+-203.2
+ 79
+2
+ 49
+41.890696
+ 49
+-795.9243671256
+ 53
+186.00900596
+ 43
+103.632
+ 44
+20.32
+ 45
+2031.9999999896
+ 46
+203.2000001064
+ 79
+2
+ 49
+38.82136
+ 49
+-3843.3091890672
+ 53
+303.69006753
+ 43
+125.984
+ 44
+125.984
+ 45
+-203.200000028
+ 46
+406.3999999856
+ 79
+2
+ 49
+29.3059104
+ 49
+-703.3421087744
+ 53
+353.15722659
+ 43
+142.24
+ 44
+101.6
+ 45
+3454.4000000216
+ 46
+-406.3999998192
+ 79
+2
+ 49
+51.1645408
+ 49
+-5065.2807252024
+ 53
+60.9453959
+ 43
+193.04
+ 44
+95.504
+ 45
+-812.8000000224
+ 46
+-1422.3999999872
+ 79
+2
+ 49
+20.9206592
+ 49
+-2071.1513854488
+ 53
+90.0
+ 43
+203.2
+ 44
+113.792
+ 45
+-203.2
+ 46
+203.2
+ 79
+2
+ 49
+12.192
+ 49
+-191.008
+ 53
+120.25643716
+ 43
+99.568
+ 44
+26.416
+ 45
+812.7999999008
+ 46
+-1422.4000000568
+ 79
+2
+ 49
+28.2293568
+ 49
+-2794.715261856
+ 53
+48.0127875
+ 43
+85.344
+ 44
+50.8
+ 45
+1625.6000001344
+ 46
+1828.7999998808
+ 79
+2
+ 49
+54.6754304
+ 49
+-2679.1009759656
+ 53
+0.0
+ 43
+121.92
+ 44
+91.44
+ 45
+203.2
+ 46
+203.2
+ 79
+2
+ 49
+52.832
+ 49
+-150.368
+ 53
+325.3048465
+ 43
+174.752
+ 44
+91.44
+ 45
+2032.0000007696
+ 46
+-1422.3999989
+ 79
+2
+ 49
+32.1287648
+ 49
+-3180.7453379312
+ 53
+254.0546041
+ 43
+201.168
+ 44
+73.152
+ 45
+-203.1999999856
+ 46
+-812.8000000032
+ 79
+2
+ 49
+29.5863264
+ 49
+-1449.7320031016
+ 53
+207.64597536
+ 43
+193.04
+ 44
+44.704
+ 45
+-3860.8000001416
+ 46
+-2031.9999997304
+ 79
+2
+ 49
+48.171608
+ 49
+-4768.9971538352
+ 53
+175.42607874
+ 43
+150.368
+ 44
+22.352
+ 45
+-2641.6
+ 46
+203.2
+ 79
+2
+ 49
+50.9623568
+ 49
+-5045.2677164992
+ 98
+0
+  0
+LWPOLYLINE
+  5
+3A9
+330
+17
+100
+AcDbEntity
+  8
+30-景觀-雨水花園
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+259611.0
+ 20
+-191532.0
+ 10
+260261.0
+ 20
+-191532.0
+ 10
+260261.0
+ 20
+-192432.0
+ 10
+259611.0
+ 20
+-192432.0
+  0
+TEXT
+  5
+3AA
+330
+17
+100
+AcDbEntity
+  8
+30-景觀-雨水花園
 100
 AcDbText
  10
-260711.0
+259936.0
  20
--192782.0
+-191982.0
+ 30
+0.0
+ 40
+50.0
+  1
+雨水花園 約 8.5×9m
+  7
+中文
+ 72
+1
+ 11
+259936.0
+ 21
+-191982.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+HATCH
+  5
+3AB
+330
+17
+100
+AcDbEntity
+  8
+40-鋪面-碎石步道
+ 62
+33
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+AR-SAND
+ 70
+0
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+6
+ 10
+259411.0
+ 20
+-192632.0
+ 10
+260411.0
+ 20
+-192632.0
+ 10
+260411.0
+ 20
+-191382.0
+ 10
+260591.0
+ 20
+-191382.0
+ 10
+260591.0
+ 20
+-192812.0
+ 10
+259411.0
+ 20
+-192812.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 52
+0.0
+ 41
+4.0
+ 77
+0
+ 78
+4
+ 53
+37.5
+ 43
+0.0
+ 44
+0.0
+ 45
+-6.400125184
+ 46
+195.7652949316
+ 79
+6
+ 49
+0.0
+ 49
+-154.432
+ 49
+0.0
+ 49
+-172.72
+ 49
+0.0
+ 49
+-165.1
+ 53
+7.5
+ 43
+0.0
+ 44
+0.0
+ 45
+179.8093132552
+ 46
+286.7300402272
+ 79
+6
+ 49
+0.0
+ 49
+-83.312
+ 49
+0.0
+ 49
+-139.192
+ 49
+0.0
+ 49
+-53.34
+ 53
+-32.5
+ 43
+-124.968
+ 44
+0.0
+ 45
+316.3969480964
+ 46
+0.5748738716
+ 79
+6
+ 49
+0.0
+ 49
+-50.8
+ 49
+0.0
+ 49
+-182.88
+ 49
+0.0
+ 49
+-238.76
+ 53
+-42.5
+ 43
+-124.968
+ 44
+0.0
+ 45
+305.4225809888
+ 46
+89.1717293028
+ 79
+6
+ 49
+0.0
+ 49
+-25.4
+ 49
+0.0
+ 49
+-119.888
+ 49
+0.0
+ 49
+-137.16
+ 98
+0
+  0
+LWPOLYLINE
+  5
+3AC
+330
+17
+100
+AcDbEntity
+  8
+20-人行-步道
+100
+AcDbPolyline
+ 90
+6
+ 70
+1
+ 10
+259411.0
+ 20
+-192632.0
+ 10
+260411.0
+ 20
+-192632.0
+ 10
+260411.0
+ 20
+-191382.0
+ 10
+260591.0
+ 20
+-191382.0
+ 10
+260591.0
+ 20
+-192812.0
+ 10
+259411.0
+ 20
+-192812.0
+  0
+TEXT
+  5
+3AD
+330
+17
+100
+AcDbEntity
+  8
+20-人行-步道
+100
+AcDbText
+ 10
+260011.0
+ 20
+-192982.0
  30
 0.0
  40
 48.0
   1
-東側緊急出口（平時以可移除式車阻封閉；是否開設待確認）
+碎石步道 W1.8m（可替代飛石）
+  7
+中文
+ 72
+1
+ 11
+260011.0
+ 21
+-192982.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+3AE
+330
+17
+100
+AcDbEntity
+  8
+30-景觀-草坪
+100
+AcDbText
+ 10
+260711.0
+ 20
+-191782.0
+ 30
+0.0
+ 40
+50.0
+  1
+東端景觀區（草坪）
  50
 90.0
   7
@@ -34417,7 +34217,7 @@ AcDbText
  11
 260711.0
  21
--192782.0
+-191782.0
  31
 0.0
 100
@@ -34427,7 +34227,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-3D3
+3AF
 330
 17
 100
@@ -34451,7 +34251,7 @@ AcDbPolyline
   0
 TEXT
   5
-3D4
+3B0
 330
 17
 100
@@ -34487,7 +34287,7 @@ AcDbText
   0
 HATCH
   5
-3D5
+3B1
 330
 17
 100
@@ -34565,7 +34365,7 @@ SOLID
   0
 LWPOLYLINE
   5
-3D6
+3B2
 330
 17
 100
@@ -34609,7 +34409,7 @@ AcDbPolyline
   0
 HATCH
   5
-3D7
+3B3
 330
 17
 100
@@ -34687,7 +34487,7 @@ SOLID
   0
 LWPOLYLINE
   5
-3D8
+3B4
 330
 17
 100
@@ -34731,7 +34531,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3D9
+3B5
 330
 17
 100
@@ -34763,7 +34563,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3DA
+3B6
 330
 17
 100
@@ -34795,7 +34595,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3DB
+3B7
 330
 17
 100
@@ -34827,7 +34627,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3DC
+3B8
 330
 17
 100
@@ -34859,7 +34659,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3DD
+3B9
 330
 17
 100
@@ -34891,7 +34691,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3DE
+3BA
 330
 17
 100
@@ -34923,7 +34723,7 @@ AcDbPolyline
   0
 TEXT
   5
-3DF
+3BB
 330
 17
 100
@@ -34959,7 +34759,7 @@ AcDbText
   0
 HATCH
   5
-3E0
+3BC
 330
 17
 100
@@ -35025,7 +34825,7 @@ SOLID
   0
 LINE
   5
-3E1
+3BD
 330
 17
 100
@@ -35041,6 +34841,734 @@ AcDbLine
  30
 0.0
  11
+260411.0
+ 21
+-191407.0
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+3BE
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+255101.0
+ 20
+-191397.0
+ 10
+255121.0
+ 20
+-191397.0
+ 10
+255121.0
+ 20
+-191417.0
+ 10
+255101.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3BF
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+255351.0
+ 20
+-191397.0
+ 10
+255371.0
+ 20
+-191397.0
+ 10
+255371.0
+ 20
+-191417.0
+ 10
+255351.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C0
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+255601.0
+ 20
+-191397.0
+ 10
+255621.0
+ 20
+-191397.0
+ 10
+255621.0
+ 20
+-191417.0
+ 10
+255601.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C1
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+255851.0
+ 20
+-191397.0
+ 10
+255871.0
+ 20
+-191397.0
+ 10
+255871.0
+ 20
+-191417.0
+ 10
+255851.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C2
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+256101.0
+ 20
+-191397.0
+ 10
+256121.0
+ 20
+-191397.0
+ 10
+256121.0
+ 20
+-191417.0
+ 10
+256101.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C3
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+256351.0
+ 20
+-191397.0
+ 10
+256371.0
+ 20
+-191397.0
+ 10
+256371.0
+ 20
+-191417.0
+ 10
+256351.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C4
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+256601.0
+ 20
+-191397.0
+ 10
+256621.0
+ 20
+-191397.0
+ 10
+256621.0
+ 20
+-191417.0
+ 10
+256601.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C5
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+256851.0
+ 20
+-191397.0
+ 10
+256871.0
+ 20
+-191397.0
+ 10
+256871.0
+ 20
+-191417.0
+ 10
+256851.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C6
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+257101.0
+ 20
+-191397.0
+ 10
+257121.0
+ 20
+-191397.0
+ 10
+257121.0
+ 20
+-191417.0
+ 10
+257101.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C7
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+257351.0
+ 20
+-191397.0
+ 10
+257371.0
+ 20
+-191397.0
+ 10
+257371.0
+ 20
+-191417.0
+ 10
+257351.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C8
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+257601.0
+ 20
+-191397.0
+ 10
+257621.0
+ 20
+-191397.0
+ 10
+257621.0
+ 20
+-191417.0
+ 10
+257601.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3C9
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+257851.0
+ 20
+-191397.0
+ 10
+257871.0
+ 20
+-191397.0
+ 10
+257871.0
+ 20
+-191417.0
+ 10
+257851.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3CA
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+258101.0
+ 20
+-191397.0
+ 10
+258121.0
+ 20
+-191397.0
+ 10
+258121.0
+ 20
+-191417.0
+ 10
+258101.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3CB
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+258351.0
+ 20
+-191397.0
+ 10
+258371.0
+ 20
+-191397.0
+ 10
+258371.0
+ 20
+-191417.0
+ 10
+258351.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3CC
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+258601.0
+ 20
+-191397.0
+ 10
+258621.0
+ 20
+-191397.0
+ 10
+258621.0
+ 20
+-191417.0
+ 10
+258601.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3CD
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+258851.0
+ 20
+-191397.0
+ 10
+258871.0
+ 20
+-191397.0
+ 10
+258871.0
+ 20
+-191417.0
+ 10
+258851.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3CE
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+259101.0
+ 20
+-191397.0
+ 10
+259121.0
+ 20
+-191397.0
+ 10
+259121.0
+ 20
+-191417.0
+ 10
+259101.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3CF
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+259351.0
+ 20
+-191397.0
+ 10
+259371.0
+ 20
+-191397.0
+ 10
+259371.0
+ 20
+-191417.0
+ 10
+259351.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3D0
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+259601.0
+ 20
+-191397.0
+ 10
+259621.0
+ 20
+-191397.0
+ 10
+259621.0
+ 20
+-191417.0
+ 10
+259601.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3D1
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+259851.0
+ 20
+-191397.0
+ 10
+259871.0
+ 20
+-191397.0
+ 10
+259871.0
+ 20
+-191417.0
+ 10
+259851.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3D2
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+260101.0
+ 20
+-191397.0
+ 10
+260121.0
+ 20
+-191397.0
+ 10
+260121.0
+ 20
+-191417.0
+ 10
+260101.0
+ 20
+-191417.0
+  0
+LWPOLYLINE
+  5
+3D3
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+260351.0
+ 20
+-191397.0
+ 10
+260371.0
+ 20
+-191397.0
+ 10
+260371.0
+ 20
+-191417.0
+ 10
+260351.0
+ 20
+-191417.0
+  0
+LINE
+  5
+3D4
+330
+17
+100
+AcDbEntity
+  8
+60-設施-菱形網
+100
+AcDbLine
+ 10
+260591.0
+ 20
+-191407.0
+ 30
+0.0
+ 11
 261011.0
  21
 -191407.0
@@ -35049,7 +35577,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-3E2
+3D5
 330
 17
 100
@@ -35063,729 +35591,25 @@ AcDbPolyline
  70
 1
  10
-255101.0
+260581.0
  20
 -191397.0
- 10
-255121.0
- 20
--191397.0
- 10
-255121.0
- 20
--191417.0
- 10
-255101.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3E3
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-255351.0
- 20
--191397.0
- 10
-255371.0
- 20
--191397.0
- 10
-255371.0
- 20
--191417.0
- 10
-255351.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3E4
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-255601.0
- 20
--191397.0
- 10
-255621.0
- 20
--191397.0
- 10
-255621.0
- 20
--191417.0
- 10
-255601.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3E5
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-255851.0
- 20
--191397.0
- 10
-255871.0
- 20
--191397.0
- 10
-255871.0
- 20
--191417.0
- 10
-255851.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3E6
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-256101.0
- 20
--191397.0
- 10
-256121.0
- 20
--191397.0
- 10
-256121.0
- 20
--191417.0
- 10
-256101.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3E7
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-256351.0
- 20
--191397.0
- 10
-256371.0
- 20
--191397.0
- 10
-256371.0
- 20
--191417.0
- 10
-256351.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3E8
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-256601.0
- 20
--191397.0
- 10
-256621.0
- 20
--191397.0
- 10
-256621.0
- 20
--191417.0
- 10
-256601.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3E9
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-256851.0
- 20
--191397.0
- 10
-256871.0
- 20
--191397.0
- 10
-256871.0
- 20
--191417.0
- 10
-256851.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3EA
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257101.0
- 20
--191397.0
- 10
-257121.0
- 20
--191397.0
- 10
-257121.0
- 20
--191417.0
- 10
-257101.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3EB
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257351.0
- 20
--191397.0
- 10
-257371.0
- 20
--191397.0
- 10
-257371.0
- 20
--191417.0
- 10
-257351.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3EC
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257601.0
- 20
--191397.0
- 10
-257621.0
- 20
--191397.0
- 10
-257621.0
- 20
--191417.0
- 10
-257601.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3ED
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-257851.0
- 20
--191397.0
- 10
-257871.0
- 20
--191397.0
- 10
-257871.0
- 20
--191417.0
- 10
-257851.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3EE
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258101.0
- 20
--191397.0
- 10
-258121.0
- 20
--191397.0
- 10
-258121.0
- 20
--191417.0
- 10
-258101.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3EF
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258351.0
- 20
--191397.0
- 10
-258371.0
- 20
--191397.0
- 10
-258371.0
- 20
--191417.0
- 10
-258351.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3F0
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258601.0
- 20
--191397.0
- 10
-258621.0
- 20
--191397.0
- 10
-258621.0
- 20
--191417.0
- 10
-258601.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3F1
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-258851.0
- 20
--191397.0
- 10
-258871.0
- 20
--191397.0
- 10
-258871.0
- 20
--191417.0
- 10
-258851.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3F2
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259101.0
- 20
--191397.0
- 10
-259121.0
- 20
--191397.0
- 10
-259121.0
- 20
--191417.0
- 10
-259101.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3F3
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259351.0
- 20
--191397.0
- 10
-259371.0
- 20
--191397.0
- 10
-259371.0
- 20
--191417.0
- 10
-259351.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3F4
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259601.0
- 20
--191397.0
- 10
-259621.0
- 20
--191397.0
- 10
-259621.0
- 20
--191417.0
- 10
-259601.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3F5
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-259851.0
- 20
--191397.0
- 10
-259871.0
- 20
--191397.0
- 10
-259871.0
- 20
--191417.0
- 10
-259851.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3F6
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-260101.0
- 20
--191397.0
- 10
-260121.0
- 20
--191397.0
- 10
-260121.0
- 20
--191417.0
- 10
-260101.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3F7
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-260351.0
- 20
--191397.0
- 10
-260371.0
- 20
--191397.0
- 10
-260371.0
- 20
--191417.0
- 10
-260351.0
- 20
--191417.0
-  0
-LWPOLYLINE
-  5
-3F8
-330
-17
-100
-AcDbEntity
-  8
-60-設施-菱形網
-100
-AcDbPolyline
- 90
-4
- 70
-1
  10
 260601.0
  20
 -191397.0
  10
-260621.0
- 20
--191397.0
- 10
-260621.0
+260601.0
  20
 -191417.0
  10
-260601.0
+260581.0
  20
 -191417.0
   0
 LWPOLYLINE
   5
-3F9
+3D6
 330
 17
 100
@@ -35799,25 +35623,25 @@ AcDbPolyline
  70
 1
  10
+260831.0
+ 20
+-191397.0
+ 10
 260851.0
  20
 -191397.0
  10
-260871.0
- 20
--191397.0
- 10
-260871.0
+260851.0
  20
 -191417.0
  10
-260851.0
+260831.0
  20
 -191417.0
   0
 TEXT
   5
-3FA
+3D7
 330
 17
 100
@@ -35835,7 +35659,7 @@ AcDbText
  40
 55.0
   1
-菱形網 H=4.0m（鄰球場段，配重式基座，L≈59m）
+菱形網 H=4.0m（鄰球場段，配重式基座，L≈57m，步道處設門）
   7
 中文
  72
@@ -35853,7 +35677,7 @@ AcDbText
   0
 HATCH
   5
-3FB
+3D8
 330
 17
 100
@@ -35983,7 +35807,7 @@ GRASS
   0
 LWPOLYLINE
   5
-3FC
+3D9
 330
 17
 100
@@ -36023,7 +35847,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3FD
+3DA
 330
 17
 100
@@ -36055,7 +35879,7 @@ AcDbPolyline
   0
 TEXT
   5
-3FE
+3DB
 330
 17
 100
@@ -36087,7 +35911,7 @@ AcDbText
   0
 LINE
   5
-3FF
+3DC
 330
 17
 100
@@ -36103,7 +35927,7 @@ AcDbLine
  30
 0.0
  11
-260911.0
+259611.0
  21
 -191452.0
  31
@@ -36111,7 +35935,7 @@ AcDbLine
   0
 TEXT
   5
-400
+3DD
 330
 17
 100
@@ -36129,7 +35953,7 @@ AcDbText
  40
 48.0
   1
-線型截水溝 W30（沿北緣，西→東）
+線型截水溝 W30（沿北緣，西→東導入雨水花園）
   7
 中文
  72
@@ -36147,7 +35971,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-401
+3DE
 330
 17
 100
@@ -36161,25 +35985,25 @@ AcDbPolyline
  70
 1
  10
-260911.0
+260061.0
  20
--191452.0
+-192282.0
  10
-261011.0
+260161.0
  20
--191452.0
+-192282.0
  10
-261011.0
+260161.0
  20
--191552.0
+-192382.0
  10
-260911.0
+260061.0
  20
--191552.0
+-192382.0
   0
 LINE
   5
-402
+3DF
 330
 17
 100
@@ -36189,21 +36013,21 @@ AcDbEntity
 100
 AcDbLine
  10
-260911.0
+260061.0
  20
--191452.0
+-192282.0
  30
 0.0
  11
-261011.0
+260161.0
  21
--191552.0
+-192382.0
  31
 0.0
   0
 LINE
   5
-403
+3E0
 330
 17
 100
@@ -36213,21 +36037,21 @@ AcDbEntity
 100
 AcDbLine
  10
-260911.0
+260061.0
  20
--191552.0
+-192382.0
  30
 0.0
  11
-261011.0
+260161.0
  21
--191452.0
+-192282.0
  31
 0.0
   0
 TEXT
   5
-404
+3E1
 330
 17
 100
@@ -36237,23 +36061,23 @@ AcDbEntity
 100
 AcDbText
  10
-260961.0
+260111.0
  20
--191382.0
+-192212.0
  30
 0.0
  40
 50.0
   1
-集水井→接既有排水（待確認）
+溢流井→接既有排水（待確認）
   7
 中文
  72
 1
  11
-260961.0
+260111.0
  21
--191382.0
+-192212.0
  31
 0.0
 100
@@ -36263,7 +36087,7 @@ AcDbText
   0
 LINE
   5
-405
+3E2
 330
 17
 100
@@ -36287,7 +36111,7 @@ AcDbLine
   0
 LINE
   5
-406
+3E3
 330
 17
 100
@@ -36311,7 +36135,7 @@ AcDbLine
   0
 LINE
   5
-407
+3E4
 330
 17
 100
@@ -36335,7 +36159,7 @@ AcDbLine
   0
 TEXT
   5
-408
+3E5
 330
 17
 100
@@ -36371,7 +36195,7 @@ AcDbText
   0
 LINE
   5
-409
+3E6
 330
 17
 100
@@ -36395,7 +36219,7 @@ AcDbLine
   0
 LINE
   5
-40A
+3E7
 330
 17
 100
@@ -36419,7 +36243,7 @@ AcDbLine
   0
 LINE
   5
-40B
+3E8
 330
 17
 100
@@ -36443,7 +36267,7 @@ AcDbLine
   0
 TEXT
   5
-40C
+3E9
 330
 17
 100
@@ -36479,7 +36303,7 @@ AcDbText
   0
 LINE
   5
-40D
+3EA
 330
 17
 100
@@ -36503,7 +36327,7 @@ AcDbLine
   0
 LINE
   5
-40E
+3EB
 330
 17
 100
@@ -36527,7 +36351,7 @@ AcDbLine
   0
 LINE
   5
-40F
+3EC
 330
 17
 100
@@ -36551,7 +36375,7 @@ AcDbLine
   0
 TEXT
   5
-410
+3ED
 330
 17
 100
@@ -36587,7 +36411,7 @@ AcDbText
   0
 CIRCLE
   5
-411
+3EE
 330
 17
 100
@@ -36607,7 +36431,7 @@ AcDbCircle
   0
 LINE
   5
-412
+3EF
 330
 17
 100
@@ -36631,7 +36455,7 @@ AcDbLine
   0
 LINE
   5
-413
+3F0
 330
 17
 100
@@ -36655,7 +36479,7 @@ AcDbLine
   0
 TEXT
   5
-414
+3F1
 330
 17
 100
@@ -36687,7 +36511,7 @@ AcDbText
   0
 CIRCLE
   5
-415
+3F2
 330
 17
 100
@@ -36707,7 +36531,7 @@ AcDbCircle
   0
 LINE
   5
-416
+3F3
 330
 17
 100
@@ -36731,7 +36555,7 @@ AcDbLine
   0
 LINE
   5
-417
+3F4
 330
 17
 100
@@ -36755,7 +36579,7 @@ AcDbLine
   0
 TEXT
   5
-418
+3F5
 330
 17
 100
@@ -36787,7 +36611,7 @@ AcDbText
   0
 CIRCLE
   5
-419
+3F6
 330
 17
 100
@@ -36807,7 +36631,7 @@ AcDbCircle
   0
 LINE
   5
-41A
+3F7
 330
 17
 100
@@ -36831,7 +36655,7 @@ AcDbLine
   0
 LINE
   5
-41B
+3F8
 330
 17
 100
@@ -36855,7 +36679,7 @@ AcDbLine
   0
 TEXT
   5
-41C
+3F9
 330
 17
 100
@@ -36887,7 +36711,7 @@ AcDbText
   0
 CIRCLE
   5
-41D
+3FA
 330
 17
 100
@@ -36907,7 +36731,7 @@ AcDbCircle
   0
 LINE
   5
-41E
+3FB
 330
 17
 100
@@ -36931,7 +36755,7 @@ AcDbLine
   0
 LINE
   5
-41F
+3FC
 330
 17
 100
@@ -36955,7 +36779,7 @@ AcDbLine
   0
 TEXT
   5
-420
+3FD
 330
 17
 100
@@ -36987,7 +36811,7 @@ AcDbText
   0
 CIRCLE
   5
-421
+3FE
 330
 17
 100
@@ -37007,7 +36831,7 @@ AcDbCircle
   0
 LINE
   5
-422
+3FF
 330
 17
 100
@@ -37031,7 +36855,7 @@ AcDbLine
   0
 LINE
   5
-423
+400
 330
 17
 100
@@ -37055,7 +36879,7 @@ AcDbLine
   0
 TEXT
   5
-424
+401
 330
 17
 100
@@ -37087,7 +36911,7 @@ AcDbText
   0
 CIRCLE
   5
-425
+402
 330
 17
 100
@@ -37107,7 +36931,7 @@ AcDbCircle
   0
 LINE
   5
-426
+403
 330
 17
 100
@@ -37131,7 +36955,7 @@ AcDbLine
   0
 LINE
   5
-427
+404
 330
 17
 100
@@ -37155,7 +36979,7 @@ AcDbLine
   0
 TEXT
   5
-428
+405
 330
 17
 100
@@ -37187,7 +37011,7 @@ AcDbText
   0
 CIRCLE
   5
-429
+406
 330
 17
 100
@@ -37207,7 +37031,7 @@ AcDbCircle
   0
 LINE
   5
-42A
+407
 330
 17
 100
@@ -37231,7 +37055,7 @@ AcDbLine
   0
 LINE
   5
-42B
+408
 330
 17
 100
@@ -37255,7 +37079,7 @@ AcDbLine
   0
 TEXT
   5
-42C
+409
 330
 17
 100
@@ -37287,7 +37111,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-42D
+40A
 330
 17
 100
@@ -37315,7 +37139,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-42E
+40B
 330
 17
 100
@@ -37335,7 +37159,7 @@ AcDbCircle
   0
 TEXT
   5
-42F
+40C
 330
 17
 100
@@ -37369,7 +37193,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-430
+40D
 330
 17
 100
@@ -37397,7 +37221,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-431
+40E
 330
 17
 100
@@ -37417,7 +37241,7 @@ AcDbCircle
   0
 TEXT
   5
-432
+40F
 330
 17
 100
@@ -37451,7 +37275,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-433
+410
 330
 17
 100
@@ -37479,7 +37303,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-434
+411
 330
 17
 100
@@ -37499,7 +37323,7 @@ AcDbCircle
   0
 TEXT
   5
-435
+412
 330
 17
 100
@@ -37533,7 +37357,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-436
+413
 330
 17
 100
@@ -37561,7 +37385,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-437
+414
 330
 17
 100
@@ -37581,7 +37405,7 @@ AcDbCircle
   0
 TEXT
   5
-438
+415
 330
 17
 100
@@ -37615,7 +37439,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-439
+416
 330
 17
 100
@@ -37643,7 +37467,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-43A
+417
 330
 17
 100
@@ -37663,7 +37487,7 @@ AcDbCircle
   0
 TEXT
   5
-43B
+418
 330
 17
 100
@@ -37697,7 +37521,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-43C
+419
 330
 17
 100
@@ -37725,7 +37549,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-43D
+41A
 330
 17
 100
@@ -37745,7 +37569,7 @@ AcDbCircle
   0
 TEXT
   5
-43E
+41B
 330
 17
 100
@@ -37779,7 +37603,7 @@ AcDbText
   0
 CIRCLE
   5
-43F
+41C
 330
 17
 100
@@ -37799,7 +37623,7 @@ AcDbCircle
   0
 TEXT
   5
-440
+41D
 330
 17
 100
@@ -37833,7 +37657,7 @@ AcDbText
   0
 CIRCLE
   5
-441
+41E
 330
 17
 100
@@ -37853,7 +37677,7 @@ AcDbCircle
   0
 TEXT
   5
-442
+41F
 330
 17
 100
@@ -37887,7 +37711,7 @@ AcDbText
   0
 CIRCLE
   5
-443
+420
 330
 17
 100
@@ -37907,7 +37731,7 @@ AcDbCircle
   0
 TEXT
   5
-444
+421
 330
 17
 100
@@ -37941,7 +37765,7 @@ AcDbText
   0
 CIRCLE
   5
-445
+422
 330
 17
 100
@@ -37961,7 +37785,7 @@ AcDbCircle
   0
 TEXT
   5
-446
+423
 330
 17
 100
@@ -37995,7 +37819,7 @@ AcDbText
   0
 CIRCLE
   5
-447
+424
 330
 17
 100
@@ -38015,7 +37839,7 @@ AcDbCircle
   0
 TEXT
   5
-448
+425
 330
 17
 100
@@ -38049,7 +37873,7 @@ AcDbText
   0
 CIRCLE
   5
-449
+426
 330
 17
 100
@@ -38069,7 +37893,7 @@ AcDbCircle
   0
 TEXT
   5
-44A
+427
 330
 17
 100
@@ -38103,7 +37927,7 @@ AcDbText
   0
 CIRCLE
   5
-44B
+428
 330
 17
 100
@@ -38123,7 +37947,7 @@ AcDbCircle
   0
 TEXT
   5
-44C
+429
 330
 17
 100
@@ -38157,7 +37981,7 @@ AcDbText
   0
 CIRCLE
   5
-44D
+42A
 330
 17
 100
@@ -38177,7 +38001,7 @@ AcDbCircle
   0
 TEXT
   5
-44E
+42B
 330
 17
 100
@@ -38211,7 +38035,7 @@ AcDbText
   0
 CIRCLE
   5
-44F
+42C
 330
 17
 100
@@ -38231,7 +38055,7 @@ AcDbCircle
   0
 TEXT
   5
-450
+42D
 330
 17
 100
@@ -38265,7 +38089,7 @@ AcDbText
   0
 CIRCLE
   5
-451
+42E
 330
 17
 100
@@ -38285,7 +38109,7 @@ AcDbCircle
   0
 TEXT
   5
-452
+42F
 330
 17
 100
@@ -38319,7 +38143,7 @@ AcDbText
   0
 TEXT
   5
-453
+430
 330
 17
 100
@@ -38355,7 +38179,7 @@ AcDbText
   0
 DIMENSION
   5
-454
+431
 330
 17
 100
@@ -38409,7 +38233,7 @@ AcDbRotatedDimension
   0
 DIMENSION
   5
-463
+440
 330
 17
 100
@@ -38463,7 +38287,7 @@ AcDbRotatedDimension
   0
 DIMENSION
   5
-472
+44F
 330
 17
 100
@@ -38517,7 +38341,7 @@ AcDbRotatedDimension
   0
 DIMENSION
   5
-481
+45E
 330
 17
 100
@@ -38571,7 +38395,7 @@ AcDbRotatedDimension
   0
 DIMENSION
   5
-490
+46D
 330
 17
 100
@@ -38625,7 +38449,7 @@ AcDbRotatedDimension
   0
 DIMENSION
   5
-49F
+47C
 330
 17
 100
@@ -38679,7 +38503,7 @@ AcDbRotatedDimension
   0
 DIMENSION
   5
-4AE
+48B
 330
 17
 100
@@ -38733,7 +38557,7 @@ AcDbRotatedDimension
   0
 LWPOLYLINE
   5
-4BD
+49A
 330
 17
 100
@@ -38765,7 +38589,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4BE
+49B
 330
 17
 100
@@ -38797,7 +38621,7 @@ AcDbPolyline
   0
 LINE
   5
-4BF
+49C
 330
 17
 100
@@ -38821,7 +38645,7 @@ AcDbLine
   0
 TEXT
   5
-4C0
+49D
 330
 17
 100
@@ -38853,7 +38677,7 @@ AcDbText
   0
 TEXT
   5
-4C1
+49E
 330
 17
 100
@@ -38885,7 +38709,7 @@ AcDbText
   0
 CIRCLE
   5
-4C2
+49F
 330
 17
 100
@@ -38905,7 +38729,7 @@ AcDbCircle
   0
 HATCH
   5
-4C3
+4A0
 330
 17
 100
@@ -38967,7 +38791,7 @@ SOLID
   0
 LWPOLYLINE
   5
-4C4
+4A1
 330
 17
 100
@@ -38999,7 +38823,7 @@ AcDbPolyline
   0
 TEXT
   5
-4C5
+4A2
 330
 17
 100
@@ -39035,7 +38859,7 @@ AcDbText
   0
 TEXT
   5
-4C6
+4A3
 330
 17
 100
@@ -39071,7 +38895,7 @@ AcDbText
   0
 LINE
   5
-4C7
+4A4
 330
 17
 100
@@ -39095,7 +38919,7 @@ AcDbLine
   0
 TEXT
   5
-4C8
+4A5
 330
 17
 100
@@ -39131,7 +38955,7 @@ AcDbText
   0
 LINE
   5
-4C9
+4A6
 330
 17
 100
@@ -39155,7 +38979,7 @@ AcDbLine
   0
 TEXT
   5
-4CA
+4A7
 330
 17
 100
@@ -39191,7 +39015,7 @@ AcDbText
   0
 LINE
   5
-4CB
+4A8
 330
 17
 100
@@ -39215,7 +39039,7 @@ AcDbLine
   0
 TEXT
   5
-4CC
+4A9
 330
 17
 100
@@ -39251,7 +39075,7 @@ AcDbText
   0
 LINE
   5
-4CD
+4AA
 330
 17
 100
@@ -39275,7 +39099,7 @@ AcDbLine
   0
 TEXT
   5
-4CE
+4AB
 330
 17
 100
@@ -39311,7 +39135,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-4CF
+4AC
 330
 17
 100
@@ -39343,7 +39167,7 @@ AcDbPolyline
   0
 HATCH
   5
-4D0
+4AD
 330
 17
 100
@@ -39409,7 +39233,7 @@ SOLID
   0
 LWPOLYLINE
   5
-4D1
+4AE
 330
 17
 100
@@ -39441,7 +39265,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4D2
+4AF
 330
 17
 100
@@ -39473,7 +39297,7 @@ AcDbPolyline
   0
 HATCH
   5
-4D3
+4B0
 330
 17
 100
@@ -39539,7 +39363,7 @@ SOLID
   0
 TEXT
   5
-4D4
+4B1
 330
 17
 100
@@ -39575,7 +39399,7 @@ AcDbText
   0
 TEXT
   5
-4D5
+4B2
 330
 17
 100
@@ -39611,7 +39435,7 @@ AcDbText
   0
 TEXT
   5
-4D6
+4B3
 330
 17
 100
@@ -39643,7 +39467,7 @@ AcDbText
   0
 LINE
   5
-4D7
+4B4
 330
 17
 100
@@ -39667,7 +39491,7 @@ AcDbLine
   0
 TEXT
   5
-4D8
+4B5
 330
 17
 100
@@ -39701,7 +39525,7 @@ AcDbText
   0
 CIRCLE
   5
-4D9
+4B6
 330
 17
 100
@@ -39721,7 +39545,7 @@ AcDbCircle
   0
 TEXT
   5
-4DA
+4B7
 330
 17
 100
@@ -39755,7 +39579,7 @@ AcDbText
   0
 CIRCLE
   5
-4DB
+4B8
 330
 17
 100
@@ -39775,7 +39599,7 @@ AcDbCircle
   0
 TEXT
   5
-4DC
+4B9
 330
 17
 100
@@ -39809,7 +39633,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-4DD
+4BA
 330
 17
 100
@@ -39841,7 +39665,7 @@ AcDbPolyline
   0
 TEXT
   5
-4DE
+4BB
 330
 17
 100
@@ -39875,7 +39699,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-4DF
+4BC
 330
 17
 100
@@ -39907,7 +39731,7 @@ AcDbPolyline
   0
 TEXT
   5
-4E0
+4BD
 330
 17
 100
@@ -39941,7 +39765,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-4E1
+4BE
 330
 17
 100
@@ -39973,7 +39797,7 @@ AcDbPolyline
   0
 TEXT
   5
-4E2
+4BF
 330
 17
 100
@@ -40007,7 +39831,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-4E3
+4C0
 330
 17
 100
@@ -40039,7 +39863,7 @@ AcDbPolyline
   0
 TEXT
   5
-4E4
+4C1
 330
 17
 100
@@ -40073,7 +39897,7 @@ AcDbText
   0
 HATCH
   5
-4E5
+4C2
 330
 17
 100
@@ -40163,7 +39987,7 @@ DOTS
   0
 LWPOLYLINE
   5
-4E6
+4C3
 330
 17
 100
@@ -40195,7 +40019,7 @@ AcDbPolyline
   0
 TEXT
   5
-4E7
+4C4
 330
 17
 100
@@ -40229,7 +40053,7 @@ AcDbText
   0
 HATCH
   5
-4E8
+4C5
 330
 17
 100
@@ -40327,7 +40151,7 @@ NET
   0
 LWPOLYLINE
   5
-4E9
+4C6
 330
 17
 100
@@ -40359,7 +40183,7 @@ AcDbPolyline
   0
 TEXT
   5
-4EA
+4C7
 330
 17
 100
@@ -40393,7 +40217,7 @@ AcDbText
   0
 HATCH
   5
-4EB
+4C8
 330
 17
 100
@@ -40511,7 +40335,7 @@ BRICK
   0
 LWPOLYLINE
   5
-4EC
+4C9
 330
 17
 100
@@ -40543,7 +40367,7 @@ AcDbPolyline
   0
 TEXT
   5
-4ED
+4CA
 330
 17
 100
@@ -40577,7 +40401,243 @@ AcDbText
   0
 HATCH
   5
-4EE
+4CB
+330
+17
+100
+AcDbEntity
+  8
+40-鋪面-碎石步道
+ 62
+33
+100
+AcDbHatch
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+210
+0.0
+220
+0.0
+230
+1.0
+  2
+AR-SAND
+ 70
+0
+ 71
+0
+ 91
+1
+ 92
+3
+ 72
+0
+ 73
+1
+ 93
+4
+ 10
+248700.0
+ 20
+-199590.0
+ 10
+249100.0
+ 20
+-199590.0
+ 10
+249100.0
+ 20
+-199410.0
+ 10
+248700.0
+ 20
+-199410.0
+ 97
+0
+ 75
+1
+ 76
+1
+ 52
+0.0
+ 41
+4.0
+ 77
+0
+ 78
+4
+ 53
+37.5
+ 43
+0.0
+ 44
+0.0
+ 45
+-6.400125184
+ 46
+195.7652949316
+ 79
+6
+ 49
+0.0
+ 49
+-154.432
+ 49
+0.0
+ 49
+-172.72
+ 49
+0.0
+ 49
+-165.1
+ 53
+7.5
+ 43
+0.0
+ 44
+0.0
+ 45
+179.8093132552
+ 46
+286.7300402272
+ 79
+6
+ 49
+0.0
+ 49
+-83.312
+ 49
+0.0
+ 49
+-139.192
+ 49
+0.0
+ 49
+-53.34
+ 53
+-32.5
+ 43
+-124.968
+ 44
+0.0
+ 45
+316.3969480964
+ 46
+0.5748738716
+ 79
+6
+ 49
+0.0
+ 49
+-50.8
+ 49
+0.0
+ 49
+-182.88
+ 49
+0.0
+ 49
+-238.76
+ 53
+-42.5
+ 43
+-124.968
+ 44
+0.0
+ 45
+305.4225809888
+ 46
+89.1717293028
+ 79
+6
+ 49
+0.0
+ 49
+-25.4
+ 49
+0.0
+ 49
+-119.888
+ 49
+0.0
+ 49
+-137.16
+ 98
+0
+  0
+LWPOLYLINE
+  5
+4CC
+330
+17
+100
+AcDbEntity
+  8
+40-鋪面-碎石步道
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+248700.0
+ 20
+-199590.0
+ 10
+249100.0
+ 20
+-199590.0
+ 10
+249100.0
+ 20
+-199410.0
+ 10
+248700.0
+ 20
+-199410.0
+  0
+TEXT
+  5
+4CD
+330
+17
+100
+AcDbEntity
+  8
+90-圖例
+100
+AcDbText
+ 10
+249220.0
+ 20
+-199500.0
+ 30
+0.0
+ 40
+60.0
+  1
+碎石步道 W180（可替代飛石）
+  7
+中文
+ 11
+249220.0
+ 21
+-199500.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+HATCH
+  5
+4CE
 330
 17
 100
@@ -40619,19 +40679,19 @@ GRASS
  10
 248700.0
  20
--199590.0
+-199890.0
  10
 249100.0
  20
--199590.0
+-199890.0
  10
 249100.0
  20
--199410.0
+-199710.0
  10
 248700.0
  20
--199410.0
+-199710.0
  97
 0
  75
@@ -40699,7 +40759,7 @@ GRASS
   0
 LWPOLYLINE
   5
-4EF
+4CF
 330
 17
 100
@@ -40715,23 +40775,23 @@ AcDbPolyline
  10
 248700.0
  20
--199590.0
+-199890.0
  10
 249100.0
  20
--199590.0
+-199890.0
  10
 249100.0
  20
--199410.0
+-199710.0
  10
 248700.0
  20
--199410.0
+-199710.0
   0
 TEXT
   5
-4F0
+4D0
 330
 17
 100
@@ -40743,7 +40803,7 @@ AcDbText
  10
 249220.0
  20
--199500.0
+-199800.0
  30
 0.0
  40
@@ -40755,7 +40815,7 @@ AcDbText
  11
 249220.0
  21
--199500.0
+-199800.0
  31
 0.0
 100
@@ -40765,7 +40825,7 @@ AcDbText
   0
 HATCH
   5
-4F1
+4D1
 330
 17
 100
@@ -40807,19 +40867,19 @@ GRASS
  10
 248700.0
  20
--199890.0
+-200190.0
  10
 249100.0
  20
--199890.0
+-200190.0
  10
 249100.0
  20
--199710.0
+-200010.0
  10
 248700.0
  20
--199710.0
+-200010.0
  97
 0
  75
@@ -40887,7 +40947,7 @@ GRASS
   0
 LWPOLYLINE
   5
-4F2
+4D2
 330
 17
 100
@@ -40903,23 +40963,23 @@ AcDbPolyline
  10
 248700.0
  20
--199890.0
+-200190.0
  10
 249100.0
  20
--199890.0
+-200190.0
  10
 249100.0
  20
--199710.0
+-200010.0
  10
 248700.0
  20
--199710.0
+-200010.0
   0
 TEXT
   5
-4F3
+4D3
 330
 17
 100
@@ -40931,7 +40991,7 @@ AcDbText
  10
 249220.0
  20
--199800.0
+-200100.0
  30
 0.0
  40
@@ -40943,7 +41003,7 @@ AcDbText
  11
 249220.0
  21
--199800.0
+-200100.0
  31
 0.0
 100
@@ -40953,7 +41013,7 @@ AcDbText
   0
 LINE
   5
-4F4
+4D4
 330
 17
 100
@@ -40965,19 +41025,19 @@ AcDbLine
  10
 248700.0
  20
--200100.0
+-200400.0
  30
 0.0
  11
 249100.0
  21
--200100.0
+-200400.0
  31
 0.0
   0
 TEXT
   5
-4F5
+4D5
 330
 17
 100
@@ -40989,7 +41049,7 @@ AcDbText
  10
 249220.0
  20
--200100.0
+-200400.0
  30
 0.0
  40
@@ -41001,7 +41061,7 @@ AcDbText
  11
 249220.0
  21
--200100.0
+-200400.0
  31
 0.0
 100
@@ -41011,7 +41071,7 @@ AcDbText
   0
 LINE
   5
-4F6
+4D6
 330
 17
 100
@@ -41021,21 +41081,21 @@ AcDbEntity
 100
 AcDbLine
  10
-248700.0
+251900.0
  20
--200400.0
+-198600.0
  30
 0.0
  11
-249100.0
+252300.0
  21
--200400.0
+-198600.0
  31
 0.0
   0
 TEXT
   5
-4F7
+4D7
 330
 17
 100
@@ -41045,9 +41105,9 @@ AcDbEntity
 100
 AcDbText
  10
-249220.0
+252420.0
  20
--200400.0
+-198600.0
  30
 0.0
  40
@@ -41057,9 +41117,9 @@ AcDbText
   7
 中文
  11
-249220.0
+252420.0
  21
--200400.0
+-198600.0
  31
 0.0
 100
@@ -41069,7 +41129,7 @@ AcDbText
   0
 CIRCLE
   5
-4F8
+4D8
 330
 17
 100
@@ -41081,7 +41141,7 @@ AcDbCircle
  10
 252100.0
  20
--198600.0
+-198900.0
  30
 0.0
  40
@@ -41089,7 +41149,7 @@ AcDbCircle
   0
 TEXT
   5
-4F9
+4D9
 330
 17
 100
@@ -41101,7 +41161,7 @@ AcDbText
  10
 252420.0
  20
--198600.0
+-198900.0
  30
 0.0
  40
@@ -41113,7 +41173,7 @@ AcDbText
  11
 252420.0
  21
--198600.0
+-198900.0
  31
 0.0
 100
@@ -41123,7 +41183,7 @@ AcDbText
   0
 CIRCLE
   5
-4FA
+4DA
 330
 17
 100
@@ -41135,7 +41195,7 @@ AcDbCircle
  10
 252100.0
  20
--198900.0
+-199200.0
  30
 0.0
  40
@@ -41143,7 +41203,7 @@ AcDbCircle
   0
 TEXT
   5
-4FB
+4DB
 330
 17
 100
@@ -41155,7 +41215,7 @@ AcDbText
  10
 252420.0
  20
--198900.0
+-199200.0
  30
 0.0
  40
@@ -41167,7 +41227,7 @@ AcDbText
  11
 252420.0
  21
--198900.0
+-199200.0
  31
 0.0
 100
@@ -41177,7 +41237,7 @@ AcDbText
   0
 CIRCLE
   5
-4FC
+4DC
 330
 17
 100
@@ -41189,7 +41249,7 @@ AcDbCircle
  10
 252100.0
  20
--199200.0
+-199500.0
  30
 0.0
  40
@@ -41197,7 +41257,7 @@ AcDbCircle
   0
 TEXT
   5
-4FD
+4DD
 330
 17
 100
@@ -41209,7 +41269,7 @@ AcDbText
  10
 252420.0
  20
--199200.0
+-199500.0
  30
 0.0
  40
@@ -41221,7 +41281,7 @@ AcDbText
  11
 252420.0
  21
--199200.0
+-199500.0
  31
 0.0
 100
@@ -41231,7 +41291,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-4FE
+4DE
 330
 17
 100
@@ -41247,23 +41307,23 @@ AcDbPolyline
  10
 251900.0
  20
--199590.0
+-199890.0
  10
 252300.0
  20
--199590.0
+-199890.0
  10
 252300.0
  20
--199410.0
+-199710.0
  10
 251900.0
  20
--199410.0
+-199710.0
   0
 TEXT
   5
-4FF
+4DF
 330
 17
 100
@@ -41275,7 +41335,7 @@ AcDbText
  10
 252420.0
  20
--199500.0
+-199800.0
  30
 0.0
  40
@@ -41287,7 +41347,7 @@ AcDbText
  11
 252420.0
  21
--199500.0
+-199800.0
  31
 0.0
 100
@@ -41297,7 +41357,7 @@ AcDbText
   0
 LINE
   5
-500
+4E0
 330
 17
 100
@@ -41309,19 +41369,19 @@ AcDbLine
  10
 251900.0
  20
--199800.0
+-200100.0
  30
 0.0
  11
 252300.0
  21
--199800.0
+-200100.0
  31
 0.0
   0
 TEXT
   5
-501
+4E1
 330
 17
 100
@@ -41333,7 +41393,7 @@ AcDbText
  10
 252420.0
  20
--199800.0
+-200100.0
  30
 0.0
  40
@@ -41345,7 +41405,7 @@ AcDbText
  11
 252420.0
  21
--199800.0
+-200100.0
  31
 0.0
 100
@@ -41355,7 +41415,7 @@ AcDbText
   0
 TEXT
   5
-502
+4E2
 330
 17
 100
@@ -41387,7 +41447,7 @@ AcDbText
   0
 LINE
   5
-503
+4E3
 330
 17
 100
@@ -41411,7 +41471,7 @@ AcDbLine
   0
 TEXT
   5
-504
+4E4
 330
 17
 100
@@ -41445,7 +41505,7 @@ AcDbText
   0
 TEXT
   5
-505
+4E5
 330
 17
 100
@@ -41463,7 +41523,7 @@ AcDbText
  40
 60.0
   1
-75 格
+60 格
   7
 中文
  72
@@ -41481,7 +41541,7 @@ AcDbText
   0
 LINE
   5
-506
+4E6
 330
 17
 100
@@ -41505,7 +41565,7 @@ AcDbLine
   0
 TEXT
   5
-507
+4E7
 330
 17
 100
@@ -41539,7 +41599,7 @@ AcDbText
   0
 TEXT
   5
-508
+4E8
 330
 17
 100
@@ -41575,7 +41635,7 @@ AcDbText
   0
 LINE
   5
-509
+4E9
 330
 17
 100
@@ -41599,7 +41659,7 @@ AcDbLine
   0
 TEXT
   5
-50A
+4EA
 330
 17
 100
@@ -41633,7 +41693,7 @@ AcDbText
   0
 TEXT
   5
-50B
+4EB
 330
 17
 100
@@ -41669,7 +41729,7 @@ AcDbText
   0
 LINE
   5
-50C
+4EC
 330
 17
 100
@@ -41693,7 +41753,7 @@ AcDbLine
   0
 TEXT
   5
-50D
+4ED
 330
 17
 100
@@ -41727,7 +41787,7 @@ AcDbText
   0
 TEXT
   5
-50E
+4EE
 330
 17
 100
@@ -41745,7 +41805,7 @@ AcDbText
  40
 60.0
   1
-83 格
+68 格
   7
 中文
  72
@@ -41763,7 +41823,7 @@ AcDbText
   0
 LINE
   5
-50F
+4EF
 330
 17
 100
@@ -41787,7 +41847,7 @@ AcDbLine
   0
 TEXT
   5
-510
+4F0
 330
 17
 100
@@ -41821,7 +41881,7 @@ AcDbText
   0
 TEXT
   5
-511
+4F1
 330
 17
 100
@@ -41857,7 +41917,7 @@ AcDbText
   0
 LINE
   5
-512
+4F2
 330
 17
 100
@@ -41881,7 +41941,7 @@ AcDbLine
   0
 TEXT
   5
-513
+4F3
 330
 17
 100
@@ -41915,7 +41975,7 @@ AcDbText
   0
 TEXT
   5
-514
+4F4
 330
 17
 100
@@ -41951,7 +42011,7 @@ AcDbText
   0
 LINE
   5
-515
+4F5
 330
 17
 100
@@ -41975,7 +42035,7 @@ AcDbLine
   0
 TEXT
   5
-516
+4F6
 330
 17
 100
@@ -42009,7 +42069,7 @@ AcDbText
   0
 TEXT
   5
-517
+4F7
 330
 17
 100
@@ -42027,7 +42087,7 @@ AcDbText
  40
 60.0
   1
-約 59 m
+約 57 m
   7
 中文
  72
@@ -42045,7 +42105,7 @@ AcDbText
   0
 LINE
   5
-518
+4F8
 330
 17
 100
@@ -42069,7 +42129,7 @@ AcDbLine
   0
 TEXT
   5
-519
+4F9
 330
 17
 100
@@ -42103,7 +42163,7 @@ AcDbText
   0
 TEXT
   5
-51A
+4FA
 330
 17
 100
@@ -42139,7 +42199,7 @@ AcDbText
   0
 TEXT
   5
-51B
+4FB
 330
 17
 100
@@ -42171,7 +42231,7 @@ AcDbText
   0
 MTEXT
   5
-51C
+4FC
 330
 17
 100
@@ -42193,9 +42253,9 @@ AcDbMText
  71
 1
   3
-設計理念：在不侵入柏科保護帶前提下，以雙排垂直停車＋雙向車道取得最大容量。\P車道 5.5 m 雙向；車位 250×550（依建築技術規則停車位最小尺寸，條次待查證）。\P北側球場旁僅留 50 cm 邊帶，無法設置草坪步道（與需求 2 衝突，為本案代價）。\P人車未分流：行人需走車道，僅入口設穿越線 → 安全性為三案最低。\P排水：整地為西→東縱坡≥0.5%，沿北緣截水溝收集至東北角集水井（鄰球場）。\P路燈 L 柱兼掛監視器 C；燈桿、菱形網採配重式基座以符合「臨時物件」原則（待確認）。\P鋪
+設計理念：雙排垂直停車＋雙向車道，以最短長度達成上限 68 格，東端餘地改為景觀與滯洪。\P車道 5.5 m 雙向；車位 250×550（依建築技術規則停車位最小尺寸，條次待查證）。\P北側球場旁僅留 50 cm 邊帶；草坪集中於東端（鄰球場低點），以碎石步道連接球場。\P僅西側單一出入口，東端設 14 m 迴車區；消防車無法貫穿，救災需求待確認。\P人車未分流：行人需走車道，僅入口設穿越線 → 安全性為三案最低。\P排水：整地為西→東縱坡≥0.5%，北緣截水溝→東端雨水花園→溢流井（鄰球場）。
   1
-面：車道透水瀝青、車位植草磚；成本級距：中。
+\P路燈 L 柱兼掛監視器 C；燈桿、菱形網採配重式基座以符合「臨時物件」原則（待確認）。\P鋪面：車道透水瀝青、車位植草磚；成本級距：中。
   7
 中文
   0
@@ -43289,7 +43349,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-51F
+4FF
   0
 DICTIONARYVAR
   5
@@ -43301,7 +43361,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-07T03:07:42.161166+00:00
+1.4.5 @ 2026-12-07T03:20:06.927668+00:00
   0
 VISUALSTYLE
   5
@@ -49855,7 +49915,7 @@ strokes_ogs.tif
   0
 DICTIONARYVAR
   5
-51F
+4FF
 330
 2D
 100
@@ -49863,7 +49923,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-07T03:07:48.639954+00:00
+1.4.5 @ 2026-12-07T03:20:13.465372+00:00
   0
 ENDSEC
   0
