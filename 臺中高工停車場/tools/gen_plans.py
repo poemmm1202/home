@@ -247,7 +247,7 @@ def clone_entity(m, e, layer, dx):
 def inside_site_box(bb):
     return (bb.extmin.x > 248650 and bb.extmax.x < 261250 and bb.extmin.y > -193600 and bb.extmax.y < -191330)
 
-def draw_context(doc, exclude_site=True):
+def draw_context(doc, exclude_site=True, demo_layer=None):
     m = doc.modelspace()
     x1, y1, x2, y2 = CTX
     for e in smsp:
@@ -268,10 +268,14 @@ def draw_context(doc, exclude_site=True):
         if ex1 < x1 - 2000 or ex2 > x2 + 2000 or ey1 < y1 - 2000 or ey2 > y2 + 2000:
             continue   # 跨越整張圖的長線（座標網、行政界）略過
         sb = ebbox.BoundingBox([(ex1, ey1), (ex2, ey2)])
+        is_el0 = e.dxf.layer in ('98120', '98111', '98112')
+        demo = False
         if exclude_site and inside_site_box(sb):
-            continue   # 基地內原建物等現況，另以「原建物輪廓」表示
+            if demo_layer is None:
+                continue
+            demo = not is_el0   # 基地內原建物等現況，另以「原建物輪廓」表示
         is_el = e.dxf.layer in ('98120', '98111', '98112')
-        layer = '01-既有-高程點' if is_el else '01-既有-參考底圖'
+        layer = '01-既有-高程點' if is_el else ('01-既有-參考底圖' if not demo else demo_layer)
         if t == 'INSERT':
             try:
                 for v in e.virtual_entities():
@@ -564,18 +568,18 @@ def build_analysis():
     pen.text('球場人流進出', P(9600, -700), h=55, layer='02-分析-動線')
     # 斜切邊、溝渠
     pen.text('東南斜切邊鄰溝渠：需護欄／車擋，不得設集水直排', P(11600, 2500), h=55, layer='02-分析-限制')
-    pen.text('新範圍線（業主提供）與原基地線比對：西緣東移約 190cm、東北擴大至汙水處理設施', P(12000, 1900 + 900),
+    pen.text('新範圍線（業主提供）與原基地線比對：西緣東移約 190cm、東北擴大（範圍內既有建物全部拆除）', P(12000, 1900 + 900),
              h=50, layer='00-基地-實測界線比對')
     notes = [
-        f'【已知事實】新範圍線面積約 {A_SITE:,.0f} m²；條狀區為原機械大樓（4R），東北延伸區含既有汙水處理設施（保留）。',
+        f'【已知事實】新範圍線面積約 {A_SITE:,.0f} m²；條狀區為原機械大樓（4R），東北延伸區原為汙水處理設施及附屬建物（1B、1R），範圍內建物全部拆除、整區重新設計。',
         '【已知事實】8 棵柏科位置經業主確認正確（南緣東半段，間距 5.2~6.0 m）；圖中車位為業主構想，非現況。',
         '【合理推估】樹木保護半徑暫以 200 cm 計（胸徑未知，誤差 ±100 cm）。',
         '【合理推估】高程取自 1/1000 地形圖點位、為拆除前資料，誤差可能達 ±10~30 cm。',
         '【待確認】拆除後地坪高程、既有排水幹線位置與管底高程、地下管線。',
         '【待確認】水利用地允許使用項目；燈桿、監視器、菱形網是否屬「臨時物件」。',
-        '【待確認】東側能否開設出口；圖面指北方向；大王椰子是否保留。',
+        '【待確認】東側能否開設出口（拆除後可作消防次出入口）；汙水設施拆除後之管線遷改；圖面指北方向；大王椰子是否保留。',
         '【衝突】「只種灌木」與「增加遮蔭」無法同時達成，請業主決定。',
-        '【設計條件】停車角度禁用 45°（採 90° 或 60°）；汽車位上限 68 格；草坪步道限飛石或碎石 W180。',
+        '【設計條件】停車角度禁用 45°、60°（僅 90° 垂直或平行）；汽車位上限 68 格；草坪步道限飛石或碎石 W180。',
     ]
     frame(pen, '臺中高工停車場  00 疊圖分析圖', '現況實測（A1-02）＋設計草案疊合｜條件式規劃前置分析｜繪製日期 2026.12',
           [('新範圍線（業主提供）', 'line', '00-基地-設計界線', {}),
