@@ -32,6 +32,14 @@ smsp = sdoc.modelspace()
 SITE = None
 for e in dmsp.query('LWPOLYLINE[layer=="AD"]'):
     SITE = [(x, y) for x, y, *_ in e.get_points()]
+SITE_OLD = SITE
+BOUNDARY = os.environ.get('BOUNDARY_DXF')     # 業主提供之新範圍線（WALL 圖層，現況座標）
+if BOUNDARY:
+    for e in ezdxf.readfile(BOUNDARY).modelspace().query('LWPOLYLINE[layer=="WALL"]'):
+        SITE = [(x + DX_SURVEY, y) for x, y, *_ in e.get_points()]
+    if SITE[0] == SITE[-1]:
+        SITE = SITE[:-1]
+    X0 = min(x for x, y in SITE)          # 局部座標原點移至新範圍西緣
 SITE_SURVEY = None
 for e in smsp.query('LWPOLYLINE[layer=="基地線"]'):
     SITE_SURVEY = [(x + DX_SURVEY, y) for x, y, *_ in e.get_points()]
@@ -58,11 +66,15 @@ TREE_ZONE = (min(u for u, v in TREE_UV) - TPZ_R, max(u for u, v in TREE_UV) + TP
 V_TPZ = min(v for u, v in TREE_UV) - TPZ_R   # 保護區北緣 v
 
 def chamfer_u(v):
-    """東南斜切邊在深度 v 處的 u 值"""
-    (ua, va), (ub, vb) = UV(260491, -193558), UV(261159, -192948)
-    if v <= vb:
-        return ub
-    return ua + (v - va) / (vb - va) * (ub - ua)
+    """基地在深度 v 處最東側之 u 值（以範圍線求交）"""
+    y = Y0 - v
+    xs = []
+    n = len(SITE)
+    for i in range(n):
+        (x1, y1), (x2, y2) = SITE[i], SITE[(i + 1) % n]
+        if (y1 - y) * (y2 - y) <= 0 and y1 != y2:
+            xs.append(x1 + (y - y1) / (y2 - y1) * (x2 - x1))
+    return max(xs) - X0 if xs else 0
 
 # ---------------------------------------------------------------- 圖層
 LAYERS = [
@@ -289,7 +301,7 @@ def draw_common(pen, scheme_title, old_design=False):
              layer='01-既有-溝渠', rot=22)
 
 # ---------------------------------------------------------------- 圖框、指北、比例尺、圖例
-def frame(pen, title, sub, legend_items, table_rows, notes):
+def frame(pen, title, sub, legend_items, table_rows, notes, notes_title='說明（條件式規劃）'):
     x1, y1, x2, y2 = FRAME
     pen.pl([(x1, y1), (x2, y1), (x2, y2), (x1, y2)], '90-圖框', closed=True)
     pen.pl([(x1 + 150, y1 + 150), (x2 - 150, y1 + 150), (x2 - 150, y2 - 150), (x1 + 150, y2 - 150)],
@@ -349,8 +361,11 @@ def frame(pen, title, sub, legend_items, table_rows, notes):
         pen.text(v, (tx + 3550, yy), h=60, layer='90-圖例', align=TA.MIDDLE_RIGHT)
     # 註記
     nx2 = x1 + 14700
-    pen.text('說明（條件式規劃）', (nx2, ty), h=90, layer='90-圖例', align=TA.LEFT)
-    pen.mtext('\\P'.join(notes), (nx2, ty - 200), h=52, width=8300, layer='90-圖例')
+    pen.text(notes_title, (nx2, ty), h=90, layer='90-圖例', align=TA.LEFT)
+    if callable(notes):
+        notes(nx2, ty - 250)
+    else:
+        pen.mtext('\\P'.join(notes), (nx2, ty - 200), h=52, width=8300, layer='90-圖例')
 
 # ---------------------------------------------------------------- 車位繪製
 class Stalls:
@@ -510,6 +525,7 @@ def hdim(pen, u1, u2, v, off=300):
 # =================================================================
 def build_analysis():
     doc = new_doc(); pen = Pen(doc)
+    A_SITE = abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(SITE, SITE[1:] + SITE[:1]))) / 2 / 1e4
     draw_context(doc, exclude_site=True)
     draw_common(pen, '')
     pen.pl(SITE_SURVEY, '00-基地-實測界線比對', closed=True)
@@ -548,10 +564,10 @@ def build_analysis():
     pen.text('球場人流進出', P(9600, -700), h=55, layer='02-分析-動線')
     # 斜切邊、溝渠
     pen.text('東南斜切邊鄰溝渠：需護欄／車擋，不得設集水直排', P(11600, 2500), h=55, layer='02-分析-限制')
-    pen.text('設計界線（AD）與實測基地線東側差約 30cm、斜切位置不同 → 待確認', P(12000, 1900 + 900),
+    pen.text('新範圍線（業主提供）與原基地線比對：西緣東移約 190cm、東北擴大至汙水處理設施', P(12000, 1900 + 900),
              h=50, layer='00-基地-實測界線比對')
     notes = [
-        '【已知事實】基地面積約 2,683 m²；北緣約 124.5 m、西緣 21.8 m、東緣 15.7 m；原為機械大樓（4R）。',
+        f'【已知事實】新範圍線面積約 {A_SITE:,.0f} m²；條狀區為原機械大樓（4R），東北延伸區含既有汙水處理設施（保留）。',
         '【已知事實】8 棵柏科位置經業主確認正確（南緣東半段，間距 5.2~6.0 m）；圖中車位為業主構想，非現況。',
         '【合理推估】樹木保護半徑暫以 200 cm 計（胸徑未知，誤差 ±100 cm）。',
         '【合理推估】高程取自 1/1000 地形圖點位、為拆除前資料，誤差可能達 ±10~30 cm。',
@@ -562,8 +578,8 @@ def build_analysis():
         '【設計條件】停車角度禁用 45°（採 90° 或 60°）；汽車位上限 68 格；草坪步道限飛石或碎石 W180。',
     ]
     frame(pen, '臺中高工停車場  00 疊圖分析圖', '現況實測（A1-02）＋設計草案疊合｜條件式規劃前置分析｜繪製日期 2026.12',
-          [('設計界線（AD）', 'line', '00-基地-設計界線', {}),
-           ('實測基地線（比對）', 'line', '00-基地-實測界線比對', {}),
+          [('新範圍線（業主提供）', 'line', '00-基地-設計界線', {}),
+           ('原基地線（比對）', 'line', '00-基地-實測界線比對', {}),
            ('原建物輪廓（拆除）', 'line', '01-既有-原建物輪廓(拆除)', {}),
            ('保留柏科（不可移動）', 'circle', '01-既有-保留柏科', {}),
            ('樹木保護區 R=200（推估）', 'circle', '01-既有-樹木保護區', {}),
@@ -574,7 +590,7 @@ def build_analysis():
            ('限制條件', 'line', '02-分析-限制', {}),
            ('既有高程點', 'dot', '01-既有-高程點', {}),
            ('參考底圖（現況實測平移套疊）', 'line', '01-既有-參考底圖', {})],
-          [('基地面積', '約 2,683 m²'), ('基地深度（南北）', '2,165 cm'),
+          [('基地面積（新範圍線）', f'約 {A_SITE:,.0f} m²'), ('基地深度（南北）', '2,165 cm'),
            ('柏科保護帶北緣', f'v = {V_TPZ:.0f} cm'), ('可用深度（保護帶以北）', f'{V_TPZ:.0f} cm'),
            ('業主構想車位（非現況）', '25 格'), ('套疊平移量', 'ΔX = +87,615.7 cm')],
           notes)
