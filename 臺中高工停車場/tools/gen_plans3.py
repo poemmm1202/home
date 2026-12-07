@@ -22,11 +22,6 @@ OUT = sys.argv[3]
 SITE_UV = [UV(x, y) for x, y in G.SITE]
 SITE_POLY = Polygon(SITE_UV).buffer(0)
 U_MAX = max(u for u, v in SITE_UV if abs(v) < 30)        # 條狀基地北緣東端（範圍線轉北處）
-# 既有汙水處理設施（現況實測，局部座標）
-FAC_WALL = [(12186, -2245), (14051, -2204), (14001, -302), (12142, -326)]
-FAC_BLDG = [[(14333, -746), (14351, -1301), (14917, -1266), (14767, -715)],
-            [(14344, -2143), (14331, -2970), (14830, -2974), (14844, -2141)]]
-V_FAC = -152          # 設施南側綠籬南緣
 
 # ---------------------------------------------------------------- 植栽規格
 #  代號: (名稱, 學名, 規格, 密度 株/m²(0=草坪以m²計), ACI 顏色, 填充樣式, 填充比例)
@@ -212,8 +207,6 @@ def zone_geom(PL, geom, code, label_uv=None, h=42, label=True):
     return a
 
 
-AU0, AU1 = 12750, 13300        # 東北區南北向車道（W5.5）
-V_TH0, V_TH1 = -2900, -2350    # 北端 T 型迴車／東側次出入口
 
 
 def geom_polys(g):
@@ -236,7 +229,6 @@ def geom_hatch(pen, g, layer, pattern, scale, color, outline=None):
 # 汙水處理設施（保留）：Z 槽體、圓形槽、T 機房（現況實測），外圍 1.0～1.5 m 維修淨空＋菱形網
 FAC_ENV = Polygon([(12350, -2220), (14080, -2220), (14080, -220), (12350, -220)])
 FAC_TXT = (13200, -1250)
-LANE_C = [(12900, 1225), (13600, 650), (14345, -250), (14345, -2625)]   # 東北維修／消防車道中心線
 
 
 def demolition(pen):
@@ -246,8 +238,8 @@ def demolition(pen):
              P(13600, -3650), h=55, layer=lay)
 
 
-def ne_common(pen, v_a0, v_a1, u_from, lane_c=None):
-    """保留汙水處理設施（圍菱形網）＋條狀車道延伸 → 設施東側維修／消防車道 → 北端 T 型迴車接東側次出入口"""
+def ne_facility(pen):
+    """保留汙水處理設施：外圍維修淨空＋菱形網"""
     lay = '01-既有-保留設施'
     if lay not in pen.doc.layers:
         pen.doc.layers.add(lay, color=8)
@@ -257,68 +249,73 @@ def ne_common(pen, v_a0, v_a1, u_from, lane_c=None):
     pen.text('既有汙水處理設施（保留）', P(FAC_TXT[0], FAC_TXT[1] - 60), h=70, layer=lay)
     pen.text('外圍菱形網 H1.8＋維修淨空 1.0～1.5m', P(FAC_TXT[0], FAC_TXT[1] + 60), h=45, layer=lay)
     pen.rect(12900, -2240, 13300, -2200, '60-設施-菱形網')
-    pen.text('維修門 W4.0（面 T 型迴車）', P(13100, -2290), h=38, layer='60-設施-菱形網')
-    lane = LineString(lane_c or LANE_C).buffer(225, cap_style=2, join_style=1)
-    g = SITE_POLY.intersection(unary_union([box(u_from, v_a0, 13250, v_a1), lane,
-                                            box(12450, V_TH0, 16000, V_TH1)])).difference(FAC_ENV)
-    geom_hatch(pen, g, '40-鋪面-透水瀝青', 'DOTS', 12, 252, outline='10-交通-車道邊線')
-    pen.arrow(P(14345 - 110, -700), P(14345 - 110, -1300), '10-交通-行車方向', head=100)
-    pen.arrow(P(14345 + 110, -1700), P(14345 + 110, -1100), '10-交通-行車方向', head=100)
-    pen.text('維修／消防車道 W4.5（雙向，會車於 T 型迴車區）', P(14345 + 60, -1400), h=40,
-             layer='10-交通-行車方向', rot=90)
-    pen.flow_arrow(14700, (V_TH0 + V_TH1) / 2 - 120, 'E', L=450)
-    pen.flow_arrow(13200, (V_TH0 + V_TH1) / 2 + 120, 'W', L=450)
-    ue = SITE_POLY.intersection(box(13300, V_TH0, 16000, V_TH1)).bounds[2]
-    pen.line(P(ue - 40, V_TH0 + 20), P(ue - 70, V_TH1 - 20), '10-交通-出入口')
-    pen.text('東側次出入口／消防救災進出（平時柵欄管制；能否開口待確認）', P(ue - 1500, V_TH0 - 120), h=42,
-             layer='10-交通-出入口')
-    pen.text('T 型迴車（東側不開口時供消防車迴轉）', P(13000, (V_TH0 + V_TH1) / 2), h=40, layer='10-交通-迴車區')
-    vdim(pen, 12600, V_TH0 + 40, V_TH1, off=-150)
-    return g
+    pen.text('維修門（維修車輛進出方式待確認）', P(13100, -2290), h=38, layer='60-設施-菱形網')
 
 
-def ne_region(*exclude):
-    """東北區可綠化範圍（條狀區以東，扣除車道、設施）"""
-    g = SITE_POLY.intersection(box(U_MAX, -4000, 16000, 3000)).difference(FAC_ENV)
+def ne_base(v_cut, *exclude):
+    """東北景觀區：條狀區以東（v<v_cut 自 U_MAX 起，其餘自 12300 起），扣除設施"""
+    g = SITE_POLY.intersection(box(U_MAX, -4000, 16000, v_cut).union(box(12300, v_cut, 16000, 3000))).difference(FAC_ENV)
     for e in exclude:
         g = g.difference(e)
     return g
 
 
-def fill_row(S, pen, u0, v_front, depth, facing, avoid, kinds=None, u_max=1e9):
-    """沿 u 向放置垂直車位，遇 avoid 幾何即停止"""
-    u = u0; n = 0; boxes = []
-    while u + 250 <= u_max and totals(S) < 68:
-        va, vb = (v_front - depth, v_front) if facing == 'S' else (v_front, v_front + depth)
-        bx = box(u, va, u + 250, vb)
-        if bx.intersects(avoid) or not SITE_POLY.buffer(1).contains(bx):
-            break
-        S.row90(u, 1, v_front, depth, facing, [kinds[n]] if kinds and n < len(kinds) else None)
-        pavers(pen, u, va, u + 250, vb); boxes.append(bx)
-        u += 250; n += 1
-    return unary_union(boxes) if boxes else Polygon()
-
-
-def col90(S, pen, u_edge, side, v_start, n, kinds=None, depth=550, skip=(), v_stop=1e9):
-    """南北向垂直停車列。side='W'：車位在車道西側（u_edge 為車道西緣）；'E'：東側。"""
-    v = v_start; k = 0; islands = []
-    while k < n and totals(S) < 68 and v + 250 <= v_stop:
-        hit = [g for g in skip if v < g[1] and v + 250 > g[0]]
-        if hit:
-            islands.append((max(v, hit[0][0]), hit[0][1])); v = hit[0][1]; continue
-        kind = kinds[k] if kinds else '一般'
-        u1, u2 = (u_edge - depth, u_edge) if side == 'W' else (u_edge, u_edge + depth)
-        layer = {'一般': '10-交通-車位-一般', '訪客': '10-交通-車位-訪客'}[kind]
-        pavers(pen, u1, v, u2, v + 250)
-        pen.rect(u1, v, u2, v + 250, layer)
-        us = u1 + 80 if side == 'W' else u2 - 80
-        pen.rect(us - 8, v + 50, us + 8, v + 200, '10-交通-車擋')
-        S.n += 1; S.count[kind] += 1
-        if kind == '訪客':
-            pen.text('訪', P((u1 + u2) / 2 - 120, v + 125), h=55, layer=layer)
-        S._num(f'{S.n:02d}', P((u1 + u2) / 2 + 40, v + 125))
-        v += 250; k += 1
-    return v, islands
+def ne_landscape(pen, PL, style, v_cut, exclude=Polygon(), start=(U_MAX, 180)):
+    """東北區：不停車、不進車，整區為景觀步道＋雨水花園＋灌木／草坪
+    style: 'G' 波浪、'H' 斜向折線、'I' 圓形節點"""
+    ne_facility(pen)
+    base_ = ne_base(v_cut, exclude)
+    feats = []           # (geom, code, label_uv)
+    if style == 'G':
+        c = [start] + [(u, 120 + 70 * math.sin(2 * math.pi * (u - 12200) / 1300)) for u in range(12300, 14201, 100)] + \
+            [(14330 + 90 * math.sin(2 * math.pi * (v + 300) / 1300), v) for v in range(-300, -2501, -100)] + \
+            [(u, -2560 + 60 * math.sin(2 * math.pi * (u - 14200) / 1300)) for u in range(14200, 12299, -100)]
+        lines = [LineString(c)]
+        rg = Polygon([(12450 + 1300 * t / 30, 560 + 260 * math.sin(math.pi * t / 30) + 90 * math.sin(3 * math.pi * t / 30))
+                      for t in range(31)] + [(13750 - 1300 * t / 30, 560 - 260 * math.sin(math.pi * t / 30)) for t in range(31)]).buffer(0)
+        feats.append((rg, 'R1', (13100, 560)))
+        for vc in (-700, -1500):
+            bed = Polygon([(14080 + 0 * t, 0) for t in ()] or
+                          [(14470 + 200 * math.sin(math.pi * t / 20), vc + 500 * t / 20) for t in range(21)]).buffer(0)
+            feats.append((bed, 'S04', None))
+        shrub, band_c, lawn = 'S03', 'S01', 'L1'
+    elif style == 'H':
+        c = [start, (13650, 60), (14300, -590), (14300, -1900), (13660, -2560), (12300, -2560)]
+        lines = [LineString(c), LineString([(13000, 60), (13560, 620)]), LineString([(14300, -1250), (14850, -1800)])]
+        feats.append((Polygon([(12500, 950), (13600, 950), (13050, 250)]), 'R3', (13050, 700)))
+        feats.append((Polygon([(14390, -700), (14390, -1150), (14750, -1150)]), 'S05', None))
+        feats.append((Polygon([(14390, -1350), (14390, -1800), (14000 + 750, -1800)]), 'S05', None))
+        shrub, band_c, lawn = 'S05', 'S06', 'L2'
+    else:
+        c = [start, (12450, 20), (13400, 20), (14150, 120), (14250, -900)]
+        lines = [LineString(c), LineString([(14450, -1650), (14400, -2560), (12700, -2560)])]
+        loops = [((14500, -1270), 380), ((12450, -2560), 230)]
+        for (cu, cv), r in loops:
+            lines.append(Point(cu, cv).buffer(r, 64).exterior)
+            feats.append((Point(cu, cv).buffer(r - 90 - 20, 48), 'S08', (cu, cv)))
+        feats.append((Point(13750, 450).buffer(300, 48), 'R1', (13750, 450)))
+        feats.append((Point(14700, -2050).buffer(200, 48), 'R1', (14700, -2050)))
+        shrub, band_c, lawn = 'S07', 'S01', 'L3'
+    pw = unary_union([l.buffer(90, cap_style=2, join_style=1) for l in lines]).intersection(base_)
+    for g in geom_polys(pw):
+        gravel(pen, list(g.exterior.coords))
+        for r_ in g.interiors:
+            pen.pl([P(*q) for q in r_.coords], '20-人行-步道', closed=True)
+    used = pw
+    for g, code, luv in feats:
+        g2 = g.intersection(base_).difference(used)
+        zone_geom(PL, g2, code, label_uv=luv, h=30)
+        used = used.union(g2)
+    rest = base_.difference(used)
+    band = edge_band(rest, 220)
+    zone_geom(PL, band, band_c, label_uv=(15050, -1900), h=30)
+    rest = rest.difference(band)
+    nth = rest.intersection(box(0, -4000, 30000, -220))
+    zone_geom(PL, nth, shrub, label_uv=(12250, -1250), h=30)
+    zone_geom(PL, rest.difference(nth), lawn, label_uv=(14000, -150) if style != 'I' else (13200, 1150), h=32)
+    pen.text('東北區：不停車、不進車，整區為景觀步道 W1.8（碎石，可替代飛石）', P(13600, -3450), h=50,
+             layer='20-人行-步道')
+    return pw
 
 
 def edge_band(region, w=200):
@@ -346,7 +343,6 @@ LEGEND = [
     ('迴車區', 'box', '10-交通-迴車區', {}),
     ('拆除既有構造物（範圍內全拆）', 'line', '02-拆除-既有構造物', {}),
     ('參考底圖（範圍外現況）', 'line', '01-既有-參考底圖', {}),
-    ('東側次出入口（消防）', 'line', '10-交通-出入口', {}),
     ('既有汙水處理設施（保留）', 'box', '01-既有-保留設施', {}),
 ]
 
@@ -390,50 +386,43 @@ def build_G():
     v_a0, v_a1 = 950, 1500         # 車道
     v_s0, v_s1 = 1500, 2050        # 南停車灣（東西段）
     GW, PW = 1250, 500             # 停車灣 5 格寬、滲透植穴寬
-    # 北側停車灣（每 5 格一灣，7 灣），灣間為波浪滲透植穴
-    starts = [700 + i * (GW + PW) for i in range(7)]
+    # 北側停車灣（每 5 格一灣，6 灣），灣間為波浪滲透植穴
+    starts = [700 + i * (GW + PW) for i in range(6)]
     pockets = []
     for i, u0 in enumerate(starts):
         S.row90(u0, 5, v_n1, 550, 'S', ['訪客'] * 5 if i == 0 else None)
         pavers(pen, u0, v_n0, u0 + GW, v_n1)
-        if i < 6:
+        if i < 5:
             pockets.append(u0 + GW)
     for pu in pockets + [starts[0] - PW]:
         if pu < 0:
             continue
         curve = [(pu + PW * t / 20, v_l1 + 520 * math.sin(math.pi * t / 20)) for t in range(21)]
         PL.zone(curve, 'R1', label_uv=(pu + PW / 2, v_l1 + 230), h=36)
-    ue = starts[-1] + GW            # 12450
+    ue = starts[-1] + GW            # 10700
     # 北側草坪＋波浪碎石步道（延伸至東北區）
-    wave = [(u, 205 + 75 * math.sin(2 * math.pi * (u - 700) / (GW + PW))) for u in range(0, 12851, 100)]
+    wave = [(u, 205 + 75 * math.sin(2 * math.pi * (u - 700) / (GW + PW))) for u in range(0, int(U_MAX) + 1, 100)]
     path = band_path(wave)
     pa = gravel(pen, path, label_uv=(4000, 40), label='波浪碎石步道 W1.8（可替代飛石）')
     for gu in (7800, 9550):
         pa += gravel(pen, [(gu, 0), (gu + 180, 0), (gu + 180, 200), (gu, 200)])
     PL.zone([(0, 50), (U_MAX, 50), (U_MAX, v_l1), (0, v_l1)], 'L1', label_uv=(2400, 330),
-            minus=pa - (12850 - U_MAX) * 180 / 1e4)
+            minus=pa)
     pen.hatch_rect(0, 0, U_MAX, 50, '30-景觀-灌木植栽', pattern='SOLID', color=94)
     # 車道（條狀段）
     aisle(pen, 0, v_a0, 12300, v_a1)
     for x in (2200, 5600, 9000):
         pen.flow_arrow(x, v_a0 + 140, 'W'); pen.flow_arrow(x + 600, v_a1 - 140, 'E')
     entrance(pen, v_a0, v_a1)
-    # ---- 東北區（建物拆除、汙水處理設施保留）：北灣續排＋設施東側維修／消防車道＋T 型迴車
-    drv = ne_common(pen, v_a0, v_a1, 12300)
-    ex = fill_row(S, pen, ue, v_n1, 550, 'S', drv)
-    rg = Polygon([(12950 + 700 * t / 30, 120 + 190 * math.sin(math.pi * t / 30) + 80 * math.sin(3 * math.pi * t / 30))
-                  for t in range(31)] + [(13650 - 700 * t / 30, 120 - 250 * math.sin(math.pi * t / 30)) for t in range(31)])
-    rg = rg.buffer(0).intersection(ne_region(drv, ex))
-    zone_geom(PL, rg, 'R1', label_uv=(13300, 150), h=36)
-    region = ne_region(drv, ex, rg, Polygon(path), box(11900, v_s0, 13500, 3000), box(0, v_n0, ue, 3000),
-                       box(0, -4000, U_MAX, 3000))
-    nth = region.intersection(box(0, -4000, 30000, -220))
-    zone_geom(PL, nth.intersection(box(0, -4000, 12400, 3000)), 'S01', label_uv=(12250, -1250), h=30)
-    zone_geom(PL, nth.intersection(box(14000, -4000, 30000, 3000)), 'S01', label_uv=(14800, -1500), h=32)
-    zone_geom(PL, nth.intersection(box(12400, -4000, 14000, 3000)), 'S01', label=False)
-    zone_geom(PL, region.intersection(box(0, -220, 30000, v_n0)), 'L1', label_uv=(12550, -60), h=34)
-    zone_geom(PL, region.intersection(box(0, v_n0, 30000, 3000)), 'S03', label_uv=(13250, 650), h=32)
-    drain_pit(pen, 13300, 60, '溢流井（低點）')
+    # 條狀區東端錘頭式迴車
+    pen.hatch_rect(ue + 100, v_n0, 12300, v_n1, '10-交通-迴車區', pattern='ANSI31', scale=25, color=1)
+    pen.rect(ue + 100, v_n0, 12300, v_n1, '10-交通-迴車區')
+    pen.text('錘頭式迴車區（車道止於此，東北區不進車）', P((ue + 12300) / 2, 680), h=46, layer='10-交通-迴車區')
+    pen.line(P(12300, v_a0), P(12300, v_a1), '10-交通-車道邊線')
+    pen.rect(12290, v_a0 + 50, 12310, v_a1 - 50, '10-交通-車擋')
+    # ---- 東北區：不停車，整區景觀步道（波浪）＋波浪雨水花園
+    ne_landscape(pen, PL, 'G', v_n0)
+    drain_pit(pen, 13100, 560, '溢流井（低點）')
     # 南停車灣：西段（無障礙＋2 灣）、東段（2 灣）
     S.row90(700, 2, v_s0, 600, 'N', ['無障礙', '無障礙'])
     sbays = [(1400, 5), (3150, 5), (9150, 5), (10900, 4)]
@@ -449,27 +438,26 @@ def build_G():
     PL.zone([(0, v_s1), (t0, v_s1), (t0, 2165), (0, 2165)], 'S02', label_uv=(2600, 2110), h=36)
     PL.zone([(0, v_s0), (700, v_s0), (700, v_s1), (0, v_s1)], 'S02', label=False)
     PL.zone([(t1, v_s1), (chamfer_u(v_s1), v_s1), UV(260491, -193558), (t1, 2165)], 'S02', label_uv=(10400, 2110), h=36)
-    zone_geom(PL, SITE_POLY.intersection(box(11900, v_s0, 13500, 2300)).difference(drv), 'S02', label=False)
+    zone_geom(PL, SITE_POLY.intersection(box(11900, v_s0, 12300, 2300)), 'S02', label=False)
     # 排水：分散式滲透植穴＋溢流連通管 → 東北低點溢流井
-    pen.line(P(starts[0] - PW / 2, 700), P(12950, 700), '50-排水-溢流連通管')
-    pen.line(P(12950, 700), P(13300, 60), '50-排水-溢流連通管')
+    pen.line(P(starts[0] - PW / 2, 700), P(13100, 560), '50-排水-溢流連通管')
     pen.text('溢流連通管 Ø200（植穴串聯，西→東）', P(5200, 870), h=40, layer='50-排水-溢流連通管')
-    pen.text('→既有排水（可評估併入汙水設施旁雨水幹線，待確認）', P(13300, -80), h=34, layer='50-排水-集水井')
+    pen.text('→既有排水（可評估併入汙水設施旁雨水幹線，待確認）', P(13100, 820), h=34, layer='50-排水-集水井')
     pen.text('無截水溝：車道橫坡 2% 向停車灣，雨水經車擋缺口進入波浪滲透植穴', P(6000, v_a0 + 300), h=44,
              layer='50-排水-坡向')
     fence(pen, 6400, U_MAX - 50, 25, gaps=[(7800, 7980), (9550, 9730)])
     pen.text('菱形網 H=4.0m（步道處設門 2 處）', P(9300, -150), h=55, layer='60-設施-菱形網')
     lamps = [(pu + PW / 2, v_l1 + 100) for pu in pockets] + [(2900, v_s1 - 120), (10650, v_s1 - 120),
-                                                            (14700, -500), (14800, -1900), (12250, -2450)]
+                                                            (13000, 0), (14550, -1300), (13300, -2700)]
     cams = [(pockets[0] + PW / 2, v_l1 + 100, -150, 'C1 入口'), (pockets[2] + PW / 2, v_l1 + 100, -30, 'C2'),
-            (pockets[5] + PW / 2, v_l1 + 100, -60, 'C3'), (2900, v_s1 - 120, 150, 'C4'),
-            (10650, v_s1 - 120, 60, 'C5 溝渠側'), (14800, -1900, -100, 'C6 東側次出入口／設施')]
+            (pockets[4] + PW / 2, v_l1 + 100, -60, 'C3'), (2900, v_s1 - 120, 150, 'C4'),
+            (10650, v_s1 - 120, 60, 'C5 溝渠側'), (14550, -1300, 180, 'C6 東北步道／設施')]
     for v1, v2 in ((0, v_l1), (v_n0, v_n1), (v_a0, v_a1), (v_s0, v_s1), (v_s1, 2165)):
         vdim(pen, -200, v1, v2, off=-250)
     hdim(pen, starts[1], starts[1] + GW, v_n0, off=200); hdim(pen, pockets[1], pockets[1] + PW, v_n0, off=200)
     return finish(pen, S, PL, '臺中高工停車場  方案G 波浪灣式',
-                  '停車灣 5 格一組交錯｜灣間波浪滲透植穴（分散式排水）｜汙水設施保留，東側維修／消防車道接東側次出入口｜單位 cm｜1:1',
-                  lamps, cams, [('停車灣', '北 7 灣＋續排／南 4 灣＋無障礙'), ('滲透植穴', f'{len(pockets) + 4} 處')],
+                  '停車灣 5 格一組交錯｜灣間波浪滲透植穴（分散式排水）｜東北區不停車：波浪景觀步道＋雨水花園｜單位 cm｜1:1',
+                  lamps, cams, [('停車灣', '北 6 灣／南 4 灣＋無障礙'), ('滲透植穴', f'{len(pockets) + 3} 處')],
                   '方案G_波浪灣式.dxf')
 
 
@@ -483,8 +471,8 @@ def build_H():
     v_a0, v_a1 = 1000, 1550
     v_s0, v_s1 = 1550, 2100
     # 三條斜向軸線：(u_south, v_south, u_north)，中心線方向 西南→東北
-    DIAG = [(1300, 2165, 3400), (5900, v_a1, 7400), (9100, 2165, 11250), (12325 - v_a1, v_a1, 12325)]
-    V_END = [0, 0, 0, 0]           # 第 4 條斜軸止於東北區三角雨水花園
+    DIAG = [(1300, 2165, 3400), (5900, v_a1, 7400), (9100, 2165, 11250)]
+    V_END = [0, 0, 0]
     HW = 125 + 60     # 水平半寬（含退縮）
 
     def u_at(d, v):
@@ -508,8 +496,7 @@ def build_H():
             u += 250; k += 1
         return islands, (va, vb)
 
-    isl_n, bn = row(700, 12850, v_n1, 'S', '訪客')
-    u_last_n = 700 + 250 * (S.count['一般'] + S.count['訪客']) + sum(b - a for a, b in isl_n)
+    isl_n, bn = row(700, 11700, v_n1, 'S', '訪客')
     S.row90(700, 2, v_s0, 600, 'N', ['無障礙', '無障礙'])
     isl_sw, bs = row(1400, TREE_ZONE[0] - 50, v_s0, 'N')
     isl_se, _ = row(TREE_ZONE[1] + 100, min(11600, chamfer_u(v_s1) - 100), v_s0, 'N')
@@ -543,25 +530,21 @@ def build_H():
     for x in (2500, 4800, 9300):
         pen.flow_arrow(x, v_a0 + 140, 'W'); pen.flow_arrow(x + 600, v_a1 - 140, 'E')
     entrance(pen, v_a0, v_a1)
-    # ---- 東北區（建物拆除、汙水處理設施保留）：第 4 條斜軸止於三角雨水花園＋設施東側維修／消防車道
-    drv = ne_common(pen, v_a0, v_a1, 12300)
+    pen.hatch_rect(11750, v_n0, 12300, v_n1, '10-交通-迴車區', pattern='ANSI31', scale=25, color=1)
+    pen.rect(11750, v_n0, 12300, v_n1, '10-交通-迴車區')
+    pen.text('T 型迴車（車道止於此）', P(12025, 720), h=40, layer='10-交通-迴車區')
+    pen.line(P(12300, v_a0), P(12300, v_a1), '10-交通-車道邊線')
+    pen.rect(12290, v_a0 + 50, 12310, v_a1 - 50, '10-交通-車擋')
+    # ---- 東北區：不停車，整區斜向折線景觀步道＋三角雨水花園
     pth = unary_union([Polygon(p) for p in paths]).buffer(0)
-    rg = Polygon([(12450, 380), (13500, 380), (12975, -180)]).intersection(ne_region(drv)).difference(pth)
-    zone_geom(PL, rg, 'R3', label_uv=(12975, 200), h=34)
-    region = ne_region(drv, rg, pth, box(0, v_n0, u_last_n, 3000), box(0, v_s1, 30000, 3000),
-                       box(0, -4000, U_MAX, 3000))
-    nth = region.intersection(box(0, -4000, 30000, -220))
-    zone_geom(PL, nth.intersection(box(0, -4000, 12400, 3000)), 'S06', label_uv=(12250, -1250), h=30)
-    zone_geom(PL, nth.intersection(box(12400, -4000, 30000, 3000)), 'S06', label_uv=(14800, -1500), h=32)
-    zone_geom(PL, region.intersection(box(0, -220, 30000, v_n0)), 'L2', label_uv=(13700, 100), h=32)
-    zone_geom(PL, region.intersection(box(0, v_n0, 30000, 3000)), 'S05', label_uv=(13300, 800), h=32)
-    drain_pit(pen, 12975, 100, '溢流井（低點）→既有排水（待確認）')
+    ne_landscape(pen, PL, 'H', v_n0, start=(U_MAX, 225))
+    drain_pit(pen, 13050, 650, '溢流井（低點）→既有排水（待確認）')
     # 柏科段：GC2 地被＋S01 綠籬（直線分區）
     t0, t1 = TREE_ZONE[0] - 50, TREE_ZONE[1] + 100
     PL.zone([(t0, v_a1), (t1, v_a1), (t1, V_TPZ), (t0, V_TPZ)], 'S01', label_uv=(5000, 1640))
     PL.zone([(t0, V_TPZ), (t1, V_TPZ), (t1, 2165), (t0, 2165)], 'GC2', label_uv=(8200, 2080))
     PL.zone([(0, v_s1), (t0, v_s1), (t0, 2165), (0, 2165)], 'S06', label_uv=(3600, 2135), h=32)
-    zone_geom(PL, SITE_POLY.intersection(box(t1, v_s1, 14000, 3000)).difference(drv), 'S06', label=False)
+    zone_geom(PL, SITE_POLY.intersection(box(t1, v_s1, 12300, 3000)), 'S06', label=False)
     # 斜向步道繪製（置於最上層）＋凸起穿越道
     for poly in paths:
         total_path += gravel(pen, poly)
@@ -571,21 +554,21 @@ def build_H():
             cw = [(ua - 125, v_a1), (ua + 125, v_a1), (ub + 125, v_a0), (ub - 125, v_a0)]
             pen.pl([P(u, v) for u, v in cw], '20-人行-穿越線', closed=True)
             pen.text('斜向凸起穿越道', P((ua + ub) / 2 + 500, (v_a0 + v_a1) / 2 + 150), h=40, layer='20-人行-穿越線')
-    pen.text('斜向碎石步道 W1.8（4 條，西南→東北；第 4 條通往東北雨水花園）＋植生溝', P(5200, 200), h=46, layer='20-人行-步道')
+    pen.text('斜向碎石步道 W1.8（3 條，西南→東北指向球場）＋植生溝；東北區接折線景觀步道', P(5200, 200), h=46, layer='20-人行-步道')
     pen.text('排水：車道橫坡 2% 向斜軸植生溝，沿斜軸由西南往東北，匯入東北低點三角雨水花園', P(6200, v_a0 + 300), h=44,
              layer='50-排水-坡向')
     fence(pen, 6400, U_MAX - 50, 25, gaps=[(u_at(d, 0) - 125, u_at(d, 0) + 125) for d in DIAG[1:3]])
     pen.text('菱形網 H=4.0m（斜軸端設門）', P(9300, -150), h=55, layer='60-設施-菱形網')
     lamps = [((a + b) / 2, (bn[0] + bn[1]) / 2) for a, b in isl_n] + \
-            [((a + b) / 2, (bs[0] + bs[1]) / 2) for a, b in isl_sw + isl_se] + [(12000, 1700), (14700, -500), (14800, -1900), (12250, -2450)]
+            [((a + b) / 2, (bs[0] + bs[1]) / 2) for a, b in isl_sw + isl_se] + [(12000, 1700), (13650, 0), (14450, -1250), (13300, -2700)]
     cams = [(lamps[0][0], lamps[0][1], -150, 'C1 入口'), (lamps[1][0], lamps[1][1], -30, 'C2'),
             (lamps[2][0], lamps[2][1], -150, 'C3'), (lamps[-2][0], lamps[-2][1], 30, 'C4'),
-            (12000, 1700, 150, 'C5 溝渠側'), (14800, -1900, -100, 'C6 東側次出入口／設施')]
+            (12000, 1700, 150, 'C5 溝渠側'), (14450, -1250, 180, 'C6 東北步道／設施')]
     for v1, v2 in ((0, v_l1), (v_n0, v_n1), (v_a0, v_a1), (v_s0, v_s1)):
         vdim(pen, -200, v1, v2, off=-250)
     return finish(pen, S, PL, '臺中高工停車場  方案H 斜向軸線式',
-                  '四條斜向碎石步道切分停車列＋沿軸植生溝（斜向排水）｜三角植栽島｜汙水設施保留，東側維修／消防車道｜單位 cm｜1:1',
-                  lamps, cams, [('斜向步道', f'4 條／約 {total_path:.0f} m²')], '方案H_斜向軸線式.dxf')
+                  '三條斜向碎石步道切分停車列＋沿軸植生溝（斜向排水）｜三角植栽島｜東北區不停車：斜向折線景觀步道＋三角雨水花園｜單位 cm｜1:1',
+                  lamps, cams, [('斜向步道', f'3 條／約 {total_path:.0f} m²')], '方案H_斜向軸線式.dxf')
 
 
 # =================================================================
@@ -596,7 +579,7 @@ def build_I():
     v_l1 = 628
     v_a0, v_a1 = 628, 1178
     v_s0, v_s1 = 1178, 1728
-    RC = (12950, 700); R_OUT, R_IN = 750, 250
+    RC = (12700, 850); R_OUT, R_IN = 650, 220
     # 南排單排垂直（車頭朝北），每 10 格一處圓角植栽島
     u = S.row90(700, 2, v_s0, 600, 'N', ['無障礙', '無障礙'])
     pavers(pen, 700, v_s0, 1400, v_s1)
@@ -629,7 +612,7 @@ def build_I():
     h.paths.add_polyline_path(ring_in, is_closed=True, flags=16)
     pen.pl(ring_out, '10-交通-車道邊線', closed=True)
     PL.zone(circle_pts(RC[0], RC[1], R_IN), 'R3', label_uv=RC, h=34)
-    pen.text('圓環迴車 外徑 15m（逆時針單向）', P(RC[0], RC[1] - R_OUT - 120), h=46, layer='10-交通-行車方向')
+    pen.text('圓環迴車 外徑 13m（逆時針單向，車道止於此）', P(RC[0], RC[1] - R_OUT - 120), h=46, layer='10-交通-行車方向')
     for ang in (90, 210, 330):
         a = math.radians(ang); r = 500
         cu, cv = RC[0] + r * math.cos(a), RC[1] + r * math.sin(a)
@@ -653,15 +636,10 @@ def build_I():
     for cu, cv, r, kind in circles:
         cv2 = 180 if kind == 'S08' else 480
         circ_area += PL.zone(circle_pts(cu, cv2, r), kind, label_uv=(cu, cv2), h=32)
-    PL.zone([(0, 50), (U_MAX - 200, 50), (U_MAX - 200, v_l1), (0, v_l1)], 'L3', label_uv=(650, 330), minus=pa + circ_area)
+    PL.zone([(0, 50), (U_MAX, 50), (U_MAX, v_l1 - 60), (0, v_l1 - 60)], 'L3', label_uv=(650, 330), minus=pa + circ_area)
     # ---- 東北區（建物拆除、汙水處理設施保留）：南圓環東側接出維修／消防車道＋東側帶狀圓形節點
     ring = Point(RC).buffer(R_OUT, 64)
-    drv = ne_common(pen, v_a0, v_a1, 13250, lane_c=[(13450, 500), (14345, -250), (14345, -2625)])
-    nodes = [(14800, -1300, 180, 'R1'), (14950, -2000, 220, 'S08'), (14700, -700, 160, 'S08'), (14000, 820, 170, 'R1')]
-    nd = Polygon()
-    for cu, cv, r, kind in nodes:
-        c = Point(cu, cv).buffer(r, 48).intersection(SITE_POLY).difference(drv)
-        zone_geom(PL, c, kind, h=28); nd = nd.union(c)
+    ne_landscape(pen, PL, 'I', v_l1, exclude=ring, start=(U_MAX, 250))
     pen.hatch_rect(0, 0, U_MAX, 50, '30-景觀-灌木植栽', pattern='SOLID', color=94)
     # 柏科：每棵圓形地被圈（GC1），其餘南帶 S07 六月雪＋西段 S06
     tree_area = 0
@@ -673,16 +651,11 @@ def build_I():
              P(7000, 2260), h=40, layer=PL.layer('GC1'))
     PL.zone([(0, v_s1 + 50), (TREE_ZONE[0] - 100, v_s1 + 50), (TREE_ZONE[0] - 100, 2165), (0, 2165)], 'S06',
             label_uv=(2600, 1980), h=36)
-    s06 = SITE_POLY.intersection(box(TREE_ZONE[1] + 100, v_s1, 16000, 3000)
-                                 .union(box(u_row_end, v_s0, 16000, 3000))
-                                 .union(box(RC[0] - 500, v_a0, 16000, v_a1))).difference(ring).difference(drv).difference(nd)
+    s06 = SITE_POLY.intersection(box(TREE_ZONE[1] + 100, v_s1, 12300, 3000)
+                                 .union(box(u_row_end, v_s0, 12300, 3000))
+                                 .union(box(RC[0] - 500, v_a0, 12300, v_a1))).difference(ring)
     zone_geom(PL, s06,
               'S06', label_uv=(10200, 1980), h=36)
-    region = ne_region(drv, ring, nd, s06)
-    nth = region.intersection(box(0, -4000, 30000, -220))
-    zone_geom(PL, nth.intersection(box(0, -4000, 12400, 3000)), 'S01', label_uv=(12250, -1250), h=30)
-    zone_geom(PL, nth.intersection(box(12400, -4000, 30000, 3000)), 'S01', label_uv=(14650, -2500), h=30)
-    zone_geom(PL, region.intersection(box(0, -220, 30000, 3000)), 'L3', label_uv=(12350, 250), h=30)
     # 排水：放射集水（各圓形滲透穴 → 連通管 → 圓環中央雨水花園）
     pen.line(P(1300, 480), P(RC[0] - R_IN, 480), '50-排水-溢流連通管')
     pen.text('溢流連通管 Ø200：圓形滲透穴串聯 → 圓環中央雨水花園（低點、鄰球場）', P(5600, 560), h=40,
@@ -692,14 +665,14 @@ def build_I():
     fence(pen, 6400, U_MAX - 50, 25, gaps=[(10900, 11080)])
     pen.text('菱形網 H=4.0m（步道端設門）', P(9300, -150), h=55, layer='60-設施-菱形網')
     lamps = [(cu, 180) for cu, cv, r, kind in circles if kind == 'S08'] + [(iu + 125, v_s1 - 120) for iu in isl] + \
-            [(RC[0], RC[1] - R_IN - 60), (14700, -500), (14800, -1900), (12250, -2450)]
+            [(RC[0], RC[1] - R_IN - 60), (13400, 20), (14500, -1270), (13300, -2700)]
     cams = [(1300, 180, -60, 'C1 入口'), (isl[0] + 125, v_s1 - 120, 30, 'C2'), (6500, 180, -60, 'C3'),
-            (isl[-1] + 125, v_s1 - 120, 150, 'C4'), (RC[0], RC[1] - R_IN - 60, -60, 'C5 圓環'), (14800, -1900, -100, 'C6 東側次出入口／設施')]
+            (isl[-1] + 125, v_s1 - 120, 150, 'C4'), (RC[0], RC[1] - R_IN - 60, -60, 'C5 圓環'), (14500, -1270, 180, 'C6 東北步道／設施')]
     for v1, v2 in ((0, v_l1), (v_a0, v_a1), (v_s0, v_s1), (v_s1, 2165)):
         vdim(pen, -200, v1, v2, off=-250)
     return finish(pen, S, PL, '臺中高工停車場  方案I 圓形節點式',
-                  '南側單排停車＋北側圓形節點＋東端圓環｜汙水設施保留，圓環接東側維修／消防車道（放射集水）｜單位 cm｜1:1',
-                  lamps, cams, [('圓形節點', f'{len(circles) + 4} 處＋柏科地被圈 8 處'), ('圓環', '外徑 15 m')],
+                  '南側單排停車＋北側圓形節點＋東端圓環｜東北區不停車：圓形節點景觀步道（放射集水）｜單位 cm｜1:1',
+                  lamps, cams, [('圓形節點', f'{len(circles) + 4} 處＋柏科地被圈 8 處'), ('圓環', '外徑 13 m')],
                   '方案I_圓形節點式.dxf')
 
 
