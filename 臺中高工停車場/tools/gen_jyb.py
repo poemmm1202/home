@@ -85,47 +85,47 @@ SPEC = {
 # ------------------------------------------------------------ 圖層
 LAYERS = [
     ('00-範圍-基地範圍線', 1, 'DASHDOT', 50),
-    ('01-現況-參考底圖', 8, 'CONTINUOUS', 0),
-    ('01-現況-保留柏科', 3, 'CONTINUOUS', 35),
+    ('01-現況-參考底圖', 8, 'Continuous', 0),
+    ('01-現況-保留柏科', 3, 'Continuous', 35),
     ('01-現況-樹木保護範圍', 3, 'DASHED', 18),
-    ('01-現況-汙水設施保留', 6, 'CONTINUOUS', 35),
+    ('01-現況-汙水設施保留', 6, 'Continuous', 35),
     ('01-現況-設施維修淨空', 6, 'DASHED', 18),
     ('02-拆除-既有構造物', 9, 'DASHED', 13),
-    ('10-車道-邊線', 7, 'CONTINUOUS', 35),
+    ('10-車道-邊線', 7, 'Continuous', 35),
     ('10-車道-中心線', 2, 'CENTER', 18),
-    ('10-車道-行車方向', 1, 'CONTINUOUS', 25),
+    ('10-車道-行車方向', 1, 'Continuous', 25),
     ('10-車道-消防救災動線', 1, 'DASHED', 35),
-    ('11-停車-一般車位', 7, 'CONTINUOUS', 25),
-    ('11-停車-無障礙車位', 5, 'CONTINUOUS', 35),
-    ('11-停車-車位編號', 7, 'CONTINUOUS', 13),
-    ('11-停車-車擋', 8, 'CONTINUOUS', 13),
-    ('20-鋪面-瀝青混凝土', 252, 'CONTINUOUS', 0),
-    ('20-鋪面-透水鋪面', 33, 'CONTINUOUS', 0),
-    ('20-鋪面-植草磚', 62, 'CONTINUOUS', 0),
-    ('20-鋪面-碎石步道', 42, 'CONTINUOUS', 18),
-    ('20-鋪面-飛石步道', 42, 'CONTINUOUS', 18),
-    ('20-鋪面-標線', 2, 'CONTINUOUS', 18),
-    ('30-植栽-範圍線', 94, 'CONTINUOUS', 18),
-    ('30-植栽-灌木', 94, 'CONTINUOUS', 0),
-    ('30-植栽-地被', 112, 'CONTINUOUS', 0),
-    ('30-植栽-草坪', 82, 'CONTINUOUS', 0),
-    ('30-植栽-標註', 94, 'CONTINUOUS', 13),
-    ('40-構造-花台矮牆', 30, 'CONTINUOUS', 50),
-    ('40-構造-緣石', 8, 'CONTINUOUS', 25),
-    ('50-設施-菱形網', 4, 'CONTINUOUS', 35),
-    ('50-設施-路燈', 2, 'CONTINUOUS', 25),
-    ('50-設施-球場照明', 6, 'CONTINUOUS', 25),
-    ('50-設施-監視器', 5, 'CONTINUOUS', 25),
-    ('60-排水-集水井', 4, 'CONTINUOUS', 25),
-    ('60-排水-截水溝', 4, 'CONTINUOUS', 25),
-    ('60-排水-雨水管線', 4, 'HIDDEN', 25),
-    ('60-排水-洩水方向', 4, 'CONTINUOUS', 18),
-    ('80-標註-尺寸', 3, 'CONTINUOUS', 13),
-    ('80-標註-文字', 7, 'CONTINUOUS', 13),
-    ('90-圖框', 7, 'CONTINUOUS', 50),
-    ('90-圖例', 7, 'CONTINUOUS', 13),
-    ('90-表格', 7, 'CONTINUOUS', 13),
-    ('90-指北比例尺', 7, 'CONTINUOUS', 25),
+    ('11-停車-一般車位', 7, 'Continuous', 25),
+    ('11-停車-無障礙車位', 5, 'Continuous', 35),
+    ('11-停車-車位編號', 7, 'Continuous', 13),
+    ('11-停車-車擋', 8, 'Continuous', 13),
+    ('20-鋪面-瀝青混凝土', 252, 'Continuous', 0),
+    ('20-鋪面-透水鋪面', 33, 'Continuous', 0),
+    ('20-鋪面-植草磚', 62, 'Continuous', 0),
+    ('20-鋪面-碎石步道', 42, 'Continuous', 18),
+    ('20-鋪面-飛石步道', 42, 'Continuous', 18),
+    ('20-鋪面-標線', 2, 'Continuous', 18),
+    ('30-植栽-範圍線', 94, 'Continuous', 18),
+    ('30-植栽-灌木', 94, 'Continuous', 0),
+    ('30-植栽-地被', 112, 'Continuous', 0),
+    ('30-植栽-草坪', 82, 'Continuous', 0),
+    ('30-植栽-標註', 94, 'Continuous', 13),
+    ('40-構造-花台矮牆', 30, 'Continuous', 50),
+    ('40-構造-緣石', 8, 'Continuous', 25),
+    ('50-設施-菱形網', 4, 'Continuous', 35),
+    ('50-設施-路燈', 2, 'Continuous', 25),
+    ('50-設施-球場照明', 6, 'Continuous', 25),
+    ('50-設施-監視器', 5, 'Continuous', 25),
+    ('60-排水-集水井', 4, 'Continuous', 25),
+    ('60-排水-截水溝', 4, 'Continuous', 25),
+    ('60-排水-雨水管線', 4, 'DASHED2', 25),
+    ('60-排水-洩水方向', 4, 'Continuous', 18),
+    ('80-標註-尺寸', 3, 'Continuous', 13),
+    ('80-標註-文字', 7, 'Continuous', 13),
+    ('90-圖框', 7, 'Continuous', 50),
+    ('90-圖例', 7, 'Continuous', 13),
+    ('90-表格', 7, 'Continuous', 13),
+    ('90-指北比例尺', 7, 'Continuous', 25),
 ]
 STYLE = '標楷體'
 
@@ -147,7 +147,7 @@ class Pen:
         ds.dxf.dimexe = 20
         ds.dxf.dimgap = 15
         ds.dxf.dimdec = 0
-        ds.dxf.dimblk = 'ARCHTICK'
+        ds.set_arrows(blk='ARCHTICK')
         ds.dxf.dimtad = 1
         ds.dxf.dimtih = 0
         ds.dxf.dimtoh = 0
@@ -303,7 +303,7 @@ class Stalls:
             aisle = box(ub - 150, va, ub, vb)
             pen.hatch(aisle, '11-停車-無障礙車位', 'ANSI31', 8, color=5)
             pen.text(f'無{self.ada}', ((ua + ub - 150) / 2, (va + vb) / 2 - 60), h=55, layer='11-停車-車位編號', color=5)
-            pen.text('♿', ((ua + ub - 150) / 2, (va + vb) / 2 + 60), h=70, layer='11-停車-無障礙車位')
+            pen.text('無障礙', ((ua + ub - 150) / 2, (va + vb) / 2 + 60), h=45, layer='11-停車-無障礙車位')
         else:
             self.n += 1
             pen.text(str(self.n), ((ua + ub) / 2, (va + vb) / 2), h=55, layer='11-停車-車位編號')
@@ -313,8 +313,19 @@ class Stalls:
             self._stall(u0 + 350 * i, u0 + 350 * (i + 1), v_front, depth, facing, ada=True)
         return u0 + 350 * count
 
-    def ada_parallel(self, *a, **k):
-        raise NotImplementedError
+    def ada_par(self, u0, v_curb, count=3, length=600, depth=350):
+        """平行式無障礙車位（車道南側）：長 600、深 350，路緣側 150 為下車區"""
+        pen = self.pen
+        u = u0
+        for i in range(count):
+            va, vb = v_curb, v_curb + depth
+            pen.pl([(u, va), (u + length, va), (u + length, vb), (u, vb)], '11-停車-無障礙車位', closed=True)
+            pen.hatch(box(u, vb - 150, u + length, vb), '11-停車-無障礙車位', 'ANSI31', 8, color=5)
+            self.polys.append(box(u, va, u + length, vb))
+            self.ada += 1
+            pen.text(f'無{self.ada}', (u + length / 2, va + 100), h=55, layer='11-停車-車位編號', color=5)
+            u += length
+        return u
 
     def row_par(self, u0, u1, v_curb, side, length=600, group=3, bump=200, depth=250):
         """平行停車一列；side='N'：停車帶在車道北側（v_curb＝路緣，車位 v_curb~v_curb+250）
@@ -576,6 +587,8 @@ def finish(pen, name, stalls, planting, stats, notes):
     pen.wtext('設計說明', (xn, y0 + 90), h=80, layer='80-標註-文字')
     for i, s in enumerate(notes):
         pen.wtext(f'{i + 1}. {s}', (xn, y0 - 80 - i * 105), h=50, layer='80-標註-文字')
+    au = pen.doc.audit()
+    assert not au.has_errors and not au.has_fixes, [f.message for f in au.errors + au.fixes]
     pen.doc.saveas(os.path.join(OUT, name + '.dxf'))
 
 
@@ -790,7 +803,7 @@ def plan_jia():
 def plan_yi():
     pen = Pen(); S = Stalls(pen); PL = Planting(pen)
     title = '臺中高工停車場　方案乙｜南北分區・單向環道'
-    draw_base(pen, title, '北區：90° 停車＋東行車道 6.0m｜中央：碎石步道分隔帶｜南區：西行車道 4.0m＋平行停車＋柏科庭園；東端小客車迴轉區｜繪製 2026.12')
+    draw_base(pen, title, '北區：90° 停車＋東行車道 6.0m｜中央：碎石步道分隔帶｜南區：西行車道 4.0m＋草坪＋柏科庭園（車位統一南北向 90°）；東端小客車迴轉區｜繪製 2026.12')
     VN0, VN1 = 10, 560         # 北排 90°
     VA0, VA1 = 560, 1160       # 北線（東行）6.0m
     VM0, VM1 = 1160, 1360      # 中央分隔帶（碎石步道 W180＋緣石）
@@ -804,8 +817,7 @@ def plan_yi():
     u = S.ada_row(US, VN0 + 600, 'N', 3, depth=590)
     isl = S.row90(u + 150, UL, VA0, 550, 'N', island_every=8)
     # 南側平行停車（西段、東段）
-    b1, _ = S.row_par(US + 100, WS0 - 100, VP0, 'S', group=3, bump=250)
-    b2, _ = S.row_par(WS1 + 100, UP - 100, VP0, 'S', group=3, bump=250)
+    b1, b2 = [], []            # 南側不設車位（車位方向統一）
     stalls_g = unary_union(S.polys)
     # 鋪面
     laneA = box(-302, VA0, UP, VA1)
@@ -882,7 +894,8 @@ def plan_yi():
     PL.add('S1', CAR_ZONE.intersection(box(UL, VA0, UE, VB1)).difference(loop), label=False)
     PL.add('S6', SITE.intersection(box(-302, VP1 + 180, WS0, 2300)), label=False)
     PL.add('S6', SITE.intersection(box(WS1, VP1 + 150, UP, 2300)).difference(stone_g), lpos=(9300, 2090), h=35)
-    PL.add('L1', SITE.intersection(box(-302, VB1, WS0, VP0)).difference(stalls_g).difference(stone_g), label=False)
+    PL.add('L1', SITE.intersection(box(US + 100, VB1, WS0, VP1)).difference(stone_g), lpos=(2400, VB1 + 120), h=40)
+    PL.add('L1', SITE.intersection(box(WS1, VB1, UP - 100, VP1)).difference(stone_g), lpos=(9800, VB1 + 120), h=40)
     PL.add('S2', box(-302, VB1, US + 100, VP1), label=False)
     PL.add('L1', CAR_ZONE.intersection(box(UP - 100, VB1, UE, 2400)).difference(loop).difference(stalls_g).difference(stone_g), lpos=(UP + 300, 2000))
     # 東北：西側直線飛石＋東側斜向碎石（沿範圍線）
@@ -900,7 +913,7 @@ def plan_yi():
     north_fence(pen, v=-5 + 15, u0=6100)
     court_lights(pen, v=60)
     lamps = [((a + b) / 2, VN0 + 260) for a, b in isl] + [(-302 + 450, VM0 + 100), (UP - 100, VM0 + 100), (UL + 75, (VA0 + VB1) / 2)] + \
-            [((a + b) / 2, VP0 + 125) for a, b in (b1 + b2)[::2]] + [(13000, 700)]
+            [(2000, VB1 + 80), (9600, VB1 + 80)] + [(13000, 700)]
     for c in lamps:
         lamp(pen, c)
     cctv(pen, (-302 + 450, VM0 + 100), 180); cctv(pen, (UP - 100, VM0 + 100), 0); cctv(pen, (6700, VM0 + 100), 90)
@@ -918,18 +931,18 @@ def plan_yi():
     for a, b in ((VN0, VN1), (VA0, VA1), (VM0, VM1), (VB0, VB1), (VP0, VP1)):
         pen.dim((du + 300, a), (du + 300, b), du, horizontal=False)
     pen.dim((-302, 0), (-302, 2161), du - 350, horizontal=False)
-    pen.dim((US + 100, VP1), (US + 700, VP1), VP1 + 80)
+    pen.dim((isl[0][1], VN0), (isl[0][1] + 250, VN0), VN0 - 120)
     pen.dim((UP, VB1), (UL, VB1), VB1 + 400)
     pen.dim((-302, VN0), (UL, VN0), -350)
     pen.dim(TREES_ALL[2], (TREES_ALL[2][0], TPZ_N), TREES_ALL[2][0] - 300, horizontal=False)
     tot = S.n + S.ada
-    stats = {'一般規格': '90°：250×550／平行：250×600', '配置形式': '南北分區、單向環道',
+    stats = {'一般規格': '90° 250×550', '配置形式': '南北分區、單向環道',
              '車道': '北線 6.0m 東行／南線 4.0m 西行', '迴車': '東端小客車迴轉區 7.0×12.0m',
              '碎石／飛石步道': f'{path_m.area / 1e4 + p_ne.area / 1e4:.0f}／{stone_g.area / 1e4:.0f} m²',
              '路燈／CCTV': f'{len(lamps)}／4', '球場照明': '4 座（H10m）'}
     notes = ['只能從西側一處出入口進出，入口分成進、出兩道：北線東行 6.0m，南線西行 4.0m，兩線在東端迴轉區相接成單向環道。',
              '北區：90° 垂直停車（250×550），每 8 格一個灌木中島並設燈；無障礙車位 3 格在入口北側。',
-             '南區：西段、東段做平行停車（250×600，每 3 格一個灌木凸緣）；柏科段不設車位。',
+             '南區不設車位，全部車位統一為南北向 90°；西段、東段改為草坪＋飛石步道，南線 4.0m 只供行車。',
              f'汽車位合計 {tot} 格（上限 68）；東端迴轉區只供小客車（7.0×12.0m）。消防車由北線進入、倒車退出。',
              '中央分隔帶是碎石步道 W180（人行中軸），跨車道處設行人穿越線；南側沿界用飛石步道。',
              '柏科段做 4 座分段花台，矮牆設在 R200 保護範圍外；南線在這一段改用透水鋪面。',
@@ -955,9 +968,8 @@ def plan_bing():
     UC0 = CU - CR - 100
     WS0, WS1 = TZ_U0 - 150, TZ_U1 + 150
     # 無障礙 3 格：南側西端口袋（垂直，深 600）
-    u = S.ada_row(US + 200, VL1, 'S', 3, depth=600)
-    ada_pocket = box(US + 200, VL1, u, VL1 + 600)
-    bn, _ = S.row_par(US + 200, UC0 - 300, VPN1, 'N', group=4, bump=250, depth=-250) if False else (None, None)
+    u = S.ada_par(US + 200, VPS0, 3)
+    ada_pocket = box(US + 200, VPS0, u, VPS0 + 350)
     # 北側平行（車位位於 VPN0~VPN1）
     bn, un = S.row_par(US + 200, UC0 - 200, VPN0, 'N', group=4, bump=250)
     bs1, _ = S.row_par(u + 250, WS0 - 100, VPS0, 'S', group=4, bump=250)
@@ -1061,7 +1073,7 @@ def plan_bing():
              '迴車': '東端圓形迴車 直徑 12.5m（小客車）', '碎石步道': f'{paths.area / 1e4 + p_ne.area / 1e4:.0f} m²',
              '路燈／CCTV': f'{len(lamps)}／4', '球場照明': '4 座（H10m）'}
     notes = ['只能從西側一處出入口進出；雙向 5.5m 街道兩側平行停車（250×600），每 4 格一個灌木凸緣並設燈。',
-             '無障礙車位 3 格做成 90° 口袋式，設在入口南側，下車區直接接步道。',
+             '無障礙車位 3 格同樣採平行式（600×350，路緣側 150 下車區），設在入口南側，全部車位統一東西向。',
              f'汽車位合計 {tot} 格（上限 68）。車位最少，但人車最舒適，路邊停車需駕駛熟練。',
              '東端圓形迴車直徑 12.5m，只供小客車，不設中島；消防車不在場內迴轉，倒車退出。',
              '北綠帶（5.0m）：草坪＋碎石步道 W180＋球場菱形網 H4.0；南綠帶：草坪＋沿坐牆碎石步道 W180。',
