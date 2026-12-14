@@ -464,10 +464,10 @@ if SURVEY_DXF:
         fl = sorted({t for q, t in lab if poly.contains(Point(q))})
         inside = SITE.contains(c)
         clash = not inside and poly.intersection(ENV['南側既有停車場鋪面']).area > 0.3 * poly.area
-        nm = f'現況建物_{"/".join(fl) or "未標註"}' + ('(基地內・配置1將拆除)' if inside else '(配置1底圖為停車場・待確認)' if clash else '')
+        nm = f'現況建物_{"/".join(fl) or "未標註"}' + ('(基地內・配置1將拆除)' if inside else '(已拆除・現為停車場)' if clash else '')
         SV['bld'].append(dict(名稱=nm, 樓層=fl, 面積_m2=round(poly.area / 1e4, 1), 屋頂高程_m=round(SV['datum'] + roof / 100, 2),
-                              地面高程_m=round(SV['datum'] + g0 / 100, 2), 建物高_cm=round(roof - g0), 基地內=inside, 與配置1底圖不符=clash, 中心=(round(c.x), round(c.y))))
-        add(nm, '03b_現況_基地內既有建物(配置1將拆除)' if inside else '03c_現況_實測建物(與配置1底圖不符・待確認)' if clash else '03_現況_建物(A1-02實測高度)',
+                              地面高程_m=round(SV['datum'] + g0 / 100, 2), 建物高_cm=round(roof - g0), 基地內=inside, 已拆除=clash, 中心=(round(c.x), round(c.y))))
+        add(nm, '03b_現況_基地內既有建物(配置1將拆除)' if inside else '03c_現況_已拆除建物(業主確認)' if clash else '03_現況_建物(A1-02實測高度)',
             poly, round(min(g0, -3), 1), round(roof, 1), '待拆除建物' if inside or clash else '實測建物',
             {'來源': 'A1-02 現況實測圖 93110', '樓層構造標註': '/'.join(fl) or '無', '屋頂高程': f'{SV["datum"] + roof / 100:.2f} m',
              '地面高程': f'{SV["datum"] + g0 / 100:.2f} m', '建物高': f'{roof - g0:.0f} cm（實測屋頂高程－地形內插）'})
@@ -503,7 +503,7 @@ if SURVEY_DXF:
     for i, it in enumerate(ITEMS):                     # 配置1 圖上的建物（高度推估）改由實測建物取代，預設隱藏
         if it[1] == '03_現況_建物':
             ITEMS[i] = (it[0], '03_現況_建物(配置1圖・高度推估)') + it[2:]
-    HIDDEN |= {'03_現況_建物(配置1圖・高度推估)', '03b_現況_基地內既有建物(配置1將拆除)', '03c_現況_實測建物(與配置1底圖不符・待確認)', '08_現況_地形(A1-02實測高程)',
+    HIDDEN |= {'03_現況_建物(配置1圖・高度推估)', '03b_現況_基地內既有建物(配置1將拆除)', '03c_現況_已拆除建物(業主確認)', '08_現況_地形(A1-02實測高程)',
                '00_參考底圖_A1-02現況實測線', '00_參考底圖_A1-02註記與高程點'}
     cnt_t = defaultdict(int)
     for c, u, v, z, ov, ins in SV['trees']:
@@ -644,19 +644,38 @@ def ref_block(name, tg, lines, z):
     return out
 
 
-rb.append('# ---- 參考底圖（可隱藏）：PDF 向量線稿（原圖全部線條，曲線保留為 curve）')
-rb += ref_block('參考底圖_配置1PDF線稿', '00_參考底圖_配置1PDF線稿', [o['pts'] for o in REF], -8)
-rb.append('# ---- 參考底圖（可隱藏）：設計.dxf 實測線')
-rb += ref_block('參考底圖_設計dxf實測線', '00_參考底圖_設計dxf實測線', SURVEY, -9)
+# ---- 參考線稿另存為獨立腳本（線條數多，合在主腳本易使 SketchUp 當機；需要時再載入）
+EXTRA = {}
+REF_HEAD = ['# encoding: UTF-8', '# 參考線稿（gen_skp_layout1.py 產生）：請先載入 tcivs_配置1.rb 或開啟 tcivs_配置1.skp，再於 Ruby 主控台 load 本檔',
+            'model = Sketchup.active_model', 'model.start_operation("載入參考線稿", true)',
+            'def pt(x, y, z) Geom::Point3d.new(x.cm, y.cm, z.cm) end',
+            'def tag(n) m = Sketchup.active_model; m.layers[n] || m.layers.add(n) end',
+            'def pts(a, h) (0...a.length / 2).map { |i| pt(a[2 * i], a[2 * i + 1], h) } end',
+            'def pts3(a) (0...a.length / 3).map { |i| pt(a[3 * i], a[3 * i + 1], a[3 * i + 2]) } end',
+            'R = model.active_entities']
+
+
+def ref_file(fname, tg, body):
+    EXTRA[fname] = REF_HEAD + body + [f'model.layers["{tg}"].visible = true', 'model.commit_operation',
+                                      f'puts "{fname} 載入完成（標籤 {tg}）"']
+
+
+ref_file('參考線稿_配置1PDF.rb', '00_參考底圖_配置1PDF線稿', ['# 配置1 PDF 原圖全部向量線（曲線保留為 curve）'] +
+         ref_block('參考底圖_配置1PDF線稿', '00_參考底圖_配置1PDF線稿', [o['pts'] for o in REF], -8))
+ref_file('參考線稿_設計dxf實測線.rb', '00_參考底圖_設計dxf實測線', ref_block('參考底圖_設計dxf實測線', '00_參考底圖_設計dxf實測線', SURVEY, -9))
 if SURVEY_DXF:
-    rb.append('# ---- 參考底圖（可隱藏）：A1-02 現況實測圖 3D 線（z＝實測高程換算；弧線以曲線保留）')
-    rb += ['g = R.add_group; g.name = "參考底圖_A1-02現況實測線"; g.layer = tag("00_參考底圖_A1-02現況實測線"); ge = g.entities', 'dl = [']
+    body = ['# A1-02 現況實測圖 3D 線（z＝實測高程換算；弧線以曲線保留）',
+            'g = R.add_group; g.name = "參考底圖_A1-02現況實測線"; g.layer = tag("00_參考底圖_A1-02現況實測線"); ge = g.entities', 'dl = [']
     for ps in SV['lines']:
         r = [(round(u, 1), round(-v, 1), z) for u, v, z in ps]
         r = [q for i, q in enumerate(r) if i == 0 or math.dist(q, r[i - 1]) >= 0.3]
         if len(r) > 1:
-            rb.append('[' + ','.join(f'{a},{b},{c}' for a, b, c in r) + '],')
-    rb += [']', 'dl.each { |a| q = pts3(a); begin; (q.length > 2 ? ge.add_curve(q) : ge.add_line(q[0], q[1])); rescue; end }', 'g.locked = true']
+            body.append('[' + ','.join(f'{a},{b},{c}' for a, b, c in r) + '],')
+    body += [']', 'dl.each { |a| q = pts3(a); begin; (q.length > 2 ? ge.add_curve(q) : ge.add_line(q[0], q[1])); rescue; end }', 'g.locked = true']
+    ref_file('參考線稿_A1-02現況實測線.rb', '00_參考底圖_A1-02現況實測線', body)
+for fn, L in EXTRA.items():
+    open(os.path.join(OUT, fn), 'w', encoding='utf-8').write('\n'.join(L))
+if SURVEY_DXF:
     rb += ['g = R.add_group; g.name = "參考底圖_A1-02註記與高程點"; g.layer = tag("00_參考底圖_A1-02註記與高程點"); ge = g.entities']
     for t, u, v, z in SV['texts']:
         rb.append(f'ge.add_text("{t}", pt({u:.1f}, {-v:.1f}, {z}))')
