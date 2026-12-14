@@ -13,7 +13,7 @@
 
 輸出：tcivs_配置1.rb（SketchUp Ruby 自動建模）、配置1_底圖.png（腳本自動匯入）、tcivs_配置1.dae（備用）、
      推估尺寸與判讀清單.json、預覽 PNG
-用法：python3 gen_skp_layout1.py <配置1.pdf> <設計.dxf> <輸出資料夾> [有頂球場概念 dxf ...]
+用法：python3 gen_skp_layout1.py <配置1.pdf> <設計.dxf> <輸出資料夾> [有頂球場概念 dxf ...] [--survey=<A1-02現況實測圖.dxf>]
 """
 import sys, os, json, math
 from collections import defaultdict
@@ -26,7 +26,8 @@ from shapely.ops import unary_union, polygonize
 from shapely.strtree import STRtree
 
 PDF, DXF, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-CONCEPTS = sys.argv[4:]
+CONCEPTS = [a for a in sys.argv[4:] if not a.startswith('--survey=')]
+SURVEY_DXF = next((a.split('=', 1)[1] for a in sys.argv[4:] if a.startswith('--survey=')), None)
 os.makedirs(OUT, exist_ok=True)
 X0, Y0 = 248900.0, -191382.0
 FRAME = (37, 30, 1062, 815)            # PDF 圖框（pt），框外為圖簽
@@ -313,6 +314,8 @@ PARAM = {
     '灌木E高': (120, '冠幅取圖面 150；高度*'),
     '灌木F高': (150, '冠幅取圖面 250；高度*'),
     '柏科高': (650, '冠幅 260*'),
+    '實測樹木高': (700, 'A1-02 只有樹位，樹高推估*'),
+    '實測樹木冠幅': (400, 'A1-02 只有樹位，冠幅推估*'),
 }
 PV = {k: v[0] for k, v in PARAM.items()}
 
@@ -326,8 +329,9 @@ MAT = {
     '現況地面': (215, 210, 195), '球網': (240, 240, 240), '網柱': (90, 90, 95), '樹幹': (100, 75, 50),
     '喬木A樹冠': (70, 135, 65), '喬木B樹冠': (55, 115, 60), '小喬木C樹冠': (100, 160, 80), '特殊喬木D樹冠': (200, 120, 150),
     '灌木E': (90, 150, 70), '灌木F': (110, 140, 60), '柏科': (40, 95, 55), '球場燈桿': (90, 90, 95), '燈具': (255, 240, 170),
+    '實測建物': (215, 208, 196), '待拆除建物': (220, 150, 140), '現況地形': (175, 185, 140), '實測樹冠': (85, 125, 75),
 }
-ALPHA = {'水面': 0.6, '球網': 0.45}
+ALPHA = {'水面': 0.6, '球網': 0.45, '待拆除建物': 0.5}
 ITEMS = []        # (名稱, 標籤, polygon, z0, z1, 材質, 屬性)
 
 
@@ -394,6 +398,118 @@ for f in CONCEPTS:
     CONC.append((os.path.splitext(os.path.basename(f))[0].split('-', 1)[-1], ox - w - min(xs), -max(ys) + FV0 * -1 - 0, ls))
     ox -= w + 1500
 
+# =============================================================== 7b. A1-02 現況實測圖（DXF，選用 --survey=）
+#   對位：實測圖 WALL 範圍線與設計.dxf AD 範圍線共 6 個頂點，平移 (+87426.7, +11.0) 後差 ≤2 cm；
+#         綜合工廠實測面積 269.6 m² 與配置1 圖面 272.7 m² 相符
+#   高程：實測 z(cm) ＝ (高程 m − 46.76) × 100（B.M ±0 ＝ 46.76 m，由 98120 高程點文字與 z 值反算）
+#   模型 z=0 ＝ 基地現況地面（基地周邊高程點中位數），其餘依實測高程換算
+HIDDEN = {'90_建議_球場照明(非原圖)', '80_概念圖_有頂球場(位置未定)', '00_參考底圖_設計dxf實測線', '00_參考底圖_配置1PDF線稿'}
+SV = dict(lines=[], texts=[], terrain=None, trees=[], datum=None, bld=[])
+if SURVEY_DXF:
+    import matplotlib.tri as mtri
+    sm = ezdxf.readfile(SURVEY_DXF).modelspace()
+    SDX, SDY = 87426.7, 11.0
+
+    def suv(x, y):
+        return (x + SDX - X0, Y0 - (y + SDY))
+    CLIP = box(FU0 - 1000, FV0 - 1000, FU1 + 1000, FV1 + 1000)     # 實測線範圍
+    FRB = box(FU0, FV0, FU1, FV1)                                     # 建物、樹木：中心位於配置1 圖框內
+    spot = [(*suv(e.dxf.insert.x, e.dxf.insert.y), e.dxf.insert.z) for e in sm.query('INSERT[layer=="98120"]')]
+    DZ = float(np.median([z for u, v, z in spot if SITE.buffer(1000).contains(Point(u, v))]))
+    SV['datum'] = round(46.76 + DZ / 100, 2)
+    smp = [q for q in spot if CLIP.buffer(3000).contains(Point(q[0], q[1]))]
+    for e in sm.query('LWPOLYLINE[layer=="98111" | layer=="98112"]'):
+        smp += [(*suv(x, y), e.dxf.elevation) for x, y in e.get_points('xy')]
+    smp = np.array([q for q in smp if CLIP.buffer(3000).contains(Point(q[0], q[1]))])
+    _lin = mtri.LinearTriInterpolator(mtri.Triangulation(smp[:, 0], smp[:, 1]), smp[:, 2])
+
+    def gz(u, v):                       # 模型高程（cm，z=0＝基地地面）
+        z = _lin(u, v)
+        z = float(smp[np.argmin(np.hypot(smp[:, 0] - u, smp[:, 1] - v)), 2]) if np.ma.is_masked(z) else float(z)
+        return z - DZ
+    # ---- 地形網格（400 cm，基地範圍內不建，由配置1 鋪面取代）
+    st = 400
+    us = np.arange(FU0, FU1 + st, st); vs = np.arange(FV0, FV1 + st, st)
+    TV, TI, TF = [], {}, []
+    for j in range(len(vs) - 1):
+        for i in range(len(us) - 1):
+            if SITE.contains(Point(us[i] + st / 2, vs[j] + st / 2)):
+                continue
+            ids = []
+            for a, b in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)):
+                if (a, b) not in TI:
+                    TI[(a, b)] = len(TV) + 1; TV.append((us[a], vs[b], gz(us[a], vs[b])))
+                ids.append(TI[(a, b)])
+            TF += [(ids[0], ids[1], ids[2]), (ids[0], ids[2], ids[3])]
+    SV['terrain'] = (TV, TF)
+    # ---- 建物：93110 線（含未閉合）封閉成面；屋頂高＝線段實測 z；地面＝地形內插
+    bl = []
+    for e in sm.query('LWPOLYLINE[layer=="93110"]'):
+        q = [suv(x, y) for x, y in e.get_points('xy')]
+        q = [(round(a, 0), round(b, 0)) for a, b in q]
+        if len(set(q)) > 1 and CLIP.intersects(LineString(q)):
+            bl.append((LineString(q + ([q[0]] if e.closed else [])), e.dxf.elevation))
+    lab = [(suv(t.dxf.insert.x, t.dxf.insert.y), t.dxf.text) for t in sm.query('TEXT[layer=="93110A"]')]
+    for k, poly in enumerate(sorted((p for p in polygonize(unary_union([l for l, _ in bl])) if p.area > 5e4), key=lambda p: -p.area)):
+        c = poly.representative_point()
+        if not FRB.contains(c):
+            continue
+        ring_ = poly.exterior.buffer(2)
+        w = defaultdict(float)
+        for l, z in bl:
+            if l.distance(poly.exterior) < 1:
+                w[round(z)] += l.intersection(ring_).length
+        roof = max(w, key=w.get) - DZ
+        g0 = gz(c.x, c.y)
+        fl = sorted({t for q, t in lab if poly.contains(Point(q))})
+        inside = SITE.contains(c)
+        clash = not inside and poly.intersection(ENV['南側既有停車場鋪面']).area > 0.3 * poly.area
+        nm = f'現況建物_{"/".join(fl) or "未標註"}' + ('(基地內・配置1將拆除)' if inside else '(配置1底圖為停車場・待確認)' if clash else '')
+        SV['bld'].append(dict(名稱=nm, 樓層=fl, 面積_m2=round(poly.area / 1e4, 1), 屋頂高程_m=round(SV['datum'] + roof / 100, 2),
+                              地面高程_m=round(SV['datum'] + g0 / 100, 2), 建物高_cm=round(roof - g0), 基地內=inside, 與配置1底圖不符=clash, 中心=(round(c.x), round(c.y))))
+        add(nm, '03b_現況_基地內既有建物(配置1將拆除)' if inside else '03c_現況_實測建物(與配置1底圖不符・待確認)' if clash else '03_現況_建物(A1-02實測高度)',
+            poly, round(min(g0, -3), 1), round(roof, 1), '待拆除建物' if inside or clash else '實測建物',
+            {'來源': 'A1-02 現況實測圖 93110', '樓層構造標註': '/'.join(fl) or '無', '屋頂高程': f'{SV["datum"] + roof / 100:.2f} m',
+             '地面高程': f'{SV["datum"] + g0 / 100:.2f} m', '建物高': f'{roof - g0:.0f} cm（實測屋頂高程－地形內插）'})
+    # ---- 樹木（96920A～E 獨立樹符號）
+    for e in sm.query('INSERT'):
+        if e.dxf.layer.startswith('96920'):
+            u, v = suv(e.dxf.insert.x, e.dxf.insert.y)
+            if FRB.contains(Point(u, v)):
+                near = min((math.dist((u, v), (a, b)) for _, a, b in SYM), default=1e9)
+                SV['trees'].append((e.dxf.layer[-1], u, v, round(gz(u, v)), near < 150, SITE.contains(Point(u, v))))
+    # ---- 實測線（3D，保留弧線；z＝實測高程換算，0 m 註記圖元置於 -9）
+    def zf(z):
+        return -9 if z <= -4000 else round(z - DZ, 1)
+    for e in sm:
+        t = e.dxftype()
+        if t in ('TEXT', 'MTEXT', 'HATCH', 'DIMENSION', 'LEADER', 'IMAGE', 'POINT') or e.dxf.layer in ('f-text', '水利地'):
+            continue
+        subs = list(e.virtual_entities()) if t == 'INSERT' else [e]
+        for x in subs:
+            if x.dxftype() in ('TEXT', 'MTEXT', 'HATCH', 'ATTRIB', 'POINT', 'INSERT'):
+                continue
+            try:
+                pth = ezpath.make_path(x)
+                ps = [(*suv(q.x, q.y), zf(q.z)) for q in pth.flattening(2)]
+            except Exception:
+                continue
+            if len(ps) > 1 and LineString([p[:2] for p in ps]).intersects(CLIP) and LineString([p[:2] for p in ps]).length > 1:
+                SV['lines'].append(ps)
+    for t in sm.query('TEXT'):
+        u, v = suv(t.dxf.insert.x, t.dxf.insert.y)
+        if CLIP.contains(Point(u, v)) and t.dxf.layer != 'f-text' and t.dxf.text.strip():
+            SV['texts'].append((t.dxf.text.strip(), u, v, zf(t.dxf.insert.z)))
+    for i, it in enumerate(ITEMS):                     # 配置1 圖上的建物（高度推估）改由實測建物取代，預設隱藏
+        if it[1] == '03_現況_建物':
+            ITEMS[i] = (it[0], '03_現況_建物(配置1圖・高度推估)') + it[2:]
+    HIDDEN |= {'03_現況_建物(配置1圖・高度推估)', '03b_現況_基地內既有建物(配置1將拆除)', '03c_現況_實測建物(與配置1底圖不符・待確認)', '08_現況_地形(A1-02實測高程)',
+               '00_參考底圖_A1-02現況實測線', '00_參考底圖_A1-02註記與高程點'}
+    cnt_t = defaultdict(int)
+    for c, u, v, z, ov, ins in SV['trees']:
+        cnt_t[c] += 1
+        OBJS.append((f'實測樹木{c}', u, v, '35_現況_實測樹木(A1-02)'))
+
 # =============================================================== 8. 底圖影像
 pg.crop((FRAME[0], FRAME[1], FRAME[2], FRAME[3])).to_image(resolution=200).save(os.path.join(OUT, '配置1_底圖.png'))
 IMG_W = (FRAME[2] - FRAME[0]) * A
@@ -437,6 +553,7 @@ rb += ['}',
        'def mat(n, r, g, b, a = 1.0) m = Sketchup.active_model.materials; x = m[n] || m.add(n); x.color = Sketchup::Color.new(r, g, b); x.alpha = a; x end',
        'def zz(v) v.is_a?(String) ? P[v] : v end',
        'def pts(a, h) (0...a.length / 2).map { |i| pt(a[2 * i], a[2 * i + 1], h) } end',
+       'def pts3(a) (0...a.length / 3).map { |i| pt(a[3 * i], a[3 * i + 1], a[3 * i + 2]) } end',
        '# 連續短邊且轉角小者焊成曲線（保留原圖曲線，可整條選取；SketchUp 2020.1 以上）',
        'def weld_curves(ents, face)',
        '  return unless ents.respond_to?(:weld)',
@@ -496,7 +613,8 @@ for k, (r, g, b) in MAT.items():
     rb.append(f'mat("{k}", {r}, {g}, {b}, {ALPHA.get(k, 1.0)})')
 TAGS = sorted({i[1] for i in ITEMS} | {o[3] for o in OBJS} |
               {'00_參考底圖_配置1PDF影像', '00_參考底圖_配置1PDF線稿', '00_參考底圖_設計dxf實測線', '11_配置1_停車格標線',
-               '13_配置1_車位編號', '80_概念圖_有頂球場(位置未定)'})
+               '13_配置1_車位編號', '80_概念圖_有頂球場(位置未定)'} |
+              ({'08_現況_地形(A1-02實測高程)', '00_參考底圖_A1-02現況實測線', '00_參考底圖_A1-02註記與高程點'} if SURVEY_DXF else set()))
 for t in TAGS:
     rb.append(f'tag("{t}")')
 rb += ['ROOT = ENTS.add_group; ROOT.name = "臺中高工停車場_配置1"; R = ROOT.entities', 'MT = model.materials']
@@ -530,6 +648,29 @@ rb.append('# ---- 參考底圖（可隱藏）：PDF 向量線稿（原圖全部�
 rb += ref_block('參考底圖_配置1PDF線稿', '00_參考底圖_配置1PDF線稿', [o['pts'] for o in REF], -8)
 rb.append('# ---- 參考底圖（可隱藏）：設計.dxf 實測線')
 rb += ref_block('參考底圖_設計dxf實測線', '00_參考底圖_設計dxf實測線', SURVEY, -9)
+if SURVEY_DXF:
+    rb.append('# ---- 參考底圖（可隱藏）：A1-02 現況實測圖 3D 線（z＝實測高程換算；弧線以曲線保留）')
+    rb += ['g = R.add_group; g.name = "參考底圖_A1-02現況實測線"; g.layer = tag("00_參考底圖_A1-02現況實測線"); ge = g.entities', 'dl = [']
+    for ps in SV['lines']:
+        r = [(round(u, 1), round(-v, 1), z) for u, v, z in ps]
+        r = [q for i, q in enumerate(r) if i == 0 or math.dist(q, r[i - 1]) >= 0.3]
+        if len(r) > 1:
+            rb.append('[' + ','.join(f'{a},{b},{c}' for a, b, c in r) + '],')
+    rb += [']', 'dl.each { |a| q = pts3(a); begin; (q.length > 2 ? ge.add_curve(q) : ge.add_line(q[0], q[1])); rescue; end }', 'g.locked = true']
+    rb += ['g = R.add_group; g.name = "參考底圖_A1-02註記與高程點"; g.layer = tag("00_參考底圖_A1-02註記與高程點"); ge = g.entities']
+    for t, u, v, z in SV['texts']:
+        rb.append(f'ge.add_text("{t}", pt({u:.1f}, {-v:.1f}, {z}))')
+    rb.append('g.locked = true')
+    TV, TF = SV['terrain']
+    rb += [f'# ---- 現況地形（A1-02 高程點＋等高線內插，網格 400 cm；模型 z=0 ＝ 高程 {SV["datum"]:.2f} m）',
+           'TV = [' + ','.join(f'{u:.0f},{-v:.0f},{z:.0f}' for u, v, z in TV) + ']',
+           'TF = [' + ','.join(f'{a},{b},{c}' for a, b, c in TF) + ']',
+           'g = R.add_group; g.name = "現況地形(A1-02實測高程)"; g.layer = tag("08_現況_地形(A1-02實測高程)")',
+           f'g.set_attribute("TCIVS", "高程基準", "模型 z=0 ＝ 高程 {SV["datum"]:.2f} m（實測 B.M ±0 ＝ 46.76 m）")',
+           'mesh = Geom::PolygonMesh.new(TV.length / 3, TF.length / 3)',
+           '(0...TV.length / 3).each { |i| mesh.add_point(pt(TV[3 * i], TV[3 * i + 1], TV[3 * i + 2])) }',
+           '(0...TF.length / 3).each { |i| mesh.add_polygon(TF[3 * i], TF[3 * i + 1], TF[3 * i + 2]) }',
+           'g.entities.add_faces_from_mesh(mesh, 12, MT["現況地形"], MT["現況地形"])']
 rb.append('# ---- 物件（每項為獨立群組）')
 for name, tg, p, z0, z1, m, attrs in ITEMS:
     holes = '[' + ','.join(flat(ring(r.coords)) for r in p.interiors if len(ring(r.coords)) >= 3) + ']'
@@ -556,6 +697,11 @@ for k in ('灌木E', '灌木F'):
               f'd.set_attribute("TCIVS", "冠幅", "{SYMDIA[k]} cm（圖面量測）"); d.set_attribute("TCIVS", "樹種", "待確認") end')
 rb += ['d, n = comp("柏科"); if n then t = d.entities.add_group; cyl(t.entities, 12, 0, 80, MT["樹幹"]); cone(d.entities, 130, 60, P["柏科高"] - 60, MT["柏科"]); d.set_attribute("TCIVS", "來源", "設計.dxf TREE_P12＋實測（配置1 未繪）") end',
        'd, n = comp("球場燈"); if n then t = d.entities.add_group; cyl(t.entities, 12, 0, 1000, MT["球場燈桿"]); h = d.entities.add_group; f = h.entities.add_face([pt(-60,-20,1000),pt(60,-20,1000),pt(60,40,1000),pt(-60,40,1000)]); f.reverse! if f.normal.z < 0; f.pushpull(25.cm); h.entities.grep(Sketchup::Face).each { |x| x.material = MT["燈具"] }; d.set_attribute("TCIVS", "備註", "前版建議案，非配置1 原圖") end']
+SVT = {'實測樹木' + c for c, *_ in SV['trees']}
+for k in sorted(SVT):
+    rb.append(f'd, n = comp("{k}"); if n then t = d.entities.add_group; t.name = "樹幹"; cyl(t.entities, 15, 0, P["實測樹木高"] * 0.5, MT["樹幹"]); '
+              f'c = d.entities.add_group; c.name = "樹冠"; ball(c.entities, P["實測樹木冠幅"] / 2.0, P["實測樹木高"] - P["實測樹木冠幅"] * 0.4, MT["實測樹冠"], [P["實測樹木高"] * 0.5 / (P["實測樹木冠幅"] * 0.9), 1.0].min); '
+              f'd.set_attribute("TCIVS", "來源", "A1-02 現況實測圖 96920{k[-1]} 獨立樹符號（位置實測）"); d.set_attribute("TCIVS", "樹高冠幅", "推估") end')
 cnt = defaultdict(int)
 for k, u, v, tg in OBJS:
     cnt[k] += 1
@@ -569,13 +715,18 @@ for nm, dx, dy, ls in CONC:
     rb.append(f'g = R.add_group; g.name = "概念圖_{nm}（位置未定）"; g.layer = tag("80_概念圖_有頂球場(位置未定)"); ge = g.entities')
     rb.append('dl = [' + ','.join(flat([(round(dx + x, 1), round(dy + y, 1)) for x, y in ps]) for ps in ls) + ']')
     rb.append('dl.each { |a| q = pts(a, 0); begin; (q.length > 2 ? ge.add_curve(q) : ge.add_line(q[0], q[1])); rescue; end }')
-rb += ['model.layers["90_建議_球場照明(非原圖)"].visible = false',
-       'model.layers["80_概念圖_有頂球場(位置未定)"].visible = false',
-       'model.layers["00_參考底圖_設計dxf實測線"].visible = false',
-       'model.layers["00_參考底圖_配置1PDF線稿"].visible = false',
-       'model.commit_operation',
+rb += [f'(model.layers["{t}"].visible = false) if model.layers["{t}"]' for t in sorted(HIDDEN)]
+rb += ['model.commit_operation',
        'model.active_view.zoom_extents',
-       f'UI.messagebox("配置1 模型完成：汽車位 {len(stalls)}＋無障礙 {len(ada)} 格；喬木 {sum(1 for o in OBJS if o[3] == "32_配置1_喬木")} 株、灌木 {sum(1 for o in OBJS if o[3] == "33_配置1_灌木")} 株。請另存為 .skp")']
+       '# 自動存成 .skp（與本腳本同資料夾）',
+       'begin',
+       '  skp = File.join(File.dirname(File.expand_path(__FILE__)), "tcivs_配置1.skp")',
+       '  model.save(skp) if model.path.to_s.empty?',
+       '  puts "已存檔：#{skp}"',
+       'rescue => err',
+       '  puts "自動存檔略過：#{err}"',
+       'end',
+       f'UI.messagebox("配置1 模型完成：汽車位 {len(stalls)}＋無障礙 {len(ada)} 格；喬木 {sum(1 for o in OBJS if o[3] == "32_配置1_喬木")} 株、灌木 {sum(1 for o in OBJS if o[3] == "33_配置1_灌木")} 株{f"；現況實測建物 {len(SV['bld'])} 棟、樹木 {len(SV['trees'])} 株" if SURVEY_DXF else ""}。已自動存成 tcivs_配置1.skp")']
 open(os.path.join(OUT, 'tcivs_配置1.rb'), 'w', encoding='utf-8').write('\n'.join(rb))
 
 # =============================================================== 10. COLLADA（備用）
@@ -646,8 +797,14 @@ for k, u, v, tg in OBJS:
         r = SYMDIA[k] / 2; H = PV[f'{k}高']; push(tg, k, *ellipsoid(x, y, H / 2, r, H / 2))
     elif k == '柏科':
         push(tg, '樹幹', *cylinder(x, y, 12, 0, 80)); push(tg, '柏科', *cone(x, y, 60, 130, PV['柏科高'] - 60))
+    elif k.startswith('實測樹木'):
+        H, Wc = PV['實測樹木高'], PV['實測樹木冠幅']
+        push(tg, '樹幹', *cylinder(x, y, 15, 0, H * 0.5)); push(tg, '實測樹冠', *ellipsoid(x, y, H - Wc * 0.4, Wc / 2, min(Wc / 2, H * 0.5 / 1.8)))
     elif k == '球場燈':
         push(tg, '球場燈桿', *cylinder(x, y, 12, 0, 1000)); push(tg, '燈具', *poly_mesh(box(x - 60, y - 20, x + 60, y + 40), 1000, 1025))
+if SV['terrain']:
+    TV, TF = SV['terrain']
+    push('08_現況_地形(A1-02實測高程)', '現況地形', [(u, -v, z) for u, v, z in TV], [(a - 1, b - 1, c - 1) for a, b, c in TF])
 for a, b, W, L in NETS:
     for q in (a, b):
         push('02_現況_排球場', '網柱', *cylinder(q[0], -q[1], 5, 0, PV['球網高'] + 12))
@@ -705,6 +862,14 @@ REPORT = {
     '柏科與車位最近距離_cm': [(round(t[0]), round(t[1]), round(min(Point(t).distance(box(*s)) for s in stalls + ada))) for t in CYP],
     '物件數': len(ITEMS), 'PDF線稿物件數': len(REF), '實測線數': len(SURVEY),
 }
+if SURVEY_DXF:
+    REPORT['A1-02現況實測圖'] = {
+        '對位': '平移 (+87426.7, +11.0) 至設計.dxf；WALL 範圍線 6 頂點差 ≤2 cm',
+        '高程基準': f'模型 z=0 ＝ 高程 {SV["datum"]:.2f} m；B.M ±0 ＝ 46.76 m',
+        '建物': SV['bld'],
+        '樹木': [dict(類別=c, u=round(u), v=round(v), 地面z_cm=z, 與配置1喬木符號重疊=ov, 位於基地內=ins) for c, u, v, z, ov, ins in SV['trees']],
+        '實測線數': len(SV['lines']), '註記數': len(SV['texts']), '地形網格三角形數': len(SV['terrain'][1]),
+    }
 json.dump(REPORT, open(os.path.join(OUT, '推估尺寸與判讀清單.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # =============================================================== 12. 預覽
@@ -717,11 +882,13 @@ from matplotlib.patches import PathPatch, Circle
 from matplotlib.path import Path as MPath
 fm.fontManager.addfont('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc')
 plt.rcParams['font.family'] = 'WenQuanYi Zen Hei'
-ttl = f'臺中高工停車場「配置1」可編輯 3D 模型｜汽車位 {len(stalls)}＋無障礙 {len(ada)}｜含周邊排球場、建物、水溝'
+ttl = f'臺中高工停車場「配置1」可編輯 3D 模型｜汽車位 {len(stalls)}＋無障礙 {len(ada)}｜含周邊排球場、水溝' + ('、A1-02 實測建物與樹木' if SURVEY_DXF else '、建物')
 fig, ax = plt.subplots(figsize=(26, 20))
 for o in REF:
     ax.plot([p[0] for p in o['pts']], [p[1] for p in o['pts']], lw=0.15, color='0.55', zorder=0)
 for name, tg, p, z0, z1, m, attrs in sorted(ITEMS, key=lambda q: zv(q[4])):
+    if tg in HIDDEN:
+        continue
     r, g, b = MAT[m]
     verts, codes = [], []
     for rg in [p.exterior] + list(p.interiors):
@@ -730,10 +897,10 @@ for name, tg, p, z0, z1, m, attrs in sorted(ITEMS, key=lambda q: zv(q[4])):
 for p in MARKS:
     ax.fill(*p.exterior.xy, color='w')
 for k, u, v, tg in OBJS:
-    if tg.startswith('90'):
+    if tg in HIDDEN:
         continue
-    col = {'柏科': '#285f37', '灌木E': '#5a964a', '灌木F': '#6e8c3c', '特殊喬木D': '#c87896'}.get(k, '#3f7f3f')
-    ax.add_patch(Circle((u, v), SYMDIA.get(k, 260) / 2, fc=col, ec='k', lw=0.3, alpha=0.85))
+    col = {'柏科': '#285f37', '灌木E': '#5a964a', '灌木F': '#6e8c3c', '特殊喬木D': '#c87896'}.get(k, '#556f4b' if k.startswith('實測') else '#3f7f3f')
+    ax.add_patch(Circle((u, v), PV['實測樹木冠幅'] / 2 if k.startswith('實測') else SYMDIA.get(k, 260) / 2, fc=col, ec='k', lw=0.3, alpha=0.85))
 for a, b, W, L in NETS:
     ax.plot([a[0], b[0]], [a[1], b[1]], color='w', lw=1.5)
 for s, u, v in labels:
@@ -744,7 +911,7 @@ fig.savefig(os.path.join(OUT, '預覽_俯視.png'), dpi=90, bbox_inches='tight')
 fig = plt.figure(figsize=(24, 15)); ax = fig.add_subplot(111, projection='3d')
 allp, allc = [], []
 for (t, m), (V, Fc) in tris.items():
-    if t.startswith('01_'):
+    if t.startswith('01_') or t in HIDDEN:
         continue
     r, g, b = MAT[m]; Va = np.array(V)
     for f_ in Fc:
